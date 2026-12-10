@@ -1,1 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บอร์ดคำใบ้ บัดดี้-บัดเดอร์ 🕵️‍♂️✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+    .header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(255, 105, 180, 0.25);
+      margin-bottom: 25px;
+      border: 2px solid #fff;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      background: linear-gradient(45deg, #FF416C, #FF4B2B, #8E2DE2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { margin: 5px 0 15px; color: #555; font-size: 0.95rem; }
+    .admin-btn {
+      background: #fff;
+      border: 2px solid #FF6B81;
+      color: #FF6B81;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border: 2px solid #fff;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+    }
+    .card.has-image {
+      border-color: #FFD700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
+    }
+    .card-title-container {
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .card.teacher .card-title {
+      color: #4facfe;
+    }
+    .admin-panel {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed #CBD5E1;
+    }
+    body.admin-mode .admin-panel { display: flex; }
+    .title-input {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      text-align: center;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .save-title-btn {
+      background: #10B981;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .photo-box {
+      width: 100%;
+      height: 140px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #F8F9FA;
+      border: 2px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .card.has-image .photo-box { border: none; }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .upload-label {
+      cursor: pointer;
+      color: #64748B;
+      font-size: 0.9rem;
+      padding: 10px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .upload-label:hover { background: #FFF0F5; color: #FF416C; }
+    .upload-label span { font-size: 1.8rem; }
+    input[type="file"] { display: none; }
+
+    .delete-btn {
+      margin-top: 8px;
+      background: #FF4757;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+    body.admin-mode .delete-btn { display: inline-block; }
+
+    #loading {
+      position: fixed; inset: 0;
+      background: rgba(255,255,255,0.8);
+      display: none; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: bold; color: #FF416C; z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loading">กำลังอัปโหลดรูปคำใบ้... ✨</div>
+
+  <div class="header">
+    <h1>🕵️‍♂️ บอร์ดคำใบ้ บัดดี้-บัดเดอร์ ✨</h1>
+    <p>แปะรูปคำใบ้ในช่องเลขที่หรือชื่อคุณครูได้เลย ทุกคนเห็นพร้อมกันทันที!</p>
+    <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
+  </div>
+
+  <div class="grid" id="board"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script>
+    const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const ADMIN_PASS = "1234";
+
+    firebase.initializeApp({ databaseURL: FIREBASE_URL });
+    const db = firebase.database();
+    const hintsRef = db.ref("buddy_hints");
+    const titlesRef = db.ref("buddy_titles");
+
+    const board = document.getElementById("board");
+    let isAdmin = false;
+    let currentData = {};
+    let currentTitles = {};
+
+    function renderBoard() {
+      board.innerHTML = "";
+
+      for (let i = 1; i <= 40; i++) {
+        createCard(i, false);
+      }
+
+      const teachers = ["คุณครูเดือน", "คุณครูอัปสร"];
+      teachers.forEach((teacherName) => {
+        createCard(teacherName, true);
+      });
+    }
+
+    function createCard(id, isTeacher) {
+      const card = document.createElement("div");
+      const imgData = currentData[id];
+      const title = currentTitles[id] || (isTeacher ? id : "เลขที่ " + id);
+
+      card.className = "card" + (imgData ? " has-image" : "") + (isTeacher ? " teacher" : "");
+
+      let contentHTML = "";
+
+      if (imgData) {
+        contentHTML = `
+          <div class="photo-box">
+            <img src="${imgData}" alt="คำใบ้ ${id}">
+          </div>
+          <button class="delete-btn" onclick="deletePhoto('${id}')">🗑️ ลบรูปนี้</button>
+        `;
+      } else {
+        contentHTML = `
+          <div class="photo-box">
+            <label class="upload-label">
+              <span>📸</span>
+              <div>แตะเพื่อใส่รูปคำใบ้</div>
+              <input type="file" accept="image/*" onchange="uploadPhoto(event, '${id}')">
+            </label>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="card-title-container">
+          <div class="card-title">${title}</div>
+          <div class="admin-panel">
+            <input type="text" class="title-input" id="input-${id}" value="${title}">
+            <button class="save-title-btn" onclick="saveTitle('${id}')">บันทึกชื่อ</button>
+          </div>
+        </div>
+        ${contentHTML}
+      `;
+
+      board.appendChild(card);
+    }
+
+    hintsRef.on("value", (snapshot) => {
+      currentData = snapshot.val() || {};
+      renderBoard();
+    });
+
+    titlesRef.on("value", (snapshot) => {
+      currentTitles = snapshot.val() || {};
+      renderBoard();
+    });
+
+    function saveTitle(id) {
+      const newTitle = document.getElementById(`input-${id}`).value;
+      if (!newTitle.trim()) return;
+
+      titlesRef.child(id).set(newTitle)
+        .then(() => {
+          alert("บันทึกชื่อเรียบร้อยแล้ว!");
+        })
+        .catch((err) => {
+          alert("เกิดข้อผิดพลาด: " + err.message);
+        });
+    }
+
+    function uploadPhoto(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้ให้ "${id}" ใช่ไหม?`)) {
+        event.target.value = "";
+        return;
+      }
+
+      document.getElementById("loading").style.display = "flex";
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 500;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
+
+          hintsRef.child(id).set(compressedBase64)
+            .then(() => {
+              document.getElementById("loading").style.display = "none";
+            })
+            .catch((err) => {
+              alert("เกิดข้อผิดพลาด: " + err.message);
+              document.getElementById("loading").style.display = "none";
+            });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleAdmin() {
+      if (isAdmin) {
+        isAdmin = false;
+        document.body.classList.remove("admin-mode");
+        document.getElementById("adminToggle").classList.remove("active");
+        document.getElementById("adminToggle").innerText = "🔑 โหมดแอดมิน";
+      } else {
+        const pass = prompt("ใส่รหัสผ่านแอดมิน:");
+        if (pass === ADMIN_PASS) {
+          isAdmin = true;
+          document.body.classList.add("admin-mode");
+          document.getElementById("adminToggle").classList.add("active");
+          document.getElementById("adminToggle").innerText = "🔓 ออกโหมดแอดมิน";
+        } else if (pass !== null) {
+          alert("รหัสไม่ถูกต้อง!");
+        }
+      }
+    }
+
+    function deletePhoto(id) {
+      if (confirm(`ต้องการลบรูปของ "${id}" ใช่ไหม?`)) {
+        hintsRef.child(id).remove();
+      }
+    }
+  </script>
+</body>
+</html>
 
