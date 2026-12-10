@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="th">
+<!DOCTYPE html><html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,7 +45,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 16px;
       max-width: 1200px;
       margin: 0 auto;
@@ -63,54 +62,34 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 240px;
+      min-height: 220px;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
     }
     .card.has-image {
       border-color: #FFD700;
       box-shadow: 0 0 18px rgba(255, 215, 0, 0.5);
     }
-    .card-title-container {
-      margin-bottom: 10px;
-    }
-    .card-title {
+    .number-badge {
+      background: linear-gradient(45deg, #FF758C, #FF7EB3);
+      color: white;
       font-weight: 700;
       font-size: 1.1rem;
-      color: #333;
+      padding: 4px 14px;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 0 auto 10px;
+      box-shadow: 0 3px 10px rgba(255, 117, 140, 0.4);
     }
-    .card.teacher .card-title {
-      color: #4facfe;
+    .card.teacher .number-badge {
+      background: linear-gradient(45deg, #4facfe, #00f2fe);
+      box-shadow: 0 3px 10px rgba(79, 172, 254, 0.4);
     }
-    .admin-panel {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      margin-top: 5px;
-      padding-top: 5px;
-      border-top: 1px dashed #CBD5E1;
-    }
-    body.admin-mode .admin-panel { display: flex; }
-    .title-input {
-      width: 100%;
-      padding: 6px;
-      border: 1px solid #CBD5E1;
-      border-radius: 8px;
-      text-align: center;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    .save-title-btn {
-      background: #10B981;
-      color: white;
-      border: none;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
     .photo-box {
       width: 100%;
-      height: 140px;
+      height: 150px;
       border-radius: 14px;
       overflow: hidden;
       background: #F8F9FA;
@@ -181,50 +160,54 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
   <script>
+    // ==========================================
+    // 🔴 วางลิงก์ Database ของคุณตรงนี้ 🔴
+    // ==========================================
     const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_PASS = "1234";
+    // ==========================================
 
     firebase.initializeApp({ databaseURL: FIREBASE_URL });
-    const db = firebase.database();
-    const hintsRef = db.ref("buddy_hints");
-    const titlesRef = db.ref("buddy_titles");
+    const db = firebase.database().ref("buddy_hints");
 
     const board = document.getElementById("board");
     let isAdmin = false;
     let currentData = {};
-    let currentTitles = {};
 
     function renderBoard() {
       board.innerHTML = "";
 
+      // 1. วาดการ์ดเลขที่ 1 ถึง 40
       for (let i = 1; i <= 40; i++) {
-        createCard(i, false);
+        const imgData = currentData[i];
+        createCard(i, imgData, false);
       }
 
-      const teachers = ["คุณครูเดือน", "คุณครูอัปสร"];
+      // 2. วาดการ์ดคุณครู 2 ท่านต่อท้าย
+      const teachers = ["คุณครูเดือน👸", "คุณครูอัพ🤴"];
       teachers.forEach((teacherName) => {
-        createCard(teacherName, true);
+        const imgData = currentData[teacherName];
+        createCard(teacherName, imgData, true);
       });
     }
 
-    function createCard(id, isTeacher) {
+    function createCard(id, imgData, isTeacher) {
       const card = document.createElement("div");
-      const imgData = currentData[id];
-      const title = currentTitles[id] || (isTeacher ? id : "เลขที่ " + id);
-
       card.className = "card" + (imgData ? " has-image" : "") + (isTeacher ? " teacher" : "");
 
-      let contentHTML = "";
+      const label = isTeacher ? id : 'เลขที่ ' + id;
 
       if (imgData) {
-        contentHTML = `
+        card.innerHTML = `
+          <div class="number-badge">${label}</div>
           <div class="photo-box">
-            <img src="${imgData}" alt="คำใบ้ ${id}">
+            <img src="${imgData}" alt="คำใบ้ ${label}">
           </div>
           <button class="delete-btn" onclick="deletePhoto('${id}')">🗑️ ลบรูปนี้</button>
         `;
       } else {
-        contentHTML = `
+        card.innerHTML = `
+          <div class="number-badge">${label}</div>
           <div class="photo-box">
             <label class="upload-label">
               <span>📸</span>
@@ -234,49 +217,23 @@
           </div>
         `;
       }
-
-      card.innerHTML = `
-        <div class="card-title-container">
-          <div class="card-title">${title}</div>
-          <div class="admin-panel">
-            <input type="text" class="title-input" id="input-${id}" value="${title}">
-            <button class="save-title-btn" onclick="saveTitle('${id}')">บันทึกชื่อ</button>
-          </div>
-        </div>
-        ${contentHTML}
-      `;
-
       board.appendChild(card);
+
+      if (isAdmin) {
+        document.body.classList.add("admin-mode");
+      }
     }
 
-    hintsRef.on("value", (snapshot) => {
+    db.on("value", (snapshot) => {
       currentData = snapshot.val() || {};
       renderBoard();
     });
-
-    titlesRef.on("value", (snapshot) => {
-      currentTitles = snapshot.val() || {};
-      renderBoard();
-    });
-
-    function saveTitle(id) {
-      const newTitle = document.getElementById(`input-${id}`).value;
-      if (!newTitle.trim()) return;
-
-      titlesRef.child(id).set(newTitle)
-        .then(() => {
-          alert("บันทึกชื่อเรียบร้อยแล้ว!");
-        })
-        .catch((err) => {
-          alert("เกิดข้อผิดพลาด: " + err.message);
-        });
-    }
 
     function uploadPhoto(event, id) {
       const file = event.target.files[0];
       if (!file) return;
 
-      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้ให้ "${id}" ใช่ไหม?`)) {
+      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้ให้ "${id}" ใช่ไหม? (ส่งแล้วแก้ไขไม่ได้)`)) {
         event.target.value = "";
         return;
       }
@@ -298,7 +255,7 @@
 
           const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
 
-          hintsRef.child(id).set(compressedBase64)
+          db.child(id).set(compressedBase64)
             .then(() => {
               document.getElementById("loading").style.display = "none";
             })
@@ -333,10 +290,9 @@
 
     function deletePhoto(id) {
       if (confirm(`ต้องการลบรูปของ "${id}" ใช่ไหม?`)) {
-        hintsRef.child(id).remove();
+        db.child(id).remove();
       }
     }
   </script>
 </body>
 </html>
-
