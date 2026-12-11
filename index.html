@@ -20,7 +20,7 @@
       padding: 20px;
       border-radius: 24px;
       box-shadow: 0 8px 32px rgba(255, 105, 180, 0.25);
-      margin-bottom: 25px;
+      margin-bottom: 20px;
       border: 2px solid #fff;
     }
     .header h1 {
@@ -30,7 +30,31 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .header p { margin: 5px 0 15px; color: #555; font-size: 0.95rem; }
+    .header p { margin: 5px 0 12px; color: #555; font-size: 0.95rem; }
+
+    .top-bar {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .countdown-box {
+      background: #FFF0F6;
+      border: 2px solid #FF758C;
+      color: #D81B60;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .countdown-box.expired {
+      background: #FFE4E6;
+      border-color: #FF4757;
+      color: #B91C1C;
+    }
+
     .admin-btn {
       background: #fff;
       border: 2px solid #FF6B81;
@@ -42,6 +66,57 @@
       transition: 0.3s;
     }
     .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
+
+    .admin-timer-box {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed #FF6B81;
+      border-radius: 20px;
+      padding: 15px 18px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(255, 107, 129, 0.18);
+    }
+    body.admin-mode .admin-timer-box { display: block; }
+    .admin-timer-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #D81B60;
+    }
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .timer-controls input[type="datetime-local"] {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #FF9A9E;
+      font-size: 0.9rem;
+      color: #333;
+      background: #fff;
+    }
+    .save-btn {
+      background: linear-gradient(45deg, #FF758C, #FF416C);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clear-btn {
+      background: #fff;
+      color: #FF4757;
+      border: 1.5px solid #FF4757;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     .grid {
       display: grid;
@@ -123,6 +198,17 @@
     .upload-label span { font-size: 1.8rem; }
     input[type="file"] { display: none; }
 
+    body.board-locked .upload-label {
+      cursor: not-allowed;
+      opacity: 0.55;
+      background: #F1F5F9;
+      color: #B91C1C;
+    }
+    body.board-locked .upload-label:hover {
+      background: #F1F5F9;
+      color: #B91C1C;
+    }
+
     .delete-btn {
       margin-top: 8px;
       background: #FF4757;
@@ -150,8 +236,20 @@
 
   <div class="header">
     <h1>🕵️‍♂️ บอร์ดคำใบ้ บัดดี้-บัดเดอร์ ✨</h1>
-    <p>ใส่รูปในช่องของเลขที่ที่ตัวเองได้เลยนะ🦄 ปล.ขอไม่ใส่ข้อความกวนๆๆนะ!</p>
-    <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
+    <p>ใส่รูปในช่องของเลขที่ตัวเองได้เลยนะ🦄 ปล.ขอไม่ใส่ข้อความกวนๆๆนะ!</p>
+    <div class="top-bar">
+      <div id="countdownDisplay" class="countdown-box">⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง</div>
+      <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
+    </div>
+  </div>
+
+  <div class="admin-timer-box">
+    <h3>⏰ ตั้งเวลานับถอยหลัง (หมดเวลาแล้วทุกช่องส่งรูปไม่ได้)</h3>
+    <div class="timer-controls">
+      <input type="datetime-local" id="deadlineInput">
+      <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลา</button>
+      <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลา</button>
+    </div>
   </div>
 
   <div class="grid" id="board"></div>
@@ -160,35 +258,39 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
   <script>
-    // ==========================================
-    // 🔴 วางลิงก์ Database ของคุณตรงนี้ 🔴
-    // ==========================================
     const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_PASS = "4321";
-    // ==========================================
 
     firebase.initializeApp({ databaseURL: FIREBASE_URL });
-    const db = firebase.database().ref("buddy_hints");
+    const rootDb = firebase.database();
+    const db = rootDb.ref("buddy_hints");
+    const deadlineRef = rootDb.ref("buddy_deadline");
 
     const board = document.getElementById("board");
     let isAdmin = false;
     let currentData = {};
+    let deadlineTs = null;
+    let isExpired = false;
+
+    function applyLockClass() {
+      document.body.classList.toggle("board-locked", isExpired);
+    }
 
     function renderBoard() {
       board.innerHTML = "";
 
-      // 1. วาดการ์ดเลขที่ 1 ถึง 40
       for (let i = 1; i <= 40; i++) {
         const imgData = currentData[i];
         createCard(i, imgData, false);
       }
 
-      // 2. วาดการ์ดคุณครู 2 ท่านต่อท้าย
       const teachers = ["คุณครูเดือน👸ส่งได้วันที่14", "คุณครูอัพ🤴ส่งได้วันที่14"];
       teachers.forEach((teacherName) => {
         const imgData = currentData[teacherName];
         createCard(teacherName, imgData, true);
       });
+
+      applyLockClass();
     }
 
     function createCard(id, imgData, isTeacher) {
@@ -206,13 +308,15 @@
           <button class="delete-btn" onclick="deletePhoto('${id}')">🗑️ ลบรูปนี้</button>
         `;
       } else {
+        const lockText = isExpired ? "หมดเวลาส่งรูปแล้วจ้า" : "แตะเพื่อใส่รูปคำใบ้";
+        const lockIcon = isExpired ? "🔒" : "📸";
         card.innerHTML = `
           <div class="number-badge">${label}</div>
           <div class="photo-box">
-            <label class="upload-label">
-              <span>📸</span>
-              <div>แตะเพื่อใส่รูปคำใบ้</div>
-              <input type="file" accept="image/*" onchange="uploadPhoto(event, '${id}')">
+            <label class="upload-label" onclick="return handleSlotClick(event)">
+              <span>${lockIcon}</span>
+              <div>${lockText}</div>
+              <input type="file" accept="image/*" ${isExpired ? "disabled" : ""} onchange="uploadPhoto(event, '${id}')">
             </label>
           </div>
         `;
@@ -224,12 +328,91 @@
       }
     }
 
+    function handleSlotClick(event) {
+      if (isExpired) {
+        event.preventDefault();
+        alert("หมดเวลานับถอยหลังแล้วจ้า ตอนนี้ล็อกไม่ให้ส่งรูปเพิ่มแล้วนะ!");
+        return false;
+      }
+      return true;
+    }
+
     db.on("value", (snapshot) => {
       currentData = snapshot.val() || {};
       renderBoard();
     });
 
+    deadlineRef.on("value", (snapshot) => {
+      deadlineTs = snapshot.exists() ? Number(snapshot.val()) : null;
+      updateCountdown();
+    });
+
+    function saveDeadline() {
+      const val = document.getElementById("deadlineInput").value;
+      if (!val) {
+        alert("เลือกวันและเวลาก่อนนะ!");
+        return;
+      }
+      const ts = new Date(val).getTime();
+      if (isNaN(ts)) return;
+      deadlineRef.set(ts).then(() => {
+        alert("บันทึกเวลานับถอยหลังเรียบร้อยแล้วจ้า!");
+      });
+    }
+
+    function clearDeadline() {
+      if (!confirm("ต้องการล้างเวลานับถอยหลังใช่ไหม?")) return;
+      deadlineRef.remove().then(() => {
+        document.getElementById("deadlineInput").value = "";
+      });
+    }
+
+    function updateCountdown() {
+      const box = document.getElementById("countdownDisplay");
+      const prevExpired = isExpired;
+
+      if (!deadlineTs) {
+        isExpired = false;
+        box.classList.remove("expired");
+        box.textContent = "⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง";
+        applyLockClass();
+        if (prevExpired !== isExpired) renderBoard();
+        return;
+      }
+
+      const diff = deadlineTs - Date.now();
+      if (diff <= 0) {
+        isExpired = true;
+        box.classList.add("expired");
+        box.textContent = "⛔ หมดเวลาแล้ว — ทุกช่องส่งรูปไม่ได้";
+        applyLockClass();
+        if (prevExpired !== isExpired) renderBoard();
+        return;
+      }
+
+      isExpired = false;
+      box.classList.remove("expired");
+
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const dayText = days > 0 ? `${days} วัน ` : "";
+      box.textContent = `⏳ เหลือเวลาส่งรูป: ${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      applyLockClass();
+      if (prevExpired !== isExpired) renderBoard();
+    }
+
     function uploadPhoto(event, id) {
+      if (isExpired) {
+        alert("หมดเวลานับถอยหลังแล้วจ้า ไม่สามารถส่งรูปได้แล้ว!");
+        event.target.value = "";
+        return;
+      }
+
       const file = event.target.files[0];
       if (!file) return;
 
@@ -244,6 +427,12 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
+          if (isExpired) {
+            document.getElementById("loading").style.display = "none";
+            alert("หมดเวลานับถอยหลังพอดีเลยจ้า ส่งรูปไม่ทันแล้วนะ");
+            return;
+          }
+
           const canvas = document.createElement("canvas");
           const MAX_WIDTH = 500;
           const scale = MAX_WIDTH / img.width;
@@ -293,6 +482,9 @@
         db.child(id).remove();
       }
     }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
