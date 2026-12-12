@@ -14,7 +14,6 @@
       color: #333;
       transition: background 0.55s ease;
     }
-    /* ธีมพาสเทล-สดใส 5 แบบ */
     body.theme-mint {
       background: linear-gradient(135deg, #A8FF78 0%, #78FFD6 50%, #FFD6A5 100%);
     }
@@ -109,7 +108,7 @@
     }
     .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
 
-    .theme-btn, .match-btn {
+    .theme-btn, .match-btn, .toggle-accept-btn {
       background: #fff;
       padding: 7px 14px;
       border-radius: 12px;
@@ -131,6 +130,15 @@
       color: #fff;
       border-color: transparent;
       box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+    }
+    .toggle-accept-btn {
+      border: 1.5px solid #10B981;
+      color: #047857;
+    }
+    .toggle-accept-btn.closed {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+      color: #475569;
     }
 
     .progress-wrap {
@@ -235,7 +243,7 @@
 
     .admin-timer-box {
       display: none;
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto 20px;
       background: rgba(255, 255, 255, 0.92);
       border: 2px dashed #FF6B81;
@@ -300,7 +308,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
       gap: 16px;
       max-width: 1200px;
       margin: 0 auto;
@@ -308,7 +316,7 @@
     .card {
       background: rgba(255, 255, 255, 0.92);
       border-radius: 20px;
-      padding: 12px;
+      padding: 12px 12px 36px;
       text-align: center;
       box-shadow: 0 6px 20px rgba(0,0,0,0.08);
       border: 2px solid #fff;
@@ -317,7 +325,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 220px;
+      min-height: 225px;
     }
     .card:hover {
       transform: translateY(-4px);
@@ -328,7 +336,7 @@
       transform: translateY(-4px) scale(1.02);
     }
 
-    .card.has-image {
+    .card.has-image, .card.has-extra-hint {
       border: 2.5px solid transparent;
       background:
         linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)) padding-box,
@@ -359,24 +367,15 @@
       100% { transform: translateY(-2.5px); opacity: 1; }
     }
 
-    .card.just-uploaded {
-      animation: popCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), smoothBorderFlow 7s ease-in-out infinite;
-    }
-    @keyframes popCelebrate {
-      0% { transform: scale(0.85); }
-      60% { transform: scale(1.06); }
-      100% { transform: scale(1); }
-    }
-
     .number-badge {
       background: linear-gradient(45deg, #FF758C, #FF7EB3);
       color: white;
       font-weight: 700;
-      font-size: 1.1rem;
-      padding: 4px 14px;
+      font-size: 1.05rem;
+      padding: 4px 12px;
       border-radius: 50px;
       display: inline-block;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       box-shadow: 0 3px 10px rgba(255, 117, 140, 0.35);
     }
     .card.teacher .number-badge {
@@ -385,7 +384,7 @@
     }
     .photo-box {
       width: 100%;
-      height: 150px;
+      height: 138px;
       border-radius: 14px;
       overflow: hidden;
       background: #F8F9FA;
@@ -418,6 +417,73 @@
     body.hints-hidden .card.has-image .photo-box img { display: none; }
     body.hints-hidden .card.has-image .photo-box .secret-mask { display: flex; }
 
+    /* กล่องรูปคำใบ้เสริม */
+    .extra-photo-box {
+      margin-top: 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #FDBA74;
+      background: #FFF7ED;
+      padding: 4px;
+      position: relative;
+    }
+    .extra-photo-box img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+      cursor: zoom-in;
+    }
+    body.hints-hidden .extra-photo-box img {
+      display: none;
+    }
+    .extra-secret-mask {
+      display: none;
+      height: 54px;
+      align-items: center;
+      justify-content: center;
+      color: #6B21A8;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    body.hints-hidden .extra-photo-box .extra-secret-mask {
+      display: flex;
+    }
+    .del-extra-btn {
+      margin-top: 4px;
+      background: #FB923C;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ปุ่ม + คำใบ้ มุมล่างขวาตรงที่วงไว้ */
+    .corner-hint-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      background: #FFF0F6;
+      border: 1.5px solid #F472B6;
+      color: #BE185D;
+      padding: 2px 8px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    body.extra-hint-closed .corner-hint-btn {
+      pointer-events: none;
+      opacity: 0.55;
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      color: #94A3B8;
+    }
+
     .upload-label {
       cursor: pointer;
       color: #64748B;
@@ -436,24 +502,20 @@
     input[type="file"] { display: none; }
 
     body.board-locked .upload-label {
-      cursor: not-allowed;
-      opacity: 0.55;
-      background: #F1F5F9;
-      color: #B91C1C;
-    }
-    body.board-locked .upload-label:hover {
-      background: #F1F5F9;
-      color: #B91C1C;
+      cursor: default;
+      pointer-events: none;
     }
 
     .delete-btn {
-      margin-top: 8px;
+      position: absolute;
+      left: 10px;
+      bottom: 8px;
       background: #FF4757;
       color: white;
       border: none;
-      padding: 5px 10px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 9px;
+      font-size: 0.74rem;
       cursor: pointer;
       display: none;
     }
@@ -534,7 +596,7 @@
     }
     .modal-card img {
       max-width: 82vw;
-      max-height: 68vh;
+      max-height: 62vh;
       border-radius: 16px;
       object-fit: contain;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
@@ -592,6 +654,8 @@
   <div id="loading">กำลังอัปโหลดรูปคำใบ้... ✨</div>
   <div id="toast" class="toast">🎉 ส่งรูปคำใบ้เรียบร้อยแล้ว!</div>
 
+  <input type="file" id="extraPhotoInput" accept="image/*" style="display:none;" onchange="handleExtraPhotoSelected(event)">
+
   <div id="previewModal" class="modal-backdrop" onclick="closePreview(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div id="previewTitle" class="modal-title">คำใบ้</div>
@@ -638,6 +702,7 @@
       <input type="datetime-local" id="deadlineInput">
       <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลา</button>
       <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลา</button>
+      <button class="toggle-accept-btn" id="toggleAcceptBtn" onclick="toggleExtraHintAccept()">คำใบ้เพิ่ม: เปิด</button>
       <button class="toggle-hints-btn" id="toggleHintsBtn" onclick="toggleHintsHidden()">🙈 ซ่อนรูปคำใบ้</button>
       <button class="match-btn" id="matchToggle" onclick="toggleMatchMode()">🎯 จับคู่เทียบ</button>
       <button class="theme-btn" id="themeBtn" onclick="cycleTheme()">🎨 ธีม: ชมพูฟ้า</button>
@@ -657,6 +722,8 @@
     firebase.initializeApp({ databaseURL: FIREBASE_URL });
     const rootDb = firebase.database();
     const db = rootDb.ref("buddy_hints");
+    const extraPhotosDb = rootDb.ref("buddy_extra_hint_photos");
+    const extraHintOpenRef = rootDb.ref("buddy_extra_hint_open");
     const deadlineRef = rootDb.ref("buddy_deadline");
     const hideHintsRef = rootDb.ref("buddy_hide_hints");
     const compareViewRef = rootDb.ref("buddy_compare_view");
@@ -674,6 +741,9 @@
 
     let isAdmin = false;
     let currentData = {};
+    let currentExtraPhotos = {};
+    let isExtraHintOpen = true;
+    let pendingExtraTarget = null;
     let deadlineTs = null;
     let isExpired = false;
     let isHintsHidden = false;
@@ -706,6 +776,81 @@
         if (!Number.isNaN(saved)) applyTheme(saved);
       } catch (e) {}
     })();
+
+    function applyExtraHintOpenState() {
+      document.body.classList.toggle("extra-hint-closed", !isExtraHintOpen);
+      const btn = document.getElementById("toggleAcceptBtn");
+      if (btn) {
+        btn.classList.toggle("closed", !isExtraHintOpen);
+        btn.textContent = isExtraHintOpen ? "คำใบ้เพิ่ม: เปิด" : "คำใบ้เพิ่ม: ปิด";
+      }
+    }
+
+    function toggleExtraHintAccept() {
+      if (!isAdmin) return;
+      const nextState = !isExtraHintOpen;
+      isExtraHintOpen = nextState;
+      applyExtraHintOpenState();
+      extraHintOpenRef.set(nextState);
+    }
+
+    function triggerExtraPhotoUpload(id, label) {
+      if (!isExtraHintOpen && !isAdmin) return;
+      pendingExtraTarget = { id, label };
+      const inp = document.getElementById("extraPhotoInput");
+      inp.value = "";
+      inp.click();
+    }
+
+    function handleExtraPhotoSelected(event) {
+      const file = event.target.files[0];
+      const target = pendingExtraTarget;
+      pendingExtraTarget = null;
+      if (!file || !target) return;
+
+      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้เพิ่มให้ "${target.label}" ใช่ไหม?`)) {
+        event.target.value = "";
+        return;
+      }
+
+      document.getElementById("loading").style.display = "flex";
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 500;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
+          extraPhotosDb.child(target.id).set(compressedBase64)
+            .then(() => {
+              document.getElementById("loading").style.display = "none";
+              showToast(`📸 เพิ่มรูปคำใบ้ให้ "${target.label}" แล้ว!`);
+            })
+            .catch((err) => {
+              alert("เกิดข้อผิดพลาด: " + err.message);
+              document.getElementById("loading").style.display = "none";
+            });
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteExtraHintPhoto(id, label) {
+      if (confirm(`ต้องการลบรูปคำใบ้เพิ่มของ "${label}" ใช่ไหม?`)) {
+        extraPhotosDb.child(id).remove().then(() => {
+          showToast(`🗑️ ลบรูปคำใบ้เพิ่มของ "${label}" แล้ว`);
+        });
+      }
+    }
 
     function resetMatchMode() {
       isMatchMode = false;
@@ -903,7 +1048,7 @@
         const imgData = currentData[i];
         const label = "เลขที่ " + i;
         if (shouldShowSlot(label, imgData)) {
-          createCard(i, imgData, false);
+          createCard(i, imgData, currentExtraPhotos[i], false);
           visibleCount++;
         }
       }
@@ -911,7 +1056,7 @@
       teachers.forEach((teacherName) => {
         const imgData = currentData[teacherName];
         if (shouldShowSlot(teacherName, imgData)) {
-          createCard(teacherName, imgData, true);
+          createCard(teacherName, imgData, currentExtraPhotos[teacherName], true);
           visibleCount++;
         }
       });
@@ -922,25 +1067,26 @@
 
       updateProgress();
       applyLockClass();
+      applyExtraHintOpenState();
       applyHintsHiddenClass();
     }
 
-    function createCard(id, imgData, isTeacher) {
+    function createCard(id, imgData, extraImg, isTeacher) {
       const card = document.createElement("div");
-      const isJustUploaded = String(recentlyUploadedId) === String(id);
+      const hasExtra = Boolean(extraImg);
       const isPicked = isAdmin && pickedPairs.some((p) => String(p.id) === String(id));
       card.className = "card"
         + (imgData ? " has-image" : "")
+        + (hasExtra ? " has-extra-hint" : "")
         + (isTeacher ? " teacher" : "")
-        + (isJustUploaded ? " just-uploaded" : "")
         + (isPicked ? " picked-match" : "");
 
       const label = isTeacher ? id : 'เลขที่ ' + id;
 
+      let photoHtml = "";
       if (imgData) {
         const safeSrc = encodeURI(imgData);
-        card.innerHTML = `
-          <div class="number-badge">${label}</div>
+        photoHtml = `
           <div class="photo-box" onclick='handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, ${JSON.stringify(imgData)})'>
             <img src="${safeSrc}" alt="คำใบ้ ${label}">
             <div class="secret-mask">
@@ -948,13 +1094,11 @@
               <div>ซ่อนคำใบ้อยู่</div>
             </div>
           </div>
-          <button class="delete-btn" onclick="deletePhoto('${id}')">🗑️ ลบรูปนี้</button>
         `;
       } else {
         const lockText = isExpired ? "หมดเวลาส่งรูปแล้วจ้า" : "แตะเพื่อใส่รูปคำใบ้";
         const lockIcon = isExpired ? "🔒" : "📸";
-        card.innerHTML = `
-          <div class="number-badge">${label}</div>
+        photoHtml = `
           <div class="photo-box">
             <label class="upload-label" onclick="return handleSlotClick(event)">
               <span>${lockIcon}</span>
@@ -964,6 +1108,32 @@
           </div>
         `;
       }
+
+      const safeId = String(id).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const safeLabel = String(label).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+      let extraHtml = "";
+      if (hasExtra) {
+        const safeExtraSrc = encodeURI(extraImg);
+        extraHtml = `
+          <div class="extra-photo-box">
+            <img src="${safeExtraSrc}" alt="คำใบ้เพิ่ม ${label}" onclick='if(!isHintsHidden) openPreview(${JSON.stringify(label + " (คำใบ้เพิ่ม)")}, ${JSON.stringify(extraImg)})'>
+            <div class="extra-secret-mask">🙈 ซ่อนคำใบ้อยู่</div>
+            ${(isExtraHintOpen || isAdmin) ? `<button class="del-extra-btn" onclick="deleteExtraHintPhoto('${safeId}', '${safeLabel}')">ลบคำใบ้เพิ่ม</button>` : ""}
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="number-badge">${label}</div>
+          ${photoHtml}
+          ${extraHtml}
+        </div>
+        ${imgData ? `<button class="delete-btn" onclick="deletePhoto('${safeId}')">🗑️ ลบรูปนี้</button>` : ""}
+        <button class="corner-hint-btn" onclick="triggerExtraPhotoUpload('${safeId}', '${safeLabel}')">+ คำใบ้</button>
+      `;
+
       board.appendChild(card);
 
       if (isAdmin) {
@@ -983,6 +1153,16 @@
     db.on("value", (snapshot) => {
       currentData = snapshot.val() || {};
       renderBoard();
+    });
+
+    extraPhotosDb.on("value", (snapshot) => {
+      currentExtraPhotos = snapshot.val() || {};
+      renderBoard();
+    });
+
+    extraHintOpenRef.on("value", (snapshot) => {
+      isExtraHintOpen = snapshot.exists() ? Boolean(snapshot.val()) : true;
+      applyExtraHintOpenState();
     });
 
     deadlineRef.on("value", (snapshot) => {
