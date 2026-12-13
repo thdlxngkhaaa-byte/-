@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>บอร์ดคำใบ้ บัดดี้-บัดเดอร์ 🕵️‍♂️✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
     body {
@@ -25,6 +25,131 @@
     }
     body.theme-sky {
       background: linear-gradient(135deg, #89F7FE 0%, #66A6FF 50%, #FDE2E4 100%);
+    }
+
+    /* ===== ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกรอบ ไม่มีปุ่ม มีแค่กำลังโหลด) ===== */
+    .cosmic-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #240B59 0%, #0B0324 55%, #02000A 100%);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+    }
+    .cosmic-intro.warp-out {
+      opacity: 0;
+      transform: scale(1.65);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #galaxyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* เนบิวลา 2 ชั้นหมุนสวนทาง */
+    .nebula-1, .nebula-2 {
+      position: absolute;
+      width: 150vmax;
+      height: 150vmax;
+      border-radius: 50%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    .nebula-1 {
+      background: conic-gradient(
+        from 0deg,
+        rgba(255, 65, 108, 0.35),
+        rgba(168, 85, 247, 0.42),
+        rgba(6, 182, 212, 0.38),
+        rgba(255, 209, 102, 0.3),
+        rgba(255, 65, 108, 0.35)
+      );
+      filter: blur(80px);
+      animation: spinNebula 16s linear infinite;
+    }
+    .nebula-2 {
+      background: conic-gradient(
+        from 180deg,
+        rgba(56, 189, 248, 0.3),
+        rgba(236, 72, 153, 0.36),
+        rgba(139, 92, 246, 0.35),
+        rgba(52, 211, 153, 0.25),
+        rgba(56, 189, 248, 0.3)
+      );
+      filter: blur(95px);
+      animation: spinNebulaRev 22s linear infinite;
+    }
+    @keyframes spinNebula {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.18); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes spinNebulaRev {
+      0% { transform: rotate(360deg) scale(1.12); }
+      50% { transform: rotate(180deg) scale(0.95); }
+      100% { transform: rotate(0deg) scale(1.12); }
+    }
+
+    /* แสงซุปเปอร์โนวาแฟลชตอนทะลุมิติเข้าบอร์ด */
+    .warp-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FFFFFF 0%, #9BF6FF 38%, #FF85B3 65%, rgba(168,85,247,0) 85%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.32s ease;
+    }
+    .cosmic-intro.warping .warp-flash {
+      opacity: 1;
+    }
+
+    /* ข้อความกำลังโหลดลอยกลางอวกาศเพียวๆ ไม่มีกล่อง */
+    .cosmic-loader-only {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      padding: 0 20px;
+    }
+    .loading-cosmic-text {
+      font-size: clamp(1.7rem, 5.5vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #FFFFFF, #9BF6FF, #FF85B3, #FFD166, #D8B4FE, #FFFFFF);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: cosmicTextFlow 2.2s linear infinite, cosmicFloatPulse 1.4s ease-in-out infinite alternate;
+      filter:
+        drop-shadow(0 0 14px rgba(155, 246, 255, 0.9))
+        drop-shadow(0 0 32px rgba(168, 85, 247, 0.85));
+    }
+    .loading-cosmic-pct {
+      margin-top: 6px;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      color: #E0F2FE;
+      letter-spacing: 3px;
+      text-shadow:
+        0 0 12px #38BDF8,
+        0 0 24px #C084FC;
+    }
+    @keyframes cosmicTextFlow {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+    @keyframes cosmicFloatPulse {
+      0% { transform: scale(0.97); }
+      100% { transform: scale(1.04); }
     }
 
     .header {
@@ -95,7 +220,7 @@
       color: #B91C1C;
     }
 
-    .admin-btn {
+    .admin-btn, .replay-intro-btn {
       background: #fff;
       border: 2px solid #FF6B81;
       color: #FF6B81;
@@ -105,6 +230,10 @@
       cursor: pointer;
       transition: 0.25s;
       font-size: 0.9rem;
+    }
+    .replay-intro-btn {
+      border-color: #8E2DE2;
+      color: #7E22CE;
     }
     .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
 
@@ -417,7 +546,6 @@
     body.hints-hidden .card.has-image .photo-box img { display: none; }
     body.hints-hidden .card.has-image .photo-box .secret-mask { display: flex; }
 
-    /* กล่องรูปคำใบ้เสริม */
     .extra-photo-box {
       margin-top: 8px;
       border-radius: 12px;
@@ -462,7 +590,6 @@
       cursor: pointer;
     }
 
-    /* ปุ่ม + คำใบ้ มุมล่างขวาตรงที่วงไว้ */
     .corner-hint-btn {
       position: absolute;
       right: 10px;
@@ -651,6 +778,18 @@
 </head>
 <body>
 
+  <!-- ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกล่อง ไม่มีปุ่ม มีแค่กำลังโหลด) -->
+  <div id="cosmicIntro" class="cosmic-intro">
+    <div class="nebula-1"></div>
+    <div class="nebula-2"></div>
+    <canvas id="galaxyCanvas"></canvas>
+    <div class="warp-flash"></div>
+    <div class="cosmic-loader-only">
+      <div class="loading-cosmic-text">กำลังโหลด...</div>
+      <div id="cosmicPct" class="loading-cosmic-pct">0%</div>
+    </div>
+  </div>
+
   <div id="loading">กำลังอัปโหลดรูปคำใบ้... ✨</div>
   <div id="toast" class="toast">🎉 ส่งรูปคำใบ้เรียบร้อยแล้ว!</div>
 
@@ -671,6 +810,7 @@
     <div class="top-bar">
       <div id="submittedCount" class="status-pill">📸 ส่งแล้ว: 0 / 42 ช่อง</div>
       <div id="countdownDisplay" class="countdown-box">⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง</div>
+      <button class="replay-intro-btn" onclick="replayCosmicIntro()">🌌 ดูฉากเปิด</button>
       <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
     </div>
 
@@ -716,6 +856,249 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
+    /* ===== 3D SUPERNOVA GALAXY & HYPERSPACE ENGINE x1,000,000,000 ===== */
+    const galaxyCanvas = document.getElementById("galaxyCanvas");
+    const gCtx = galaxyCanvas.getContext("2d");
+    let stars3D = [];
+    let spiralArms = [];
+    let shockwaves = [];
+    let meteors = [];
+    let warpSpeed = 10;
+    let spiralAngle = 0;
+    let galaxyAnimId = null;
+    let isIntroRunning = true;
+    let loadProgress = 0;
+    let loadTimer = null;
+
+    const starPalette = ["#FFFFFF", "#9BF6FF", "#FF85B3", "#FFD166", "#D8B4FE", "#78FFD6", "#38BDF8"];
+
+    function resizeGalaxy() {
+      if (!galaxyCanvas) return;
+      galaxyCanvas.width = window.innerWidth;
+      galaxyCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeGalaxy);
+
+    function initGalaxyObjects() {
+      resizeGalaxy();
+      const w = galaxyCanvas.width;
+      const h = galaxyCanvas.height;
+
+      stars3D = [];
+      for (let i = 0; i < 460; i++) {
+        const z = Math.random() * w;
+        stars3D.push({
+          x: (Math.random() - 0.5) * w * 2.4,
+          y: (Math.random() - 0.5) * h * 2.4,
+          z: z,
+          pz: z,
+          color: starPalette[i % starPalette.length]
+        });
+      }
+
+      /* อนุภาคกาแล็กซีเกลียวรอบแกนกลาง */
+      spiralArms = [];
+      const armCount = 4;
+      for (let i = 0; i < 220; i++) {
+        const arm = i % armCount;
+        const dist = 25 + Math.random() * Math.min(w, h) * 0.48;
+        const baseAngle = (arm * (Math.PI * 2 / armCount)) + dist * 0.014 + (Math.random() - 0.5) * 0.45;
+        spiralArms.push({
+          dist,
+          angle: baseAngle,
+          size: 1.2 + Math.random() * 2.6,
+          color: starPalette[i % starPalette.length]
+        });
+      }
+
+      shockwaves = [
+        { radius: 20, alpha: 0.9, color: "#9BF6FF" },
+        { radius: 140, alpha: 0.6, color: "#FF85B3" },
+        { radius: 260, alpha: 0.35, color: "#D8B4FE" }
+      ];
+
+      meteors = [];
+      for (let m = 0; m < 10; m++) {
+        meteors.push(createMeteor());
+      }
+    }
+
+    function createMeteor() {
+      return {
+        x: Math.random() * galaxyCanvas.width * 1.4,
+        y: -Math.random() * 350,
+        len: 120 + Math.random() * 160,
+        speed: 14 + Math.random() * 12,
+        color: starPalette[Math.floor(Math.random() * starPalette.length)]
+      };
+    }
+
+    function renderGalaxyFrame() {
+      if (!isIntroRunning) return;
+      const w = galaxyCanvas.width;
+      const h = galaxyCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      gCtx.fillStyle = "rgba(4, 1, 16, 0.26)";
+      gCtx.fillRect(0, 0, w, h);
+
+      /* 1. ดาวพุ่ง 3D ความเร็วแสง */
+      for (let i = 0; i < stars3D.length; i++) {
+        const s = stars3D[i];
+        s.pz = s.z;
+        s.z -= warpSpeed;
+
+        if (s.z <= 1) {
+          s.x = (Math.random() - 0.5) * w * 2.4;
+          s.y = (Math.random() - 0.5) * h * 2.4;
+          s.z = w;
+          s.pz = w;
+        }
+
+        const sx = cx + (s.x / s.z) * cx;
+        const sy = cy + (s.y / s.z) * cy;
+        const px = cx + (s.x / s.pz) * cx;
+        const py = cy + (s.y / s.pz) * cy;
+
+        const size = Math.max(0.7, (1 - s.z / w) * 4.2);
+        gCtx.strokeStyle = s.color;
+        gCtx.lineWidth = size;
+        gCtx.beginPath();
+        gCtx.moveTo(px, py);
+        gCtx.lineTo(sx, sy);
+        gCtx.stroke();
+      }
+
+      /* 2. กาแล็กซีเกลียวหมุนวนรอบใจกลาง */
+      spiralAngle += 0.025 + (warpSpeed * 0.0008);
+      for (let i = 0; i < spiralArms.length; i++) {
+        const p = spiralArms[i];
+        const a = p.angle + spiralAngle;
+        const gx = cx + Math.cos(a) * p.dist;
+        const gy = cy + Math.sin(a) * (p.dist * 0.62);
+
+        gCtx.fillStyle = p.color;
+        gCtx.beginPath();
+        gCtx.arc(gx, gy, p.size, 0, Math.PI * 2);
+        gCtx.fill();
+      }
+
+      /* 3. คลื่นพลังงานช็อกเวฟขยายออกจากใจกลาง */
+      const maxWave = Math.max(w, h) * 0.72;
+      for (let k = 0; k < shockwaves.length; k++) {
+        const sw = shockwaves[k];
+        sw.radius += 4.2 + (warpSpeed * 0.12);
+        sw.alpha = Math.max(0, 1 - sw.radius / maxWave);
+
+        gCtx.strokeStyle = sw.color;
+        gCtx.globalAlpha = sw.alpha * 0.55;
+        gCtx.lineWidth = 2.5;
+        gCtx.beginPath();
+        gCtx.arc(cx, cy, sw.radius, 0, Math.PI * 2);
+        gCtx.stroke();
+
+        if (sw.radius >= maxWave) {
+          sw.radius = 12;
+          sw.alpha = 0.95;
+        }
+      }
+      gCtx.globalAlpha = 1;
+
+      /* 4. แสงแฟลร์ซูเปอร์โนวาใจกลาง */
+      const coreGrad = gCtx.createRadialGradient(cx, cy, 4, cx, cy, 175);
+      coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+      coreGrad.addColorStop(0.25, "rgba(155, 246, 255, 0.28)");
+      coreGrad.addColorStop(0.55, "rgba(168, 85, 247, 0.16)");
+      coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      gCtx.fillStyle = coreGrad;
+      gCtx.beginPath();
+      gCtx.arc(cx, cy, 175, 0, Math.PI * 2);
+      gCtx.fill();
+
+      /* 5. ฝนดาวตกหลากสี */
+      for (let m = 0; m < meteors.length; m++) {
+        const mt = meteors[m];
+        mt.x -= mt.speed;
+        mt.y += mt.speed * 0.65;
+
+        const grad = gCtx.createLinearGradient(mt.x, mt.y, mt.x + mt.len, mt.y - mt.len * 0.65);
+        grad.addColorStop(0, mt.color);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+
+        gCtx.strokeStyle = grad;
+        gCtx.lineWidth = 2.8;
+        gCtx.beginPath();
+        gCtx.moveTo(mt.x, mt.y);
+        gCtx.lineTo(mt.x + mt.len, mt.y - mt.len * 0.65);
+        gCtx.stroke();
+
+        if (mt.x < -250 || mt.y > h + 250) {
+          meteors[m] = createMeteor();
+        }
+      }
+
+      galaxyAnimId = requestAnimationFrame(renderGalaxyFrame);
+    }
+
+    function startCosmicLoadSequence() {
+      const intro = document.getElementById("cosmicIntro");
+      const pctEl = document.getElementById("cosmicPct");
+      if (!intro) return;
+
+      if (loadTimer) clearInterval(loadTimer);
+      loadProgress = 0;
+      warpSpeed = 10;
+      intro.classList.remove("warping", "warp-out");
+
+      if (!isIntroRunning) {
+        isIntroRunning = true;
+        initGalaxyObjects();
+        renderGalaxyFrame();
+      }
+
+      loadTimer = setInterval(() => {
+        loadProgress += Math.floor(Math.random() * 6) + 3;
+        if (loadProgress >= 100) {
+          loadProgress = 100;
+          if (pctEl) pctEl.textContent = "100%";
+          clearInterval(loadTimer);
+          loadTimer = null;
+          triggerWarpToBoard();
+          return;
+        }
+        if (pctEl) pctEl.textContent = `${loadProgress}%`;
+        /* ยิ่งใกล้ 100% ดาวยิ่งพุ่งเร็วทะลุมิติ */
+        warpSpeed = 10 + (loadProgress * 0.45);
+      }, 65);
+    }
+
+    function triggerWarpToBoard() {
+      const intro = document.getElementById("cosmicIntro");
+      if (!intro || intro.classList.contains("warp-out")) return;
+
+      warpSpeed = 68;
+      intro.classList.add("warping");
+
+      setTimeout(() => {
+        intro.classList.add("warp-out");
+        setTimeout(() => {
+          isIntroRunning = false;
+          if (galaxyAnimId) cancelAnimationFrame(galaxyAnimId);
+          intro.classList.remove("warping");
+          warpSpeed = 10;
+        }, 850);
+      }, 280);
+    }
+
+    function replayCosmicIntro() {
+      startCosmicLoadSequence();
+    }
+
+    initGalaxyObjects();
+    renderGalaxyFrame();
+    startCosmicLoadSequence();
+
     const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_PASS = "4321";
 
@@ -1334,3 +1717,6 @@
   </script>
 </body>
 </html>
+
+
+ยูนิกิ้ต🦄👻
