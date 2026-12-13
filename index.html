@@ -27,6 +27,264 @@
       background: linear-gradient(135deg, #89F7FE 0%, #66A6FF 50%, #FDE2E4 100%);
     }
 
+    /* ===== โหมดแคนดี ===== */
+    body.candy-mode .card {
+      animation: candyBounce 1.15s ease-in-out infinite alternate;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(#FFFFFF, #FFF7FB) padding-box,
+        linear-gradient(135deg, #FF4D8D, #FFD166, #06D6A0, #4CC9F0, #C77DFF) border-box;
+      background-size: 100% 100%, 260% 260%;
+      box-shadow: 0 10px 24px rgba(255, 77, 141, 0.25);
+    }
+    body.candy-mode .card:nth-child(even) {
+      animation-delay: 0.28s;
+    }
+    @keyframes candyBounce {
+      0% { transform: translateY(0px) rotate(-0.8deg) scale(0.99); }
+      100% { transform: translateY(-6px) rotate(0.8deg) scale(1.02); }
+    }
+
+    /* ===== โหมดสปอตไลต์ ===== */
+    .spotlight-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 26, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .spotlight-overlay.open {
+      display: flex;
+    }
+    .spotlight-stage {
+      background: linear-gradient(160deg, #FFFFFF 0%, #FFF0F8 100%);
+      border: 3px solid #FFD166;
+      border-radius: 28px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 209, 102, 0.65), 0 0 90px rgba(255, 117, 140, 0.45);
+      animation: spotPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes spotPop {
+      0% { transform: scale(0.75); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spotlight-badge {
+      display: inline-block;
+      background: linear-gradient(45deg, #FF758C, #FF416C);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(255, 65, 108, 0.35);
+    }
+    .spotlight-img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .spotlight-close {
+      margin-top: 14px;
+      background: linear-gradient(45deg, #8E2DE2, #FF416C);
+      color: #fff;
+      border: none;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== โหมดสุ่มรูปคำใบ้ขอขวัญเพื่อน (ขึ้นจอทุกคน) ===== */
+    .event-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, #2E1065 0%, #13072E 60%, #070214 100%);
+      z-index: 1800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .event-overlay.open {
+      display: flex;
+    }
+    .event-box {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 244, 250, 0.97) 100%);
+      border: 3px solid #FBBF24;
+      border-radius: 28px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(251, 191, 36, 0.45);
+    }
+    .event-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 800;
+      background: linear-gradient(45deg, #FF416C, #8E2DE2, #0EA5E9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .prize-preview-box {
+      width: 140px;
+      height: 140px;
+      margin: 8px auto 12px;
+      border-radius: 20px;
+      border: 3px dashed #F472B6;
+      background: #FFF0F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(244, 114, 182, 0.22);
+    }
+    .prize-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .prize-placeholder {
+      color: #9D174D;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px;
+    }
+
+    /* กรอบรูปคำใบ้ที่เด้งสุ่มๆ กลางจอ */
+    .hint-roulette-stage {
+      width: 250px;
+      height: 250px;
+      max-width: 78vw;
+      max-height: 44vh;
+      margin: 12px auto;
+      border-radius: 26px;
+      border: 4px solid #F472B6;
+      background: linear-gradient(135deg, #FDF2F8, #EDE9FE);
+      box-shadow: 0 12px 32px rgba(142, 45, 226, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hint-roulette-stage.pop-spin {
+      animation: hintPopBurst 0.14s ease;
+      border-color: #FFD166;
+      box-shadow: 0 0 28px rgba(255, 117, 140, 0.65);
+    }
+    .hint-roulette-stage.locked-win {
+      border-color: #10B981;
+      box-shadow: 0 0 34px rgba(16, 185, 129, 0.8);
+    }
+    @keyframes hintPopBurst {
+      0% { transform: scale(0.86) rotate(-3deg); }
+      60% { transform: scale(1.06) rotate(2.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .hint-roulette-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hint-roulette-empty {
+      padding: 16px;
+      color: #7E22CE;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .hint-roulette-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.82);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .event-status-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #6B21A8;
+      min-height: 28px;
+      margin: 8px 0;
+    }
+    .winner-banner {
+      display: none;
+      background: linear-gradient(90deg, #FEF3C7, #FCE7F3, #E0F2FE);
+      border: 2.5px solid #F59E0B;
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .winner-banner.show {
+      display: block;
+      animation: spotPop 0.35s ease;
+    }
+    .winner-slot-big {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #BE185D;
+    }
+    .event-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .event-btn-primary {
+      background: linear-gradient(45deg, #FF758C, #FF416C);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 65, 108, 0.35);
+    }
+    .event-btn-secondary {
+      background: #fff;
+      color: #6B21A8;
+      border: 2px solid #C084FC;
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .event-btn-leave {
+      background: #F3F4F6;
+      color: #374151;
+      border: 2px solid #D1D5DB;
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
     /* ===== ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกรอบ ไม่มีปุ่ม มีแค่กำลังโหลด) ===== */
     .cosmic-intro {
       position: fixed;
@@ -237,7 +495,7 @@
     }
     .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
 
-    .theme-btn, .match-btn, .toggle-accept-btn {
+    .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn {
       background: #fff;
       padding: 7px 14px;
       border-radius: 12px;
@@ -268,6 +526,34 @@
       background: #F1F5F9;
       border-color: #94A3B8;
       color: #475569;
+    }
+    .spot-btn {
+      border: 1.5px solid #F59E0B;
+      color: #B45309;
+    }
+    .spot-btn.active {
+      background: linear-gradient(45deg, #F59E0B, #FF416C);
+      color: #fff;
+      border-color: transparent;
+    }
+    .candy-btn {
+      border: 1.5px solid #EC4899;
+      color: #BE185D;
+    }
+    .candy-btn.active {
+      background: linear-gradient(45deg, #FF4D8D, #FFD166);
+      color: #1F2937;
+      border-color: transparent;
+    }
+    .backup-btn {
+      border: 1.5px solid #3B82F6;
+      color: #1D4ED8;
+    }
+    .event-open-btn {
+      background: linear-gradient(45deg, #F59E0B, #FF416C, #8E2DE2);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 14px rgba(255, 65, 108, 0.35);
     }
 
     .progress-wrap {
@@ -372,7 +658,7 @@
 
     .admin-timer-box {
       display: none;
-      max-width: 880px;
+      max-width: 960px;
       margin: 0 auto 20px;
       background: rgba(255, 255, 255, 0.92);
       border: 2px dashed #FF6B81;
@@ -524,7 +810,8 @@
       position: relative;
     }
     .card.has-image .photo-box { border: none; cursor: zoom-in; }
-    body.admin-mode.match-mode .card.has-image .photo-box { cursor: pointer; }
+    body.admin-mode.match-mode .card.has-image .photo-box,
+    body.admin-mode.spotlight-pick-mode .card .photo-box { cursor: pointer; }
     body.hints-hidden .card.has-image .photo-box { cursor: default; background: #F3E8FF; }
     .photo-box img {
       width: 100%;
@@ -670,7 +957,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s ease;
-      z-index: 1100;
+      z-index: 2200;
     }
     .toast.show {
       opacity: 1;
@@ -778,7 +1065,7 @@
 </head>
 <body>
 
-  <!-- ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกล่อง ไม่มีปุ่ม มีแค่กำลังโหลด) -->
+  <!-- ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกรอบ ไม่มีปุ่ม มีแค่กำลังโหลด) -->
   <div id="cosmicIntro" class="cosmic-intro">
     <div class="nebula-1"></div>
     <div class="nebula-2"></div>
@@ -790,10 +1077,53 @@
     </div>
   </div>
 
+  <!-- โหมดสปอตไลต์ -->
+  <div id="spotlightOverlay" class="spotlight-overlay" onclick="closeSpotlightFromBackdrop(event)">
+    <div class="spotlight-stage" onclick="event.stopPropagation()">
+      <div id="spotlightBadge" class="spotlight-badge">🔦 สปอตไลต์</div>
+      <div id="spotlightBody"></div>
+      <button id="spotlightCloseBtn" class="spotlight-close" onclick="closeSpotlightRemote()">ปิดสปอตไลต์</button>
+    </div>
+  </div>
+
+  <!-- โหมดสุ่มรูปคำใบ้ขอขวัญเพื่อน (ขึ้นจอทุกคน) -->
+  <div id="eventOverlay" class="event-overlay">
+    <div class="event-box">
+      <h2 class="event-title">🎁 สุ่มรูปคำใบ้ขอขวัญเพื่อน</h2>
+
+      <div class="prize-preview-box" id="prizePreviewBox">
+        <div class="prize-placeholder">ยังไม่ได้ใส่รูปรางวัล</div>
+      </div>
+
+      <div id="eventAdminSetup" style="display:none; margin-bottom:10px;">
+        <input type="file" id="prizePhotoInput" accept="image/*" style="display:none;" onchange="handlePrizePhotoSelected(event)">
+        <button class="event-btn-secondary" onclick="document.getElementById('prizePhotoInput').click()">🖼️ ใส่รูปรางวัลก่อนเริ่มเกม</button>
+        <button class="event-btn-primary" id="startDrawBtn" onclick="startFiveSecDraw()">🎲 สุ่มรูปคำใบ้ (ลุ้น 5 วิ)</button>
+      </div>
+
+      <div id="eventStatusText" class="event-status-text">เตรียมตัวลุ้นรูปคำใบ้ขอขวัญเพื่อน...</div>
+
+      <div id="hintRouletteStage" class="hint-roulette-stage">
+        <div class="hint-roulette-empty">รอสุ่มรูปคำใบ้ที่เพื่อนส่งมา...</div>
+      </div>
+
+      <div id="winnerBanner" class="winner-banner">
+        <div>🎁 ขอขวัญเพื่อนจากรูปของ</div>
+        <div id="winnerSlotBig" class="winner-slot-big">-</div>
+      </div>
+
+      <div class="event-actions">
+        <button id="leaveEventBtn" class="event-btn-leave" onclick="dismissEventForSelf()">🚪 ออกจากหน้าต่างนี้</button>
+        <button id="closeEventBtn" class="event-btn-secondary" onclick="closeEventRemote()" style="display:none;">❌ ปิดหน้าต่างอีเวนต์ทั้งห้อง</button>
+      </div>
+    </div>
+  </div>
+
   <div id="loading">กำลังอัปโหลดรูปคำใบ้... ✨</div>
   <div id="toast" class="toast">🎉 ส่งรูปคำใบ้เรียบร้อยแล้ว!</div>
 
   <input type="file" id="extraPhotoInput" accept="image/*" style="display:none;" onchange="handleExtraPhotoSelected(event)">
+  <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonSelected(event)">
 
   <div id="previewModal" class="modal-backdrop" onclick="closePreview(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -842,10 +1172,15 @@
       <input type="datetime-local" id="deadlineInput">
       <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลา</button>
       <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลา</button>
+      <button class="event-open-btn" onclick="openEventLobbyRemote()">🎁 สุ่มรูปขอขวัญเพื่อน</button>
+      <button class="spot-btn" id="spotToggleBtn" onclick="toggleSpotlightPickMode()">🔦 โหมดสปอตไลต์</button>
+      <button class="candy-btn" id="candyToggleBtn" onclick="toggleCandyMode()">🍬 โหมดแคนดี</button>
+      <button class="theme-btn" id="themeBtn" onclick="handleThemeAdminClick()">🎨 ธีม: ชมพูฟ้า (ล็อกห้อง)</button>
+      <button class="backup-btn" onclick="exportBackupJson()">📦 สำรองข้อมูล</button>
+      <button class="backup-btn" onclick="document.getElementById('restoreJsonInput').click()">📥 กู้คืนข้อมูล</button>
       <button class="toggle-accept-btn" id="toggleAcceptBtn" onclick="toggleExtraHintAccept()">คำใบ้เพิ่ม: เปิด</button>
       <button class="toggle-hints-btn" id="toggleHintsBtn" onclick="toggleHintsHidden()">🙈 ซ่อนรูปคำใบ้</button>
       <button class="match-btn" id="matchToggle" onclick="toggleMatchMode()">🎯 จับคู่เทียบ</button>
-      <button class="theme-btn" id="themeBtn" onclick="cycleTheme()">🎨 ธีม: ชมพูฟ้า</button>
     </div>
   </div>
 
@@ -896,7 +1231,6 @@
         });
       }
 
-      /* อนุภาคกาแล็กซีเกลียวรอบแกนกลาง */
       spiralArms = [];
       const armCount = 4;
       for (let i = 0; i < 220; i++) {
@@ -943,7 +1277,6 @@
       gCtx.fillStyle = "rgba(4, 1, 16, 0.26)";
       gCtx.fillRect(0, 0, w, h);
 
-      /* 1. ดาวพุ่ง 3D ความเร็วแสง */
       for (let i = 0; i < stars3D.length; i++) {
         const s = stars3D[i];
         s.pz = s.z;
@@ -970,7 +1303,6 @@
         gCtx.stroke();
       }
 
-      /* 2. กาแล็กซีเกลียวหมุนวนรอบใจกลาง */
       spiralAngle += 0.025 + (warpSpeed * 0.0008);
       for (let i = 0; i < spiralArms.length; i++) {
         const p = spiralArms[i];
@@ -984,7 +1316,6 @@
         gCtx.fill();
       }
 
-      /* 3. คลื่นพลังงานช็อกเวฟขยายออกจากใจกลาง */
       const maxWave = Math.max(w, h) * 0.72;
       for (let k = 0; k < shockwaves.length; k++) {
         const sw = shockwaves[k];
@@ -1005,7 +1336,6 @@
       }
       gCtx.globalAlpha = 1;
 
-      /* 4. แสงแฟลร์ซูเปอร์โนวาใจกลาง */
       const coreGrad = gCtx.createRadialGradient(cx, cy, 4, cx, cy, 175);
       coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.55)");
       coreGrad.addColorStop(0.25, "rgba(155, 246, 255, 0.28)");
@@ -1016,7 +1346,6 @@
       gCtx.arc(cx, cy, 175, 0, Math.PI * 2);
       gCtx.fill();
 
-      /* 5. ฝนดาวตกหลากสี */
       for (let m = 0; m < meteors.length; m++) {
         const mt = meteors[m];
         mt.x -= mt.speed;
@@ -1068,7 +1397,6 @@
           return;
         }
         if (pctEl) pctEl.textContent = `${loadProgress}%`;
-        /* ยิ่งใกล้ 100% ดาวยิ่งพุ่งเร็วทะลุมิติ */
         warpSpeed = 10 + (loadProgress * 0.45);
       }, 65);
     }
@@ -1110,9 +1438,14 @@
     const deadlineRef = rootDb.ref("buddy_deadline");
     const hideHintsRef = rootDb.ref("buddy_hide_hints");
     const compareViewRef = rootDb.ref("buddy_compare_view");
+    const lockedThemeRef = rootDb.ref("buddy_locked_theme");
+    const candyModeRef = rootDb.ref("buddy_candy_mode");
+    const spotlightRef = rootDb.ref("buddy_spotlight_card");
+    const eventStateRef = rootDb.ref("buddy_lucky_event");
 
     const board = document.getElementById("board");
     const teachers = ["คุณครูเดือน👸ส่งได้เเล้ว", "คุณครูอัพ🤴ส่งได้เเล้ว"];
+
     const themes = [
       { cls: "", name: "ชมพูฟ้า" },
       { cls: "theme-mint", name: "มิ้นต์พีช" },
@@ -1138,20 +1471,42 @@
     let pickedPairs = [];
     let isSyncCompareOpen = false;
 
+    let isCandyMode = false;
+    let isSpotlightPickMode = false;
+    let currentSpotlightData = null;
+
+    let currentPrizeBase64 = "";
+    let drawIntervalId = null;
+    let lastAnimatedDrawSeed = null;
+    let dismissedSessionKey = null;
+
+    /* ===== ธีม & ล็อกธีมทั้งห้อง ===== */
     function applyTheme(idx) {
       themeIdx = ((idx % themes.length) + themes.length) % themes.length;
       document.body.classList.remove("theme-mint", "theme-berry", "theme-peach", "theme-sky");
       if (themes[themeIdx].cls) {
         document.body.classList.add(themes[themeIdx].cls);
       }
-      document.getElementById("themeBtn").textContent = `🎨 ธีม: ${themes[themeIdx].name}`;
+      const btn = document.getElementById("themeBtn");
+      if (btn) btn.textContent = `🎨 ธีม: ${themes[themeIdx].name} (ล็อกห้อง)`;
       try { localStorage.setItem("buddy_theme_idx", String(themeIdx)); } catch (e) {}
     }
 
-    function cycleTheme() {
-      applyTheme(themeIdx + 1);
-      showToast(`🎨 เปลี่ยนเป็นธีม "${themes[themeIdx].name}" แล้ว!`);
+    function handleThemeAdminClick() {
+      if (!isAdmin) return;
+      const nextIdx = (themeIdx + 1) % themes.length;
+      applyTheme(nextIdx);
+      lockedThemeRef.set(nextIdx).then(() => {
+        showToast(`🎨 ล็อกธีม "${themes[nextIdx].name}" ให้ทั้งห้องแล้ว!`);
+      });
     }
+
+    lockedThemeRef.on("value", (snapshot) => {
+      if (snapshot.exists()) {
+        const idx = Number(snapshot.val());
+        if (!Number.isNaN(idx)) applyTheme(idx);
+      }
+    });
 
     (function initSavedTheme() {
       try {
@@ -1159,6 +1514,358 @@
         if (!Number.isNaN(saved)) applyTheme(saved);
       } catch (e) {}
     })();
+
+    /* ===== โหมดแคนดี ===== */
+    function applyCandyMode(active) {
+      isCandyMode = Boolean(active);
+      document.body.classList.toggle("candy-mode", isCandyMode);
+      const btn = document.getElementById("candyToggleBtn");
+      if (btn) btn.classList.toggle("active", isCandyMode);
+    }
+
+    function toggleCandyMode() {
+      if (!isAdmin) return;
+      const next = !isCandyMode;
+      applyCandyMode(next);
+      candyModeRef.set(next);
+    }
+
+    candyModeRef.on("value", (snapshot) => {
+      applyCandyMode(snapshot.exists() ? Boolean(snapshot.val()) : false);
+    });
+
+    /* ===== โหมดสปอตไลต์ ===== */
+    function toggleSpotlightPickMode() {
+      if (!isAdmin) return;
+      if (isMatchMode) resetMatchMode();
+      isSpotlightPickMode = !isSpotlightPickMode;
+      document.body.classList.toggle("spotlight-pick-mode", isSpotlightPickMode);
+      document.getElementById("spotToggleBtn").classList.toggle("active", isSpotlightPickMode);
+      if (isSpotlightPickMode) {
+        showToast("🔦 จิ้มเลือกการ์ดใบไหน จะส่องไฟสปอตไลต์ขึ้นจอทุกคน!");
+      } else {
+        spotlightRef.set({ active: false });
+      }
+    }
+
+    function renderSpotlight(data) {
+      currentSpotlightData = data;
+      const overlay = document.getElementById("spotlightOverlay");
+      const badge = document.getElementById("spotlightBadge");
+      const bodyEl = document.getElementById("spotlightBody");
+      const closeBtn = document.getElementById("spotlightCloseBtn");
+
+      if (!data || !data.active) {
+        overlay.classList.remove("open");
+        return;
+      }
+
+      badge.textContent = `🔦 สปอตไลต์: ${data.label}`;
+      if (isHintsHidden) {
+        bodyEl.innerHTML = `<div style="padding:36px 12px;font-weight:700;color:#6B21A8;">🙈 ซ่อนรูปคำใบ้อยู่</div>`;
+      } else if (data.src) {
+        bodyEl.innerHTML = `<img class="spotlight-img" src="${encodeURI(data.src)}" alt="สปอตไลต์ ${data.label}">`;
+      } else {
+        bodyEl.innerHTML = `<div style="padding:36px 12px;font-weight:700;color:#9D174D;">🫧 ช่องนี้ยังไม่ได้ส่งรูปคำใบ้</div>`;
+      }
+
+      closeBtn.style.display = isAdmin ? "inline-block" : "none";
+      overlay.classList.add("open");
+    }
+
+    function closeSpotlightFromBackdrop(e) {
+      if (e.target.id === "spotlightOverlay" && isAdmin) {
+        closeSpotlightRemote();
+      }
+    }
+
+    function closeSpotlightRemote() {
+      if (!isAdmin) return;
+      isSpotlightPickMode = false;
+      document.body.classList.remove("spotlight-pick-mode");
+      document.getElementById("spotToggleBtn").classList.remove("active");
+      spotlightRef.set({ active: false });
+    }
+
+    spotlightRef.on("value", (snapshot) => {
+      renderSpotlight(snapshot.val());
+    });
+
+    /* ===== สำรองข้อมูล / กู้คืนข้อมูล (JSON) ===== */
+    function exportBackupJson() {
+      if (!isAdmin) return;
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        buddy_hints: currentData,
+        buddy_extra_hint_photos: currentExtraPhotos,
+        buddy_deadline: deadlineTs,
+        buddy_extra_hint_open: isExtraHintOpen,
+        buddy_hide_hints: isHintsHidden,
+        buddy_locked_theme: themeIdx,
+        buddy_candy_mode: isCandyMode
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `buddy-board-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📦 ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อย!");
+    }
+
+    function handleRestoreJsonSelected(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file || !isAdmin) return;
+
+      if (!confirm("ยืนยันที่จะกู้คืนข้อมูลจากไฟล์สำรองนี้ทับข้อมูลปัจจุบันบนบอร์ดใช่ไหม?")) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const promises = [];
+          if (parsed.buddy_hints !== undefined) promises.push(db.set(parsed.buddy_hints));
+          if (parsed.buddy_extra_hint_photos !== undefined) promises.push(extraPhotosDb.set(parsed.buddy_extra_hint_photos));
+          if (parsed.buddy_deadline !== undefined) promises.push(deadlineRef.set(parsed.buddy_deadline));
+          if (parsed.buddy_extra_hint_open !== undefined) promises.push(extraHintOpenRef.set(Boolean(parsed.buddy_extra_hint_open)));
+          if (parsed.buddy_hide_hints !== undefined) promises.push(hideHintsRef.set(Boolean(parsed.buddy_hide_hints)));
+          if (parsed.buddy_locked_theme !== undefined) promises.push(lockedThemeRef.set(Number(parsed.buddy_locked_theme) || 0));
+          if (parsed.buddy_candy_mode !== undefined) promises.push(candyModeRef.set(Boolean(parsed.buddy_candy_mode)));
+
+          Promise.all(promises).then(() => {
+            showToast("📥 กู้คืนข้อมูลจากไฟล์สำรองสำเร็จแล้ว!");
+          });
+        } catch (err) {
+          alert("ไฟล์สำรองไม่ถูกต้อง: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ===== สุ่มรูปคำใบ้ที่เพื่อนส่งมาจริง ===== */
+    function getSubmittedHintPool() {
+      const pool = [];
+      for (let i = 1; i <= 40; i++) {
+        if (currentData[i]) {
+          pool.push({ id: String(i), label: "เลขที่ " + i, src: currentData[i] });
+        }
+      }
+      teachers.forEach((t) => {
+        if (currentData[t]) {
+          pool.push({ id: t, label: t, src: currentData[t] });
+        }
+      });
+      return pool;
+    }
+
+    function renderRouletteCard(item, isFinalWinner = false) {
+      const stage = document.getElementById("hintRouletteStage");
+      stage.classList.remove("pop-spin", "locked-win");
+      void stage.offsetWidth;
+
+      if (!item || !item.src) {
+        stage.innerHTML = `<div class="hint-roulette-empty">ยังไม่มีรูปคำใบ้ที่เพื่อนส่งมาเลย</div>`;
+        return;
+      }
+
+      stage.classList.add(isFinalWinner ? "locked-win" : "pop-spin");
+      stage.innerHTML = `
+        <img src="${encodeURI(item.src)}" alt="${item.label}">
+        <div class="hint-roulette-tag">${isFinalWinner ? "🎁 " + item.label : "✨ กำลังสุ่มรูป..."}</div>
+      `;
+    }
+
+    function renderPrizePreview(src) {
+      const box = document.getElementById("prizePreviewBox");
+      if (src) {
+        box.innerHTML = `<img src="${encodeURI(src)}" alt="รูปรางวัล">`;
+      } else {
+        box.innerHTML = `<div class="prize-placeholder">ยังไม่ได้ใส่รูปรางวัล</div>`;
+      }
+    }
+
+    function openEventLobbyRemote() {
+      if (!isAdmin) return;
+      dismissedSessionKey = null;
+      eventStateRef.set({
+        active: true,
+        sessionId: Date.now(),
+        phase: "setup",
+        prizeImage: currentPrizeBase64 || "",
+        winner: null,
+        drawSeed: null
+      });
+    }
+
+    function dismissEventForSelf() {
+      dismissedSessionKey = String(lastAnimatedDrawSeed || "lobby");
+      document.getElementById("eventOverlay").classList.remove("open");
+      if (drawIntervalId) {
+        clearInterval(drawIntervalId);
+        drawIntervalId = null;
+      }
+      showToast("🚪 ออกจากหน้าต่างอีเวนต์บนจอคุณแล้ว");
+    }
+
+    function closeEventRemote() {
+      if (!isAdmin) return;
+      if (drawIntervalId) {
+        clearInterval(drawIntervalId);
+        drawIntervalId = null;
+      }
+      eventStateRef.set({ active: false });
+    }
+
+    function handlePrizePhotoSelected(event) {
+      const file = event.target.files[0];
+      event.target.value = "";
+      if (!file || !isAdmin) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const MAX_WIDTH = 450;
+          const scale = Math.min(1, MAX_WIDTH / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+          currentPrizeBase64 = compressed;
+          renderPrizePreview(compressed);
+          eventStateRef.child("prizeImage").set(compressed);
+          showToast("🎁 อัปเดตรูปรางวัลเรียบร้อย!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startFiveSecDraw() {
+      if (!isAdmin) return;
+      const pool = getSubmittedHintPool();
+      if (pool.length === 0) {
+        showToast("🫧 ยังไม่มีรูปคำใบ้ที่เพื่อนส่งมาให้สุ่มเลยนะ!");
+        return;
+      }
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const seed = Date.now();
+      eventStateRef.update({
+        phase: "drawing",
+        prizeImage: currentPrizeBase64 || "",
+        winner: chosen,
+        drawSeed: seed
+      });
+    }
+
+    function runSyncedHintRoulette(winnerItem) {
+      if (drawIntervalId) {
+        clearInterval(drawIntervalId);
+        drawIntervalId = null;
+      }
+
+      const pool = getSubmittedHintPool();
+      const candidates = pool.length > 0 ? pool : (winnerItem ? [winnerItem] : []);
+      const statusEl = document.getElementById("eventStatusText");
+      const winnerBanner = document.getElementById("winnerBanner");
+      const winnerBig = document.getElementById("winnerSlotBig");
+      const startBtn = document.getElementById("startDrawBtn");
+
+      winnerBanner.classList.remove("show");
+      if (startBtn) startBtn.disabled = true;
+
+      const totalDuration = 5000;
+      const startedAt = Date.now();
+      let lastIdx = -1;
+
+      drawIntervalId = setInterval(() => {
+        const elapsed = Date.now() - startedAt;
+        const remainSec = Math.max(0, Math.ceil((totalDuration - elapsed) / 1000));
+        statusEl.textContent = `🎲 กำลังสุ่มรูปคำใบ้ที่เพื่อนส่งมา... เหลืออีก ${remainSec} วินาที!`;
+
+        if (candidates.length > 0) {
+          let randIdx = Math.floor(Math.random() * candidates.length);
+          if (candidates.length > 1 && randIdx === lastIdx) {
+            randIdx = (randIdx + 1) % candidates.length;
+          }
+          lastIdx = randIdx;
+          renderRouletteCard(candidates[randIdx], false);
+        }
+
+        if (elapsed >= totalDuration) {
+          clearInterval(drawIntervalId);
+          drawIntervalId = null;
+
+          renderRouletteCard(winnerItem, true);
+          statusEl.textContent = "🎊 เฉลยรูปคำใบ้ที่สุ่มได้แล้ว!";
+          winnerBig.textContent = winnerItem ? winnerItem.label : "-";
+          winnerBanner.classList.add("show");
+          launchConfetti();
+          if (startBtn) startBtn.disabled = false;
+        }
+      }, 150);
+    }
+
+    eventStateRef.on("value", (snapshot) => {
+      const val = snapshot.val();
+      const overlay = document.getElementById("eventOverlay");
+      const adminSetup = document.getElementById("eventAdminSetup");
+      const closeBtn = document.getElementById("closeEventBtn");
+      const leaveBtn = document.getElementById("leaveEventBtn");
+      const statusEl = document.getElementById("eventStatusText");
+      const winnerBanner = document.getElementById("winnerBanner");
+      const winnerBig = document.getElementById("winnerSlotBig");
+      const stage = document.getElementById("hintRouletteStage");
+
+      if (!val || !val.active) {
+        dismissedSessionKey = null;
+        overlay.classList.remove("open");
+        if (drawIntervalId) {
+          clearInterval(drawIntervalId);
+          drawIntervalId = null;
+        }
+        return;
+      }
+
+      const currentKey = String(val.drawSeed || val.sessionId || "lobby");
+      if (!isAdmin && dismissedSessionKey === currentKey) {
+        overlay.classList.remove("open");
+        return;
+      }
+
+      overlay.classList.add("open");
+      adminSetup.style.display = isAdmin ? "block" : "none";
+      closeBtn.style.display = isAdmin ? "inline-block" : "none";
+      leaveBtn.style.display = isAdmin ? "none" : "inline-block";
+
+      if (val.prizeImage !== undefined) {
+        currentPrizeBase64 = val.prizeImage || "";
+        renderPrizePreview(currentPrizeBase64);
+      }
+
+      if (val.phase === "drawing" && val.winner && val.drawSeed && val.drawSeed !== lastAnimatedDrawSeed) {
+        lastAnimatedDrawSeed = val.drawSeed;
+        runSyncedHintRoulette(val.winner);
+      } else if (val.phase === "setup") {
+        winnerBanner.classList.remove("show");
+        stage.classList.remove("pop-spin", "locked-win");
+        stage.innerHTML = `<div class="hint-roulette-empty">รอสุ่มรูปคำใบ้ที่เพื่อนส่งมา...</div>`;
+        statusEl.textContent = isAdmin
+          ? "ใส่รูปรางวัลแล้วกด 'สุ่มรูปคำใบ้ (ลุ้น 5 วิ)' ได้เลย!"
+          : "รอแอดมินเริ่มสุ่มรูปคำใบ้ขอขวัญเพื่อน...";
+      } else if (val.winner && (!val.drawSeed || Date.now() - val.drawSeed >= 5000)) {
+        renderRouletteCard(val.winner, true);
+        statusEl.textContent = "🎊 เฉลยรูปคำใบ้ที่สุ่มได้แล้ว!";
+        winnerBig.textContent = val.winner.label;
+        winnerBanner.classList.add("show");
+      }
+    });
 
     function applyExtraHintOpenState() {
       document.body.classList.toggle("extra-hint-closed", !isExtraHintOpen);
@@ -1249,6 +1956,11 @@
         showToast("🙈 ตอนนี้ซ่อนรูปอยู่ ยังจับคู่เทียบไม่ได้นะ");
         return;
       }
+      if (isSpotlightPickMode) {
+        isSpotlightPickMode = false;
+        document.body.classList.remove("spotlight-pick-mode");
+        document.getElementById("spotToggleBtn").classList.remove("active");
+      }
       isMatchMode = !isMatchMode;
       pickedPairs = [];
       document.body.classList.toggle("match-mode", isMatchMode);
@@ -1261,6 +1973,17 @@
     }
 
     function handleCardImageClick(id, label, src) {
+      if (isAdmin && isSpotlightPickMode) {
+        spotlightRef.set({
+          active: true,
+          id: id,
+          label: label,
+          src: src || "",
+          updatedAt: Date.now()
+        });
+        return;
+      }
+
       if (isHintsHidden) return;
 
       if (isAdmin && isMatchMode) {
@@ -1343,6 +2066,9 @@
         if (isSyncCompareOpen) {
           closePreview(null, true);
         }
+      }
+      if (currentSpotlightData && currentSpotlightData.active) {
+        renderSpotlight(currentSpotlightData);
       }
       const btn = document.getElementById("toggleHintsBtn");
       if (btn) {
@@ -1482,7 +2208,7 @@
         const lockText = isExpired ? "หมดเวลาส่งรูปแล้วจ้า" : "แตะเพื่อใส่รูปคำใบ้";
         const lockIcon = isExpired ? "🔒" : "📸";
         photoHtml = `
-          <div class="photo-box">
+          <div class="photo-box" onclick='if(isAdmin && isSpotlightPickMode) handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, "")'>
             <label class="upload-label" onclick="return handleSlotClick(event)">
               <span>${lockIcon}</span>
               <div>${lockText}</div>
@@ -1525,6 +2251,10 @@
     }
 
     function handleSlotClick(event) {
+      if (isAdmin && isSpotlightPickMode) {
+        event.preventDefault();
+        return false;
+      }
       if (isExpired) {
         event.preventDefault();
         alert("หมดเวลานับถอยหลังแล้วจ้า ตอนนี้ล็อกไม่ให้ส่งรูปเพิ่มแล้วนะ!");
@@ -1688,6 +2418,9 @@
     function toggleAdmin() {
       if (isAdmin) {
         isAdmin = false;
+        isSpotlightPickMode = false;
+        document.body.classList.remove("spotlight-pick-mode");
+        document.getElementById("spotToggleBtn").classList.remove("active");
         resetMatchMode();
         document.body.classList.remove("admin-mode");
         document.getElementById("adminToggle").classList.remove("active");
@@ -1700,6 +2433,7 @@
           document.body.classList.add("admin-mode");
           document.getElementById("adminToggle").classList.add("active");
           document.getElementById("adminToggle").innerText = "🔓 ออกโหมดแอดมิน";
+          renderBoard();
         } else if (pass !== null) {
           alert("รหัสไม่ถูกต้อง!");
         }
@@ -1717,6 +2451,3 @@
   </script>
 </body>
 </html>
-
-
-ยูนิกิ้ต🦄👻
