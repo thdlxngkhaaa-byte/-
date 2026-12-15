@@ -2353,7 +2353,7 @@
 
       const pad = (n) => String(n).padStart(2, "0");
       const dayText = days > 0 ? `${days} วัน ` : "";
-      box.textContent = `⏳ เหลือเวลาส่งรูป: ${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      box.textContent = `⏳ เหลือเวลาส่งคำใบ้เพิ่ม: ${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
       applyLockClass();
       if (prevExpired !== isExpired) renderBoard();
     }
