@@ -470,7 +470,12 @@
       padding: 6px 16px;
       border-radius: 50px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+    }
+    .countdown-box.extra-timer {
+      background: #FFF7ED;
+      border-color: #FB923C;
+      color: #C2410C;
     }
     .countdown-box.expired {
       background: #FFE4E6;
@@ -679,6 +684,7 @@
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
+      margin-bottom: 10px;
     }
     .timer-controls input[type="datetime-local"] {
       padding: 7px 12px;
@@ -865,6 +871,7 @@
     body.hints-hidden .extra-photo-box .extra-secret-mask {
       display: flex;
     }
+    /* ปุ่มลบคำใบ้เสริม: แสดงเฉพาะตอนเป็นแอดมินเท่านั้น */
     .del-extra-btn {
       margin-top: 4px;
       background: #FB923C;
@@ -875,6 +882,10 @@
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
+      display: none;
+    }
+    body.admin-mode .del-extra-btn {
+      display: inline-block;
     }
 
     .corner-hint-btn {
@@ -896,6 +907,13 @@
       background: #F1F5F9;
       border-color: #CBD5E1;
       color: #94A3B8;
+    }
+    body.admin-mode.extra-hint-closed .corner-hint-btn {
+      pointer-events: auto;
+      opacity: 1;
+      background: #FFF0F6;
+      border-color: #F472B6;
+      color: #BE185D;
     }
 
     .upload-label {
@@ -1135,11 +1153,12 @@
 
   <div class="header">
     <h1>🕵️‍♂️ บอร์ดคำใบ้ บัดดี้-บัดเดอร์ ✨</h1>
-    <p>ใส่รูปในช่องของเลขที่ตัวเองได้เลยนะ🦄 ปล.ขอไม่ใส่ข้อความกวนๆๆนะ เเละให้ส่งในช่องของบัดดี้ตัวเองห้ามส่งในช่องตัวเอง เด็ดขาด😾 🙌🏻เช่น เลขที่43 ได้ เลขที่44 ก้ให้ส่งในช่องเลขที่44 ปล(2)ถ้าบัดเดอร์ไม่ส่งคำใบ้ให้บัดดี้ของตนเอง ทั้งบัดเดอร์และบัดดี้จะโดนทำโทษไปด้วย!</p>
+    <p>ใส่รูปในช่องของเลขที่ตัวเองได้เลยนะ🦄 ปล.ขอไม่ใส่ข้อความกวนๆๆนะ!</p>
     <div class="hidden-banner">🙈 แอดมินซ่อนรูปคำใบ้ชั่วคราวอยู่นะ ตอนนี้ยังไม่เปิดให้ดูรูป</div>
     <div class="top-bar">
       <div id="submittedCount" class="status-pill">📸 ส่งแล้ว: 0 / 42 ช่อง</div>
       <div id="countdownDisplay" class="countdown-box">⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง</div>
+      <div id="extraCountdownDisplay" class="countdown-box extra-timer">✨ คำใบ้เสริม: ไม่จำกัดเวลา</div>
       <button class="replay-intro-btn" onclick="replayCosmicIntro()">🌌 ดูฉากเปิด</button>
       <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
     </div>
@@ -1170,8 +1189,15 @@
     <h3>⏰ ตั้งเวลานับถอยหลัง & จัดการบอร์ด</h3>
     <div class="timer-controls">
       <input type="datetime-local" id="deadlineInput">
-      <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลา</button>
-      <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลา</button>
+      <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลารูปหลัก</button>
+      <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลารูปหลัก</button>
+    </div>
+    <div class="timer-controls">
+      <input type="datetime-local" id="extraDeadlineInput">
+      <button class="save-btn" onclick="saveExtraDeadline()">✨ บันทึกเวลาคำใบ้เสริม</button>
+      <button class="clear-btn" onclick="clearExtraDeadline()">🗑️ ล้างเวลาคำใบ้เสริม</button>
+    </div>
+    <div class="timer-controls">
       <button class="event-open-btn" onclick="openEventLobbyRemote()">🎁 สุ่มรูปขอขวัญเพื่อน</button>
       <button class="spot-btn" id="spotToggleBtn" onclick="toggleSpotlightPickMode()">🔦 โหมดสปอตไลต์</button>
       <button class="candy-btn" id="candyToggleBtn" onclick="toggleCandyMode()">🍬 โหมดแคนดี</button>
@@ -1436,6 +1462,7 @@
     const extraPhotosDb = rootDb.ref("buddy_extra_hint_photos");
     const extraHintOpenRef = rootDb.ref("buddy_extra_hint_open");
     const deadlineRef = rootDb.ref("buddy_deadline");
+    const extraDeadlineRef = rootDb.ref("buddy_extra_deadline");
     const hideHintsRef = rootDb.ref("buddy_hide_hints");
     const compareViewRef = rootDb.ref("buddy_compare_view");
     const lockedThemeRef = rootDb.ref("buddy_locked_theme");
@@ -1461,7 +1488,9 @@
     let isExtraHintOpen = true;
     let pendingExtraTarget = null;
     let deadlineTs = null;
+    let extraDeadlineTs = null;
     let isExpired = false;
+    let isExtraExpired = false;
     let isHintsHidden = false;
     let currentFilter = "all";
     let searchQuery = "";
@@ -1479,6 +1508,11 @@
     let drawIntervalId = null;
     let lastAnimatedDrawSeed = null;
     let dismissedSessionKey = null;
+
+    function canUserUploadExtraHint() {
+      if (isAdmin) return true;
+      return isExtraHintOpen && !isExtraExpired;
+    }
 
     /* ===== ธีม & ล็อกธีมทั้งห้อง ===== */
     function applyTheme(idx) {
@@ -1599,6 +1633,7 @@
         buddy_hints: currentData,
         buddy_extra_hint_photos: currentExtraPhotos,
         buddy_deadline: deadlineTs,
+        buddy_extra_deadline: extraDeadlineTs,
         buddy_extra_hint_open: isExtraHintOpen,
         buddy_hide_hints: isHintsHidden,
         buddy_locked_theme: themeIdx,
@@ -1631,6 +1666,7 @@
           if (parsed.buddy_hints !== undefined) promises.push(db.set(parsed.buddy_hints));
           if (parsed.buddy_extra_hint_photos !== undefined) promises.push(extraPhotosDb.set(parsed.buddy_extra_hint_photos));
           if (parsed.buddy_deadline !== undefined) promises.push(deadlineRef.set(parsed.buddy_deadline));
+          if (parsed.buddy_extra_deadline !== undefined) promises.push(extraDeadlineRef.set(parsed.buddy_extra_deadline));
           if (parsed.buddy_extra_hint_open !== undefined) promises.push(extraHintOpenRef.set(Boolean(parsed.buddy_extra_hint_open)));
           if (parsed.buddy_hide_hints !== undefined) promises.push(hideHintsRef.set(Boolean(parsed.buddy_hide_hints)));
           if (parsed.buddy_locked_theme !== undefined) promises.push(lockedThemeRef.set(Number(parsed.buddy_locked_theme) || 0));
@@ -1868,7 +1904,8 @@
     });
 
     function applyExtraHintOpenState() {
-      document.body.classList.toggle("extra-hint-closed", !isExtraHintOpen);
+      const closedForUser = !isExtraHintOpen || isExtraExpired;
+      document.body.classList.toggle("extra-hint-closed", closedForUser);
       const btn = document.getElementById("toggleAcceptBtn");
       if (btn) {
         btn.classList.toggle("closed", !isExtraHintOpen);
@@ -1885,7 +1922,12 @@
     }
 
     function triggerExtraPhotoUpload(id, label) {
-      if (!isExtraHintOpen && !isAdmin) return;
+      if (!canUserUploadExtraHint()) {
+        if (isExtraExpired) {
+          alert("หมดเวลานับถอยหลังคำใบ้เสริมแล้วจ้า!");
+        }
+        return;
+      }
       pendingExtraTarget = { id, label };
       const inp = document.getElementById("extraPhotoInput");
       inp.value = "";
@@ -1898,6 +1940,12 @@
       pendingExtraTarget = null;
       if (!file || !target) return;
 
+      if (!canUserUploadExtraHint()) {
+        alert("หมดเวลานับถอยหลังคำใบ้เสริมแล้วจ้า ส่งรูปคำใบ้เสริมไม่ได้แล้วนะ!");
+        event.target.value = "";
+        return;
+      }
+
       if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้เพิ่มให้ "${target.label}" ใช่ไหม?`)) {
         event.target.value = "";
         return;
@@ -1909,6 +1957,12 @@
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
+          if (!canUserUploadExtraHint()) {
+            document.getElementById("loading").style.display = "none";
+            alert("หมดเวลานับถอยหลังคำใบ้เสริมพอดีเลยจ้า!");
+            return;
+          }
+
           const canvas = document.createElement("canvas");
           const MAX_WIDTH = 500;
           const scale = MAX_WIDTH / img.width;
@@ -1935,6 +1989,7 @@
     }
 
     function deleteExtraHintPhoto(id, label) {
+      if (!isAdmin) return;
       if (confirm(`ต้องการลบรูปคำใบ้เพิ่มของ "${label}" ใช่ไหม?`)) {
         extraPhotosDb.child(id).remove().then(() => {
           showToast(`🗑️ ลบรูปคำใบ้เพิ่มของ "${label}" แล้ว`);
@@ -2228,7 +2283,7 @@
           <div class="extra-photo-box">
             <img src="${safeExtraSrc}" alt="คำใบ้เพิ่ม ${label}" onclick='if(!isHintsHidden) openPreview(${JSON.stringify(label + " (คำใบ้เพิ่ม)")}, ${JSON.stringify(extraImg)})'>
             <div class="extra-secret-mask">🙈 ซ่อนคำใบ้อยู่</div>
-            ${(isExtraHintOpen || isAdmin) ? `<button class="del-extra-btn" onclick="deleteExtraHintPhoto('${safeId}', '${safeLabel}')">ลบคำใบ้เพิ่ม</button>` : ""}
+            ${isAdmin ? `<button class="del-extra-btn" onclick="deleteExtraHintPhoto('${safeId}', '${safeLabel}')">ลบคำใบ้เพิ่ม</button>` : ""}
           </div>
         `;
       }
@@ -2283,6 +2338,11 @@
       updateCountdown();
     });
 
+    extraDeadlineRef.on("value", (snapshot) => {
+      extraDeadlineTs = snapshot.exists() ? Number(snapshot.val()) : null;
+      updateExtraCountdown();
+    });
+
     hideHintsRef.on("value", (snapshot) => {
       isHintsHidden = snapshot.exists() ? Boolean(snapshot.val()) : false;
       applyHintsHiddenClass();
@@ -2307,16 +2367,48 @@
       const ts = new Date(val).getTime();
       if (isNaN(ts)) return;
       deadlineRef.set(ts).then(() => {
-        showToast("💾 บันทึกเวลานับถอยหลังแล้ว!");
+        showToast("💾 บันทึกเวลานับถอยหลังรูปหลักแล้ว!");
       });
     }
 
     function clearDeadline() {
-      if (!confirm("ต้องการล้างเวลานับถอยหลังใช่ไหม?")) return;
+      if (!confirm("ต้องการล้างเวลานับถอยหลังรูปหลักใช่ไหม?")) return;
       deadlineRef.remove().then(() => {
         document.getElementById("deadlineInput").value = "";
-        showToast("🗑️ ล้างเวลานับถอยหลังแล้ว");
+        showToast("🗑️ ล้างเวลานับถอยหลังรูปหลักแล้ว");
       });
+    }
+
+    function saveExtraDeadline() {
+      const val = document.getElementById("extraDeadlineInput").value;
+      if (!val) {
+        alert("เลือกวันและเวลาคำใบ้เสริมก่อนนะ!");
+        return;
+      }
+      const ts = new Date(val).getTime();
+      if (isNaN(ts)) return;
+      extraDeadlineRef.set(ts).then(() => {
+        showToast("✨ บันทึกเวลานับถอยหลังคำใบ้เสริมแล้ว!");
+      });
+    }
+
+    function clearExtraDeadline() {
+      if (!confirm("ต้องการล้างเวลานับถอยหลังคำใบ้เสริมใช่ไหม?")) return;
+      extraDeadlineRef.remove().then(() => {
+        document.getElementById("extraDeadlineInput").value = "";
+        showToast("🗑️ ล้างเวลานับถอยหลังคำใบ้เสริมแล้ว");
+      });
+    }
+
+    function formatDurationText(diff) {
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      const dayText = days > 0 ? `${days} วัน ` : "";
+      return `${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
     }
 
     function updateCountdown() {
@@ -2326,7 +2418,7 @@
       if (!deadlineTs) {
         isExpired = false;
         box.classList.remove("expired");
-        box.textContent = "⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง";
+        box.textContent = "⏳ รูปหลัก: ไม่จำกัดเวลา";
         applyLockClass();
         if (prevExpired !== isExpired) renderBoard();
         return;
@@ -2336,7 +2428,7 @@
       if (diff <= 0) {
         isExpired = true;
         box.classList.add("expired");
-        box.textContent = "⛔ หมดเวลาแล้ว — ทุกช่องส่งรูปไม่ได้";
+        box.textContent = "⛔ รูปหลัก: หมดเวลาแล้ว";
         applyLockClass();
         if (prevExpired !== isExpired) renderBoard();
         return;
@@ -2344,18 +2436,39 @@
 
       isExpired = false;
       box.classList.remove("expired");
-
-      const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-
-      const pad = (n) => String(n).padStart(2, "0");
-      const dayText = days > 0 ? `${days} วัน ` : "";
-      box.textContent = `⏳ เหลือเวลาส่งคำใบ้เพิ่ม: ${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
+      box.textContent = `⏳ รูปหลักเหลือ: ${formatDurationText(diff)}`;
       applyLockClass();
       if (prevExpired !== isExpired) renderBoard();
+    }
+
+    function updateExtraCountdown() {
+      const box = document.getElementById("extraCountdownDisplay");
+      const prevExtraExpired = isExtraExpired;
+
+      if (!extraDeadlineTs) {
+        isExtraExpired = false;
+        box.classList.remove("expired");
+        box.textContent = "✨ คำใบ้เสริม: ไม่จำกัดเวลา";
+        applyExtraHintOpenState();
+        if (prevExtraExpired !== isExtraExpired) renderBoard();
+        return;
+      }
+
+      const diff = extraDeadlineTs - Date.now();
+      if (diff <= 0) {
+        isExtraExpired = true;
+        box.classList.add("expired");
+        box.textContent = "⛔ คำใบ้เสริม: หมดเวลาแล้ว";
+        applyExtraHintOpenState();
+        if (prevExtraExpired !== isExtraExpired) renderBoard();
+        return;
+      }
+
+      isExtraExpired = false;
+      box.classList.remove("expired");
+      box.textContent = `✨ คำใบ้เสริมเหลือ: ${formatDurationText(diff)}`;
+      applyExtraHintOpenState();
+      if (prevExtraExpired !== isExtraExpired) renderBoard();
     }
 
     function uploadPhoto(event, id) {
@@ -2447,7 +2560,11 @@
     }
 
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    updateExtraCountdown();
+    setInterval(() => {
+      updateCountdown();
+      updateExtraCountdown();
+    }, 1000);
   </script>
 </body>
 </html>
