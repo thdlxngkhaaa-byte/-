@@ -384,6 +384,7 @@
 
     const SAMPLE_MP3_URL = "https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=jingle-bells-126681.mp3";
     const bgmAudio = document.getElementById("bgmAudio");
+    bgmAudio.loop = true;
     let userPausedBgm = false, localBlobUrl = null;
 
     function syncBgmButton() {
@@ -391,10 +392,16 @@
       const guestBtn = document.getElementById("guestAudioBtn");
       const playing = !bgmAudio.paused && Boolean(bgmAudio.src);
       if (btn) { btn.textContent = playing ? "⏸️ ปิด MP3" : "🎶 เปิด MP3"; btn.classList.toggle("playing", playing); }
-      if (guestBtn) { guestBtn.textContent = playing ? "🔊 เสียงเปิดอยู่" : "🔊 เปิดเสียง"; guestBtn.classList.toggle("playing", playing); }
+      if (guestBtn) { guestBtn.textContent = playing ? "🔊 วนอยู่ตลอด" : "🔊 เปิดเสียง"; guestBtn.classList.toggle("playing", playing); }
     }
     bgmAudio.addEventListener("play", syncBgmButton);
     bgmAudio.addEventListener("pause", syncBgmButton);
+    bgmAudio.addEventListener("ended", () => {
+      if (!userPausedBgm && bgmAudio.src) {
+        bgmAudio.currentTime = 0;
+        bgmAudio.play().catch(() => {});
+      }
+    });
     bgmAudio.addEventListener("error", () => {
       if (bgmAudio.src) showToast("⚠️ โหลด MP3 ไม่ได้ เช็กลิงก์อีกที");
       syncBgmButton();
@@ -402,6 +409,7 @@
 
     function tryPlayMp3() {
       if (userPausedBgm || !bgmAudio.src) return;
+      bgmAudio.loop = true;
       bgmAudio.volume = 0.85;
       bgmAudio.play().catch(() => {});
     }
@@ -409,9 +417,10 @@
     function guestUnlockAudio() {
       userPausedBgm = false;
       if (!bgmAudio.src) return showToast("🔇 ยังไม่ได้ตั้งลิงก์ MP3 ในห้อง");
+      bgmAudio.loop = true;
       bgmAudio.load();
       bgmAudio.volume = 0.85;
-      bgmAudio.play().then(() => showToast("🔊 เปิดเสียงแล้ว")).catch(() => showToast("⚠️ เครื่องนี้เล่นไฟล์นี้ไม่ได้"));
+      bgmAudio.play().then(() => showToast("🔊 เปิดเสียงแล้ว (วนตลอด)")).catch(() => showToast("⚠️ เครื่องนี้เล่นไฟล์นี้ไม่ได้"));
     }
 
     function toggleBgm() {
@@ -427,14 +436,27 @@
       if (!url) return alert("วางลิงก์ไฟล์ MP3 ก่อน");
       localBlobUrl = null;
       userPausedBgm = false;
-      bgmMp3Ref.set(url).then(() => { document.getElementById("bgmUrlInput").value = ""; showToast("🎶 อัปเดตลิงก์ MP3 ทั้งห้องแล้ว"); });
+      bgmMp3Ref.set(url).then(() => {
+        document.getElementById("bgmUrlInput").value = "";
+        bgmAudio.src = url;
+        bgmAudio.loop = true;
+        bgmAudio.load();
+        tryPlayMp3();
+        showToast("🎶 เปลี่ยนเพลงแล้ว (วนตลอด)");
+      });
     }
 
     function useFreeSampleMp3() {
       if (!isAdmin) return;
       localBlobUrl = null;
       userPausedBgm = false;
-      bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => showToast("🎄 ตั้งเพลงตัวอย่างทั้งห้องแล้ว"));
+      bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => {
+        bgmAudio.src = SAMPLE_MP3_URL;
+        bgmAudio.loop = true;
+        bgmAudio.load();
+        tryPlayMp3();
+        showToast("🎄 ตั้งเพลงตัวอย่างแล้ว (วนตลอด)");
+      });
     }
 
     function handleLocalMp3Selected(e) {
@@ -444,8 +466,9 @@
       localBlobUrl = URL.createObjectURL(file);
       userPausedBgm = false;
       bgmAudio.src = localBlobUrl;
+      bgmAudio.loop = true;
       tryPlayMp3();
-      showToast("🎶 เล่นในเครื่องมึง (คนอื่นไม่ติด)");
+      showToast("🎶 เล่นในเครื่องมึง (วนตลอด)");
     }
 
     function clearBgm() {
@@ -463,10 +486,19 @@
       const url = String(s.val() || "").trim();
       if (localBlobUrl) return;
       if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; }
-      if (bgmAudio.src !== url) { bgmAudio.src = url; bgmAudio.load(); tryPlayMp3(); }
+      userPausedBgm = false;
+      bgmAudio.loop = true;
+      if (bgmAudio.src !== url) {
+        bgmAudio.src = url;
+        bgmAudio.load();
+      }
+      tryPlayMp3();
     });
 
     document.addEventListener("pointerdown", () => { tryPlayMp3(); }, { once: true });
+    setInterval(() => {
+      if (!userPausedBgm && bgmAudio.src && bgmAudio.paused) tryPlayMp3();
+    }, 3000);
 
     const board = document.getElementById("board");
     const teachers = ["คุณครูเดือน👸ส่งได้เเล้ว", "คุณครูอัพ🤴ส่งได้เเล้ว"];
