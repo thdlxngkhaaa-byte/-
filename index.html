@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="th">
+<!DOCTYPE html>
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,20 +17,11 @@
       position: relative;
       overflow-x: hidden;
     }
-    body.theme-mint {
-      background: linear-gradient(135deg, #A8FF78 0%, #78FFD6 50%, #FFD6A5 100%);
-    }
-    body.theme-berry {
-      background: linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 50%, #FFC3A0 100%);
-    }
-    body.theme-peach {
-      background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 50%, #FBC2EB 100%);
-    }
-    body.theme-sky {
-      background: linear-gradient(135deg, #89F7FE 0%, #66A6FF 50%, #FDE2E4 100%);
-    }
+    body.theme-mint { background: linear-gradient(135deg, #A8FF78 0%, #78FFD6 50%, #FFD6A5 100%); }
+    body.theme-berry { background: linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 50%, #FFC3A0 100%); }
+    body.theme-peach { background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 50%, #FBC2EB 100%); }
+    body.theme-sky { background: linear-gradient(135deg, #89F7FE 0%, #66A6FF 50%, #FDE2E4 100%); }
 
-    /* ===== ธีมวันคริสต์มาสจัดเต็ม ===== */
     body.theme-xmas {
       background:
         radial-gradient(circle at 15% 12%, rgba(255, 215, 0, 0.32), transparent 36%),
@@ -38,1267 +30,207 @@
         linear-gradient(155deg, #092C20 0%, #14532D 42%, #7F1D1D 80%, #450A0A 100%);
       color: #1F2937;
     }
-    body.theme-xmas .header {
-      background: linear-gradient(160deg, rgba(255, 251, 242, 0.96), rgba(254, 242, 242, 0.95));
-      border: 3px solid #FBBF24;
-      box-shadow: 0 12px 36px rgba(251, 191, 36, 0.35), 0 0 28px rgba(220, 38, 38, 0.3);
-    }
-    body.theme-xmas .header h1 {
-      background: linear-gradient(90deg, #DC2626, #15803D, #D97706, #DC2626);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    body.theme-xmas .admin-timer-box,
-    body.theme-xmas .match-bar {
-      background: rgba(255, 250, 240, 0.95);
-      border: 2.5px dashed #16A34A;
-      box-shadow: 0 8px 24px rgba(251, 191, 36, 0.22);
-    }
+    body.theme-xmas .header { background: linear-gradient(160deg, rgba(255, 251, 242, 0.96), rgba(254, 242, 242, 0.95)); border: 3px solid #FBBF24; box-shadow: 0 12px 36px rgba(251, 191, 36, 0.35), 0 0 28px rgba(220, 38, 38, 0.3); }
+    body.theme-xmas .header h1 { background: linear-gradient(90deg, #DC2626, #15803D, #D97706, #DC2626); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    body.theme-xmas .admin-timer-box, body.theme-xmas .match-bar { background: rgba(255, 250, 240, 0.95); border: 2.5px dashed #16A34A; }
     body.theme-xmas .admin-timer-box h3 { color: #B91C1C; }
-    body.theme-xmas .card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-      border: 2.5px solid #FBBF24;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28), 0 0 14px rgba(251, 191, 36, 0.28);
-    }
-    body.theme-xmas .card:hover {
-      border-color: #EF4444;
-      box-shadow: 0 12px 28px rgba(251, 191, 36, 0.45);
-    }
-    body.theme-xmas .number-badge {
-      background: linear-gradient(45deg, #B91C1C, #DC2626, #F59E0B);
-      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.4);
-    }
-    body.theme-xmas .card.teacher .number-badge {
-      background: linear-gradient(45deg, #047857, #10B981, #FBBF24);
-    }
+    body.theme-xmas .card { background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%); border: 2.5px solid #FBBF24; }
+    body.theme-xmas .number-badge { background: linear-gradient(45deg, #B91C1C, #DC2626, #F59E0B); }
+    body.theme-xmas .card.teacher .number-badge { background: linear-gradient(45deg, #047857, #10B981, #FBBF24); }
 
-    /* ไฟคริสต์มาสระย้าบนจอ */
-    .xmas-lights {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 28px;
-      display: none;
-      justify-content: space-around;
-      align-items: flex-start;
-      pointer-events: none;
-      z-index: 6;
-      padding: 0 12px;
-    }
+    .xmas-lights { position: fixed; top: 0; left: 0; right: 0; height: 28px; display: none; justify-content: space-around; align-items: flex-start; pointer-events: none; z-index: 6; padding: 0 12px; }
     body.theme-xmas .xmas-lights { display: flex; }
-    .xmas-bulb {
-      width: 12px;
-      height: 18px;
-      border-radius: 50% 50% 45% 45%;
-      margin-top: -2px;
-      animation: bulbBlink 1.3s ease-in-out infinite alternate;
-    }
-    .xmas-bulb:nth-child(4n+1) { background: #EF4444; box-shadow: 0 0 12px #EF4444; animation-delay: 0s; }
+    .xmas-bulb { width: 12px; height: 18px; border-radius: 50% 50% 45% 45%; margin-top: -2px; animation: bulbBlink 1.3s ease-in-out infinite alternate; }
+    .xmas-bulb:nth-child(4n+1) { background: #EF4444; box-shadow: 0 0 12px #EF4444; }
     .xmas-bulb:nth-child(4n+2) { background: #FBBF24; box-shadow: 0 0 12px #FBBF24; animation-delay: 0.3s; }
     .xmas-bulb:nth-child(4n+3) { background: #22C55E; box-shadow: 0 0 12px #22C55E; animation-delay: 0.6s; }
     .xmas-bulb:nth-child(4n+4) { background: #38BDF8; box-shadow: 0 0 12px #38BDF8; animation-delay: 0.9s; }
-    @keyframes bulbBlink {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.12); }
-    }
+    @keyframes bulbBlink { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 1; transform: scale(1.12); } }
 
-    /* ===== ธีมแนนนโนะ (Girl From Nowhere) ===== */
-    body.theme-nano {
-      background:
-        radial-gradient(circle at 50% 10%, rgba(220, 38, 38, 0.36), transparent 44%),
-        radial-gradient(circle at 15% 88%, rgba(153, 27, 27, 0.3), transparent 42%),
-        linear-gradient(160deg, #070709 0%, #1B0509 52%, #040406 100%);
-      color: #F4F4F5;
-    }
-    body.theme-nano::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.025) 0px,
-        rgba(255, 255, 255, 0.025) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-      animation: nanoScan 8s linear infinite;
-    }
-    @keyframes nanoScan {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(16px); }
-    }
-    body.theme-nano .header {
-      background: rgba(16, 6, 9, 0.94);
-      border: 2.5px solid #DC2626;
-      box-shadow: 0 0 30px rgba(220, 38, 38, 0.5), 0 12px 32px rgba(0, 0, 0, 0.75);
-    }
-    body.theme-nano .header h1 {
-      background: linear-gradient(90deg, #FFFFFF, #EF4444, #991B1B, #FFFFFF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: nanoTitlePulse 2.6s ease-in-out infinite alternate;
-    }
-    @keyframes nanoTitlePulse {
-      0% { filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.4)); }
-      100% { filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.9)); }
-    }
+    body.theme-nano { background: radial-gradient(circle at 50% 10%, rgba(220, 38, 38, 0.36), transparent 44%), linear-gradient(160deg, #070709 0%, #1B0509 52%, #040406 100%); color: #F4F4F5; }
+    body.theme-nano .header { background: rgba(16, 6, 9, 0.94); border: 2.5px solid #DC2626; }
+    body.theme-nano .header h1 { background: linear-gradient(90deg, #FFFFFF, #EF4444, #991B1B, #FFFFFF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     body.theme-nano .header p { color: #E4E4E7; }
-    body.theme-nano .admin-timer-box,
-    body.theme-nano .match-bar {
-      background: rgba(18, 6, 9, 0.95);
-      color: #F4F4F5;
-      border-color: #991B1B;
-      box-shadow: 0 0 22px rgba(185, 28, 28, 0.35);
-    }
-    body.theme-nano .admin-timer-box h3 { color: #F87171; }
-    body.theme-nano .card {
-      background: rgba(15, 7, 10, 0.96);
-      border: 2px solid #7F1D1D;
-      color: #FAFAFA;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(220, 38, 38, 0.22);
-    }
-    body.theme-nano .card:hover {
-      border-color: #EF4444;
-      box-shadow: 0 0 26px rgba(239, 68, 68, 0.55);
-    }
-    body.theme-nano .number-badge {
-      background: linear-gradient(45deg, #7F1D1D, #DC2626, #18181B);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      box-shadow: 0 0 14px rgba(220, 38, 38, 0.6);
-    }
-    body.theme-nano .photo-box {
-      background: #09090B;
-      border-color: #52525B;
-    }
-    body.theme-nano .upload-label { color: #D4D4D8; }
-    body.theme-nano .empty-state {
-      background: rgba(18, 6, 9, 0.94);
-      color: #F87171;
-    }
-    body.theme-nano .card.has-image, body.theme-nano .card.has-extra-hint {
-      background:
-        linear-gradient(rgba(16, 7, 10, 0.97), rgba(16, 7, 10, 0.97)) padding-box,
-        linear-gradient(135deg, #DC2626, #FFFFFF, #7F1D1D, #EF4444, #DC2626) border-box;
-      background-size: 100% 100%, 240% 240%;
-    }
+    body.theme-nano .admin-timer-box, body.theme-nano .match-bar { background: rgba(18, 6, 9, 0.95); color: #F4F4F5; border-color: #991B1B; }
+    body.theme-nano .card { background: rgba(15, 7, 10, 0.96); border: 2px solid #7F1D1D; color: #FAFAFA; }
+    body.theme-nano .number-badge { background: linear-gradient(45deg, #7F1D1D, #DC2626, #18181B); }
+    body.theme-nano .photo-box { background: #09090B; border-color: #52525B; }
 
-    /* เลเยอร์หิมะตกสำหรับธีมคริสต์มาส */
-    #themeFxLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-      display: none;
-    }
-    body.theme-xmas #themeFxLayer {
-      display: block;
-    }
-    .snow-flake {
-      position: absolute;
-      top: -24px;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
-      animation: snowFall linear infinite;
-      user-select: none;
-    }
-    @keyframes snowFall {
-      0% { transform: translateY(-24px) translateX(0px) rotate(0deg); opacity: 0.95; }
-      50% { transform: translateY(52vh) translateX(20px) rotate(180deg); opacity: 1; }
-      100% { transform: translateY(106vh) translateX(-16px) rotate(360deg); opacity: 0.35; }
-    }
+    #themeFxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; display: none; }
+    body.theme-xmas #themeFxLayer { display: block; }
+    .snow-flake { position: absolute; top: -24px; color: rgba(255, 255, 255, 0.95); animation: snowFall linear infinite; user-select: none; }
+    @keyframes snowFall { 0% { transform: translateY(-24px) rotate(0deg); opacity: 0.95; } 100% { transform: translateY(106vh) rotate(360deg); opacity: 0.35; } }
 
-    /* ให้เนื้อหาหลักอยู่เหนือเลเยอร์เอฟเฟกต์ */
-    .header, .match-bar, .filter-bar, .admin-timer-box, .grid {
-      position: relative;
-      z-index: 2;
-    }
+    .header, .match-bar, .filter-bar, .admin-timer-box, .grid { position: relative; z-index: 2; }
 
-    /* ===== โหมดแคนดี ===== */
-    body.candy-mode .card {
-      animation: candyBounce 1.15s ease-in-out infinite alternate;
-      border: 3px solid transparent;
-      background:
-        linear-gradient(#FFFFFF, #FFF7FB) padding-box,
-        linear-gradient(135deg, #FF4D8D, #FFD166, #06D6A0, #4CC9F0, #C77DFF) border-box;
-      background-size: 100% 100%, 260% 260%;
-      box-shadow: 0 10px 24px rgba(255, 77, 141, 0.25);
-    }
-    body.candy-mode .card:nth-child(even) {
-      animation-delay: 0.28s;
-    }
-    @keyframes candyBounce {
-      0% { transform: translateY(0px) rotate(-0.8deg) scale(0.99); }
-      100% { transform: translateY(-6px) rotate(0.8deg) scale(1.02); }
-    }
+    .maintenance-overlay { position: fixed; inset: 0; z-index: 3000; display: none; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(circle at 50% 35%, #27104A 0%, #120824 58%, #07030F 100%); color: #F8FAFC; text-align: center; user-select: none; }
+    body.maintenance-active:not(.admin-mode) .maintenance-overlay { display: flex; }
+    body.maintenance-active:not(.admin-mode) { overflow: hidden; }
+    .maintenance-card { max-width: 460px; width: 100%; background: rgba(22, 13, 38, 0.92); border: 2px solid rgba(251, 191, 36, 0.55); border-radius: 28px; padding: 34px 26px; }
+    .maintenance-icon { font-size: 3.4rem; margin-bottom: 14px; }
+    .maintenance-title { margin: 0 0 10px; font-size: 1.75rem; font-weight: 800; color: #FDE68A; }
+    .maintenance-desc { margin: 0; color: #E2E8F0; font-size: 1rem; line-height: 1.6; }
 
-    /* ===== โหมดสปอตไลต์ ===== */
-    .spotlight-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 6, 26, 0.85);
-      backdrop-filter: blur(4px);
-      z-index: 1200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .spotlight-overlay.open {
-      display: flex;
-    }
-    .spotlight-stage {
-      background: linear-gradient(160deg, #FFFFFF 0%, #FFF0F8 100%);
-      border: 3px solid #FFD166;
-      border-radius: 28px;
-      padding: 22px;
-      max-width: 440px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 0 50px rgba(255, 209, 102, 0.65), 0 0 90px rgba(255, 117, 140, 0.45);
-      animation: spotPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    @keyframes spotPop {
-      0% { transform: scale(0.75); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .spotlight-badge {
-      display: inline-block;
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.15rem;
-      padding: 6px 18px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(255, 65, 108, 0.35);
-    }
-    .spotlight-img {
-      width: 100%;
-      max-height: 55vh;
-      object-fit: contain;
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    }
-    .spotlight-close {
-      margin-top: 14px;
-      background: linear-gradient(45deg, #8E2DE2, #FF416C);
-      color: #fff;
-      border: none;
-      padding: 8px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .corner-admin-btn { position: fixed; right: 16px; bottom: 16px; z-index: 3100; background: rgba(15, 23, 42, 0.85); color: #FDE68A; border: 1.5px solid rgba(251, 191, 36, 0.65); padding: 8px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer; opacity: 0.65; }
+    .corner-admin-btn:hover { opacity: 1; }
+    body:not(.maintenance-active) .corner-admin-btn, body.admin-mode .corner-admin-btn { display: none; }
 
-    /* ===== โหมดสุ่มรูปคำใบ้ขอขวัญเพื่อน (ขึ้นจอทุกคน) ===== */
-    .event-overlay {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 35%, #2E1065 0%, #13072E 60%, #070214 100%);
-      z-index: 1800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
-    }
-    .event-overlay.open {
-      display: flex;
-    }
-    .event-box {
-      width: 100%;
-      max-width: 540px;
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 244, 250, 0.97) 100%);
-      border: 3px solid #FBBF24;
-      border-radius: 28px;
-      padding: 22px;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(251, 191, 36, 0.45);
-    }
-    .event-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.3rem, 4vw, 1.8rem);
-      font-weight: 800;
-      background: linear-gradient(45deg, #FF416C, #8E2DE2, #0EA5E9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .prize-preview-box {
-      width: 140px;
-      height: 140px;
-      margin: 8px auto 12px;
-      border-radius: 20px;
-      border: 3px dashed #F472B6;
-      background: #FFF0F6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(244, 114, 182, 0.22);
-    }
-    .prize-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .prize-placeholder {
-      color: #9D174D;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 8px;
-    }
+    .maint-btn { background: #fff; border: 1.5px solid #EF4444; color: #B91C1C; padding: 7px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.88rem; }
+    .maint-btn.active { background: linear-gradient(45deg, #DC2626, #991B1B); color: #fff; border-color: transparent; }
 
-    /* กรอบรูปคำใบ้ที่เด้งสุ่มๆ กลางจอ */
-    .hint-roulette-stage {
-      width: 250px;
-      height: 250px;
-      max-width: 78vw;
-      max-height: 44vh;
-      margin: 12px auto;
-      border-radius: 26px;
-      border: 4px solid #F472B6;
-      background: linear-gradient(135deg, #FDF2F8, #EDE9FE);
-      box-shadow: 0 12px 32px rgba(142, 45, 226, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-    .hint-roulette-stage.pop-spin {
-      animation: hintPopBurst 0.14s ease;
-      border-color: #FFD166;
-      box-shadow: 0 0 28px rgba(255, 117, 140, 0.65);
-    }
-    .hint-roulette-stage.locked-win {
-      border-color: #10B981;
-      box-shadow: 0 0 34px rgba(16, 185, 129, 0.8);
-    }
-    @keyframes hintPopBurst {
-      0% { transform: scale(0.86) rotate(-3deg); }
-      60% { transform: scale(1.06) rotate(2.5deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-    .hint-roulette-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hint-roulette-empty {
-      padding: 16px;
-      color: #7E22CE;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .hint-roulette-tag {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(17, 24, 39, 0.82);
-      color: #fff;
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    body.candy-mode .card { animation: candyBounce 1.15s ease-in-out infinite alternate; border: 3px solid #FF4D8D; }
+    @keyframes candyBounce { 0% { transform: translateY(0px) rotate(-0.8deg); } 100% { transform: translateY(-6px) rotate(0.8deg); } }
 
-    .event-status-text {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #6B21A8;
-      min-height: 28px;
-      margin: 8px 0;
-    }
-    .winner-banner {
-      display: none;
-      background: linear-gradient(90deg, #FEF3C7, #FCE7F3, #E0F2FE);
-      border: 2.5px solid #F59E0B;
-      border-radius: 20px;
-      padding: 12px 14px;
-      margin-top: 8px;
-    }
-    .winner-banner.show {
-      display: block;
-      animation: spotPop 0.35s ease;
-    }
-    .winner-slot-big {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #BE185D;
-    }
-    .event-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-    .event-btn-primary {
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(255, 65, 108, 0.35);
-    }
-    .event-btn-secondary {
-      background: #fff;
-      color: #6B21A8;
-      border: 2px solid #C084FC;
-      padding: 9px 16px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-    .event-btn-leave {
-      background: #F3F4F6;
-      color: #374151;
-      border: 2px solid #D1D5DB;
-      padding: 9px 16px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+    .spotlight-overlay, .event-overlay { position: fixed; inset: 0; z-index: 1800; display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+    .spotlight-overlay { background: rgba(10, 6, 26, 0.85); z-index: 1200; }
+    .event-overlay { background: radial-gradient(circle at 50% 35%, #2E1065 0%, #13072E 60%, #070214 100%); }
+    .spotlight-overlay.open, .event-overlay.open { display: flex; }
 
-    /* ===== ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกรอบ ไม่มีปุ่ม มีแค่กำลังโหลด) ===== */
-    .cosmic-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 2500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #240B59 0%, #0B0324 55%, #02000A 100%);
-      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
-    }
-    .cosmic-intro.warp-out {
-      opacity: 0;
-      transform: scale(1.65);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #galaxyCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .spotlight-stage, .event-box { background: linear-gradient(160deg, #FFFFFF 0%, #FFF0F8 100%); border: 3px solid #FFD166; border-radius: 28px; padding: 22px; max-width: 540px; width: 100%; text-align: center; }
+    .spotlight-badge { display: inline-block; background: linear-gradient(45deg, #FF758C, #FF416C); color: #fff; font-weight: 800; font-size: 1.15rem; padding: 6px 18px; border-radius: 999px; margin-bottom: 12px; }
+    .spotlight-img { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 18px; background: #fff; }
+    .spotlight-close { margin-top: 14px; background: linear-gradient(45deg, #8E2DE2, #FF416C); color: #fff; border: none; padding: 8px 22px; border-radius: 999px; font-weight: 700; cursor: pointer; }
 
-    /* เนบิวลา 2 ชั้นหมุนสวนทาง */
-    .nebula-1, .nebula-2 {
-      position: absolute;
-      width: 150vmax;
-      height: 150vmax;
-      border-radius: 50%;
-      pointer-events: none;
-      mix-blend-mode: screen;
-    }
-    .nebula-1 {
-      background: conic-gradient(
-        from 0deg,
-        rgba(255, 65, 108, 0.35),
-        rgba(168, 85, 247, 0.42),
-        rgba(6, 182, 212, 0.38),
-        rgba(255, 209, 102, 0.3),
-        rgba(255, 65, 108, 0.35)
-      );
-      filter: blur(80px);
-      animation: spinNebula 16s linear infinite;
-    }
-    .nebula-2 {
-      background: conic-gradient(
-        from 180deg,
-        rgba(56, 189, 248, 0.3),
-        rgba(236, 72, 153, 0.36),
-        rgba(139, 92, 246, 0.35),
-        rgba(52, 211, 153, 0.25),
-        rgba(56, 189, 248, 0.3)
-      );
-      filter: blur(95px);
-      animation: spinNebulaRev 22s linear infinite;
-    }
-    @keyframes spinNebula {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.18); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-    @keyframes spinNebulaRev {
-      0% { transform: rotate(360deg) scale(1.12); }
-      50% { transform: rotate(180deg) scale(0.95); }
-      100% { transform: rotate(0deg) scale(1.12); }
-    }
+    .event-title { margin: 0 0 10px; font-size: 1.5rem; font-weight: 800; color: #BE185D; }
+    .prize-preview-box { width: 140px; height: 140px; margin: 8px auto 12px; border-radius: 20px; border: 3px dashed #F472B6; background: #FFF0F6; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .prize-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hint-roulette-stage { width: 250px; height: 250px; max-width: 78vw; margin: 12px auto; border-radius: 26px; border: 4px solid #F472B6; background: #FDF2F8; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .hint-roulette-stage.locked-win { border-color: #10B981; }
+    .hint-roulette-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .hint-roulette-tag { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(17, 24, 39, 0.85); color: #fff; padding: 4px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
+    .event-status-text { font-size: 1.05rem; font-weight: 700; color: #6B21A8; min-height: 28px; margin: 8px 0; }
+    .winner-banner { display: none; background: #FEF3C7; border: 2.5px solid #F59E0B; border-radius: 20px; padding: 12px; margin-top: 8px; }
+    .winner-banner.show { display: block; }
+    .winner-slot-big { font-size: 1.55rem; font-weight: 800; color: #BE185D; }
+    .event-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+    .event-btn-primary { background: linear-gradient(45deg, #FF758C, #FF416C); color: #fff; border: none; padding: 10px 20px; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .event-btn-secondary { background: #fff; color: #6B21A8; border: 2px solid #C084FC; padding: 9px 16px; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .event-btn-leave { background: #F3F4F6; color: #374151; border: 2px solid #D1D5DB; padding: 9px 16px; border-radius: 14px; font-weight: 700; cursor: pointer; }
 
-    /* แสงซุปเปอร์โนวาแฟลชตอนทะลุมิติเข้าบอร์ด */
-    .warp-flash {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle, #FFFFFF 0%, #9BF6FF 38%, #FF85B3 65%, rgba(168,85,247,0) 85%);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 5;
-      transition: opacity 0.32s ease;
-    }
-    .cosmic-intro.warping .warp-flash {
-      opacity: 1;
-    }
+    .cosmic-intro { position: fixed; inset: 0; z-index: 2500; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, #240B59 0%, #0B0324 55%, #02000A 100%); transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s; }
+    .cosmic-intro.warp-out { opacity: 0; transform: scale(1.65); visibility: hidden; pointer-events: none; }
+    #galaxyCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .cosmic-loader-only { position: relative; z-index: 4; text-align: center; color: #fff; }
+    .loading-cosmic-text { font-size: 2.2rem; font-weight: 800; }
+    .loading-cosmic-pct { font-size: 1.2rem; font-weight: 700; color: #9BF6FF; }
 
-    /* ข้อความกำลังโหลดลอยกลางอวกาศเพียวๆ ไม่มีกล่อง */
-    .cosmic-loader-only {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      pointer-events: none;
-      user-select: none;
-      padding: 0 20px;
-    }
-    .loading-cosmic-text {
-      font-size: clamp(1.7rem, 5.5vw, 2.7rem);
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #FFFFFF, #9BF6FF, #FF85B3, #FFD166, #D8B4FE, #FFFFFF);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: cosmicTextFlow 2.2s linear infinite, cosmicFloatPulse 1.4s ease-in-out infinite alternate;
-      filter:
-        drop-shadow(0 0 14px rgba(155, 246, 255, 0.9))
-        drop-shadow(0 0 32px rgba(168, 85, 247, 0.85));
-    }
-    .loading-cosmic-pct {
-      margin-top: 6px;
-      font-size: clamp(1rem, 3vw, 1.35rem);
-      font-weight: 700;
-      color: #E0F2FE;
-      letter-spacing: 3px;
-      text-shadow:
-        0 0 12px #38BDF8,
-        0 0 24px #C084FC;
-    }
-    @keyframes cosmicTextFlow {
-      0% { background-position: 0% center; }
-      100% { background-position: 250% center; }
-    }
-    @keyframes cosmicFloatPulse {
-      0% { transform: scale(0.97); }
-      100% { transform: scale(1.04); }
-    }
+    .header { text-align: center; background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); padding: 20px; border-radius: 24px; margin-bottom: 20px; border: 2px solid #fff; }
+    .header h1 { margin: 0; font-size: 1.8rem; background: linear-gradient(45deg, #FF416C, #8E2DE2, #00C9FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hidden-banner { display: none; margin: 0 auto 14px; background: #F3E8FF; border: 2px solid #C084FC; color: #6B21A8; padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+    body.hints-hidden .hidden-banner { display: inline-block; }
+    .top-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .status-pill, .countdown-box { padding: 6px 15px; border-radius: 50px; font-weight: 700; font-size: 0.92rem; }
+    .status-pill { background: #FFF7ED; border: 2px solid #FB923C; color: #C2410C; }
+    .countdown-box { background: #FFF0F6; border: 2px solid #FF758C; color: #D81B60; }
+    .countdown-box.expired { background: #FFE4E6; border-color: #FF4757; color: #B91C1C; }
 
-    .header {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(10px);
-      padding: 20px;
-      border-radius: 24px;
-      box-shadow: 0 8px 32px rgba(255, 105, 180, 0.25);
-      margin-bottom: 20px;
-      border: 2px solid #fff;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 1.8rem;
-      background: linear-gradient(45deg, #FF416C, #FF7EB3, #8E2DE2, #00C9FF);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .header p { margin: 5px 0 12px; color: #555; font-size: 0.95rem; }
+    .admin-btn, .replay-intro-btn { background: #fff; border: 2px solid #FF6B81; color: #FF6B81; padding: 6px 15px; border-radius: 50px; font-weight: 600; cursor: pointer; }
+    .replay-intro-btn { border-color: #8E2DE2; color: #7E22CE; }
+    .admin-btn.active { background: #FF6B81; color: #fff; }
 
-    .hidden-banner {
-      display: none;
-      margin: 0 auto 14px;
-      max-width: 640px;
-      background: linear-gradient(90deg, #F3E8FF, #FCE7F3);
-      border: 2px solid #C084FC;
-      color: #6B21A8;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
+    .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn, .save-btn, .clear-btn, .toggle-hints-btn {
+      padding: 7px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem; background: #fff;
     }
-    body.hints-hidden .hidden-banner {
-      display: inline-block;
-    }
+    .theme-btn { border: 1.5px solid #8E2DE2; color: #7E22CE; }
+    .match-btn { border: 1.5px solid #06B6D4; color: #0E7490; }
+    .match-btn.active { background: #06B6D4; color: #fff; }
+    .toggle-accept-btn { border: 1.5px solid #10B981; color: #047857; }
+    .toggle-accept-btn.closed { background: #F1F5F9; color: #475569; }
+    .spot-btn { border: 1.5px solid #F59E0B; color: #B45309; }
+    .spot-btn.active { background: #F59E0B; color: #fff; }
+    .candy-btn { border: 1.5px solid #EC4899; color: #BE185D; }
+    .candy-btn.active { background: #EC4899; color: #fff; }
+    .backup-btn { border: 1.5px solid #3B82F6; color: #1D4ED8; }
+    .event-open-btn { background: linear-gradient(45deg, #F59E0B, #FF416C); color: #fff; border: none; }
+    .save-btn { background: #FF416C; color: #fff; border: none; }
+    .clear-btn { border: 1.5px solid #FF4757; color: #FF4757; }
+    .toggle-hints-btn { border: 1.5px solid #8E2DE2; color: #7E22CE; }
+    .toggle-hints-btn.hidden-mode { background: #8E2DE2; color: #fff; }
 
-    .top-bar {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-    }
+    .progress-wrap { max-width: 680px; margin: 14px auto 0; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: #9D174D; margin-bottom: 6px; }
+    .progress-track { width: 100%; height: 14px; background: rgba(255,255,255,0.8); border-radius: 999px; overflow: hidden; border: 2px solid #FBCFE8; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FF758C, #FFD166, #06D6A0, #4FACFE); transition: width 0.45s ease; }
 
-    .status-pill {
-      background: #FFF7ED;
-      border: 2px solid #FB923C;
-      color: #C2410C;
-      padding: 6px 15px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
+    .match-bar { display: none; max-width: 720px; margin: 0 auto 14px; background: #fff; border: 2px solid #06B6D4; border-radius: 18px; padding: 10px 16px; text-align: center; color: #0E7490; font-weight: 600; }
+    body.admin-mode.match-mode .match-bar { display: block; }
 
-    .countdown-box {
-      background: #FFF0F6;
-      border: 2px solid #FF758C;
-      color: #D81B60;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .countdown-box.extra-timer {
-      background: #FFF7ED;
-      border-color: #FB923C;
-      color: #C2410C;
-    }
-    .countdown-box.expired {
-      background: #FFE4E6;
-      border-color: #FF4757;
-      color: #B91C1C;
-    }
+    .filter-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn { background: rgba(255,255,255,0.85); border: 2px solid #F9A8D4; color: #9D174D; padding: 6px 15px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .filter-btn.active { background: #FF416C; color: #fff; border-color: transparent; }
+    .search-input { background: #fff; border: 2px solid #F9A8D4; padding: 6px 14px; border-radius: 999px; outline: none; }
 
-    .admin-btn, .replay-intro-btn {
-      background: #fff;
-      border: 2px solid #FF6B81;
-      color: #FF6B81;
-      padding: 6px 15px;
-      border-radius: 50px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s;
-      font-size: 0.9rem;
-    }
-    .replay-intro-btn {
-      border-color: #8E2DE2;
-      color: #7E22CE;
-    }
-    .admin-btn.active { background: #FF6B81; color: #fff; box-shadow: 0 0 15px #FF6B81; }
-
-    .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn {
-      background: #fff;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s;
-      font-size: 0.88rem;
-    }
-    .theme-btn {
-      border: 1.5px solid #8E2DE2;
-      color: #7E22CE;
-    }
-    .match-btn {
-      border: 1.5px solid #06B6D4;
-      color: #0E7490;
-    }
-    .match-btn.active {
-      background: linear-gradient(45deg, #06B6D4, #8E2DE2);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
-    }
-    .toggle-accept-btn {
-      border: 1.5px solid #10B981;
-      color: #047857;
-    }
-    .toggle-accept-btn.closed {
-      background: #F1F5F9;
-      border-color: #94A3B8;
-      color: #475569;
-    }
-    .spot-btn {
-      border: 1.5px solid #F59E0B;
-      color: #B45309;
-    }
-    .spot-btn.active {
-      background: linear-gradient(45deg, #F59E0B, #FF416C);
-      color: #fff;
-      border-color: transparent;
-    }
-    .candy-btn {
-      border: 1.5px solid #EC4899;
-      color: #BE185D;
-    }
-    .candy-btn.active {
-      background: linear-gradient(45deg, #FF4D8D, #FFD166);
-      color: #1F2937;
-      border-color: transparent;
-    }
-    .backup-btn {
-      border: 1.5px solid #3B82F6;
-      color: #1D4ED8;
-    }
-    .event-open-btn {
-      background: linear-gradient(45deg, #F59E0B, #FF416C, #8E2DE2);
-      color: #fff;
-      border: none;
-      box-shadow: 0 4px 14px rgba(255, 65, 108, 0.35);
-    }
-
-    .progress-wrap {
-      max-width: 680px;
-      margin: 14px auto 0;
-    }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #9D174D;
-      margin-bottom: 6px;
-    }
-    .progress-track {
-      width: 100%;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.8);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 2px solid #FBCFE8;
-      box-shadow: inset 0 2px 5px rgba(219, 39, 119, 0.12);
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #FF758C, #FFD166, #06D6A0, #4FACFE);
-      background-size: 200% 100%;
-      animation: barShimmer 5s ease-in-out infinite;
-      border-radius: 999px;
-      transition: width 0.45s ease;
-    }
-    @keyframes barShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .match-bar {
-      display: none;
-      max-width: 720px;
-      margin: 0 auto 14px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #06B6D4;
-      border-radius: 18px;
-      padding: 10px 16px;
-      text-align: center;
-      color: #0E7490;
-      font-weight: 600;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 18px rgba(6, 182, 212, 0.18);
-    }
-    body.admin-mode.match-mode .match-bar {
-      display: block;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px solid #F9A8D4;
-      color: #9D174D;
-      padding: 6px 15px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .filter-btn:hover {
-      background: #FFF0F6;
-      transform: translateY(-1px);
-    }
-    .filter-btn.active {
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(255, 65, 108, 0.3);
-    }
-    .search-input {
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid #F9A8D4;
-      color: #333;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      width: 175px;
-      outline: none;
-      transition: 0.25s;
-    }
-    .search-input:focus {
-      border-color: #FF416C;
-      box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.15);
-      width: 195px;
-    }
-
-    .admin-timer-box {
-      display: none;
-      max-width: 960px;
-      margin: 0 auto 20px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px dashed #FF6B81;
-      border-radius: 20px;
-      padding: 15px 18px;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(255, 107, 129, 0.18);
-    }
+    .admin-timer-box { display: none; max-width: 960px; margin: 0 auto 20px; background: rgba(255,255,255,0.92); border: 2px dashed #FF6B81; border-radius: 20px; padding: 15px; text-align: center; }
     body.admin-mode .admin-timer-box { display: block; }
-    .admin-timer-box h3 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: #D81B60;
-    }
-    .timer-controls {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    .timer-controls input[type="datetime-local"] {
-      padding: 7px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #FF9A9E;
-      font-size: 0.9rem;
-      color: #333;
-      background: #fff;
-    }
-    .save-btn {
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .clear-btn {
-      background: #fff;
-      color: #FF4757;
-      border: 1.5px solid #FF4757;
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .toggle-hints-btn {
-      background: #fff;
-      color: #7E22CE;
-      border: 1.5px solid #8E2DE2;
-      padding: 7px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .toggle-hints-btn.hidden-mode {
-      background: linear-gradient(45deg, #8E2DE2, #FF416C);
-      color: #fff;
-      border-color: transparent;
-    }
+    .timer-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 16px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      padding: 12px 12px 36px;
-      text-align: center;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      border: 2px solid #fff;
-      position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 225px;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.28);
-    }
-    body.admin-mode .card.picked-match {
-      outline: 3.5px solid #06B6D4;
-      transform: translateY(-4px) scale(1.02);
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
+    .card { background: rgba(255,255,255,0.92); border-radius: 20px; padding: 12px 12px 36px; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.08); border: 2px solid #fff; position: relative; min-height: 225px; }
+    .card.has-image, .card.has-extra-hint { border-color: #FF85B3; }
+    body.admin-mode .card.picked-match { outline: 3.5px solid #06B6D4; }
 
-    .card.has-image, .card.has-extra-hint {
-      border: 2.5px solid transparent;
-      background:
-        linear-gradient(rgba(255, 255, 255, 0.97), rgba(255, 255, 255, 0.97)) padding-box,
-        linear-gradient(135deg, #FF85B3, #FFD6A5, #9BF6FF, #BDB2FF, #FF85B3) border-box;
-      background-size: 100% 100%, 240% 240%;
-      animation: smoothBorderFlow 7s ease-in-out infinite, softCardGlow 4.5s ease-in-out infinite alternate;
-    }
-    body.theme-nano .card.has-image, body.theme-nano .card.has-extra-hint {
-      background:
-        linear-gradient(rgba(16, 7, 10, 0.97), rgba(16, 7, 10, 0.97)) padding-box,
-        linear-gradient(135deg, #DC2626, #FFFFFF, #7F1D1D, #EF4444, #DC2626) border-box;
-      background-size: 100% 100%, 240% 240%;
-    }
-    .card.has-image::after {
-      content: "✨";
-      position: absolute;
-      top: 8px;
-      right: 10px;
-      font-size: 0.95rem;
-      animation: gentleFloat 3s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-    @keyframes smoothBorderFlow {
-      0% { background-position: 0% 0%, 0% 50%; }
-      50% { background-position: 0% 0%, 100% 50%; }
-      100% { background-position: 0% 0%, 0% 50%; }
-    }
-    @keyframes softCardGlow {
-      0% { box-shadow: 0 6px 16px rgba(255, 133, 179, 0.18); }
-      100% { box-shadow: 0 8px 20px rgba(189, 178, 255, 0.24); }
-    }
-    @keyframes gentleFloat {
-      0% { transform: translateY(0px); opacity: 0.75; }
-      100% { transform: translateY(-2.5px); opacity: 1; }
-    }
-
-    .number-badge {
-      background: linear-gradient(45deg, #FF758C, #FF7EB3);
-      color: white;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 4px 12px;
-      border-radius: 50px;
-      display: inline-block;
-      margin: 0 auto 8px;
-      box-shadow: 0 3px 10px rgba(255, 117, 140, 0.35);
-    }
-    .card.teacher .number-badge {
-      background: linear-gradient(45deg, #4facfe, #00f2fe);
-      box-shadow: 0 3px 10px rgba(79, 172, 254, 0.35);
-    }
-    .photo-box {
-      width: 100%;
-      height: 138px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #F8F9FA;
-      border: 2px dashed #CBD5E1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+    .number-badge { background: linear-gradient(45deg, #FF758C, #FF7EB3); color: #fff; font-weight: 700; padding: 4px 12px; border-radius: 50px; display: inline-block; margin-bottom: 8px; }
+    .card.teacher .number-badge { background: linear-gradient(45deg, #4facfe, #00f2fe); }
+    .photo-box { width: 100%; height: 138px; border-radius: 14px; overflow: hidden; background: #F8F9FA; border: 2px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; position: relative; }
     .card.has-image .photo-box { border: none; cursor: zoom-in; }
-    body.admin-mode.match-mode .card.has-image .photo-box,
-    body.admin-mode.spotlight-pick-mode .card .photo-box { cursor: pointer; }
-    body.hints-hidden .card.has-image .photo-box { cursor: default; background: #F3E8FF; }
-    .photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .secret-mask {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: #6B21A8;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px;
-    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .secret-mask { display: none; flex-direction: column; align-items: center; color: #6B21A8; font-weight: 600; }
     body.hints-hidden .card.has-image .photo-box img { display: none; }
     body.hints-hidden .card.has-image .photo-box .secret-mask { display: flex; }
 
-    .extra-photo-box {
-      margin-top: 8px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #FDBA74;
-      background: #FFF7ED;
-      padding: 4px;
-      position: relative;
-    }
-    .extra-photo-box img {
-      width: 100%;
-      height: 76px;
-      object-fit: cover;
-      border-radius: 9px;
-      display: block;
-      cursor: zoom-in;
-    }
-    body.hints-hidden .extra-photo-box img {
-      display: none;
-    }
-    .extra-secret-mask {
-      display: none;
-      height: 54px;
-      align-items: center;
-      justify-content: center;
-      color: #6B21A8;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    body.hints-hidden .extra-photo-box .extra-secret-mask {
-      display: flex;
-    }
-    .del-extra-btn {
-      margin-top: 4px;
-      background: #FB923C;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: none;
-    }
-    body.admin-mode .del-extra-btn {
-      display: inline-block;
-    }
+    .extra-photo-box { margin-top: 8px; border-radius: 12px; border: 1.5px solid #FDBA74; background: #FFF7ED; padding: 4px; }
+    .extra-photo-box img { width: 100%; height: 76px; object-fit: cover; border-radius: 9px; cursor: zoom-in; }
+    body.hints-hidden .extra-photo-box img { display: none; }
+    .extra-secret-mask { display: none; height: 54px; align-items: center; justify-content: center; color: #6B21A8; font-size: 0.82rem; font-weight: 600; }
+    body.hints-hidden .extra-photo-box .extra-secret-mask { display: flex; }
+    .del-extra-btn { margin-top: 4px; background: #FB923C; color: #fff; border: none; border-radius: 8px; padding: 2px 8px; font-size: 0.72rem; cursor: pointer; display: none; }
+    body.admin-mode .del-extra-btn { display: inline-block; }
 
-    .corner-hint-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 8px;
-      background: #FFF0F6;
-      border: 1.5px solid #F472B6;
-      color: #BE185D;
-      padding: 2px 8px;
-      border-radius: 9px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    body.extra-hint-closed .corner-hint-btn,
-    body.board-locked .corner-hint-btn {
-      pointer-events: none;
-      opacity: 0.55;
-      background: #F1F5F9;
-      border-color: #CBD5E1;
-      color: #94A3B8;
-    }
-    body.admin-mode.extra-hint-closed .corner-hint-btn,
-    body.admin-mode.board-locked .corner-hint-btn {
-      pointer-events: auto;
-      opacity: 1;
-      background: #FFF0F6;
-      border-color: #F472B6;
-      color: #BE185D;
-    }
+    .corner-hint-btn { position: absolute; right: 10px; bottom: 8px; background: #FFF0F6; border: 1.5px solid #F472B6; color: #BE185D; padding: 2px 8px; border-radius: 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    body.extra-hint-closed .corner-hint-btn, body.board-locked .corner-hint-btn { pointer-events: none; opacity: 0.55; }
+    body.admin-mode.extra-hint-closed .corner-hint-btn, body.admin-mode.board-locked .corner-hint-btn { pointer-events: auto; opacity: 1; }
 
-    .upload-label {
-      cursor: pointer;
-      color: #64748B;
-      font-size: 0.9rem;
-      padding: 10px;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .upload-label:hover { background: #FFF0F5; color: #FF416C; }
-    .upload-label span { font-size: 1.8rem; }
+    .upload-label { cursor: pointer; color: #64748B; font-size: 0.9rem; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
     input[type="file"] { display: none; }
+    body.board-locked .upload-label { pointer-events: none; }
 
-    body.board-locked .upload-label {
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .delete-btn {
-      position: absolute;
-      left: 10px;
-      bottom: 8px;
-      background: #FF4757;
-      color: white;
-      border: none;
-      padding: 2px 8px;
-      border-radius: 9px;
-      font-size: 0.74rem;
-      cursor: pointer;
-      display: none;
-    }
+    .delete-btn { position: absolute; left: 10px; bottom: 8px; background: #FF4757; color: #fff; border: none; padding: 2px 8px; border-radius: 9px; font-size: 0.74rem; cursor: pointer; display: none; }
     body.admin-mode .delete-btn { display: inline-block; }
 
-    #loading {
-      position: fixed; inset: 0;
-      background: rgba(255,255,255,0.8);
-      display: none; align-items: center; justify-content: center;
-      font-size: 1.3rem; font-weight: bold; color: #FF416C; z-index: 999;
-    }
+    #loading { position: fixed; inset: 0; background: rgba(255,255,255,0.8); display: none; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: bold; color: #FF416C; z-index: 999; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #FF416C; color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 2200; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      box-shadow: 0 10px 25px rgba(255, 65, 108, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s ease;
-      z-index: 2200;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 182, 213, 0.35);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 1000;
-      opacity: 0;
-      transition: opacity 0.24s ease;
-    }
-    .modal-backdrop.open {
-      display: flex;
-      opacity: 1;
-    }
-    .modal-card {
-      background: linear-gradient(160deg, #FFFFFF 0%, #FFF5FA 100%);
-      border: 2.5px solid #FF99C8;
-      border-radius: 26px;
-      padding: 18px;
-      max-width: 94vw;
-      max-height: 90vh;
-      text-align: center;
-      box-shadow: 0 16px 42px rgba(255, 77, 148, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      overflow-y: auto;
-      transform: scale(0.78) translateY(18px);
-      opacity: 0;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
-    }
-    .modal-backdrop.open .modal-card {
-      transform: scale(1) translateY(0);
-      opacity: 1;
-    }
-    .modal-title {
-      font-weight: 700;
-      color: #D81B60;
-      font-size: 1.08rem;
-    }
-    .modal-card img {
-      max-width: 82vw;
-      max-height: 62vh;
-      border-radius: 16px;
-      object-fit: contain;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(140px, 1fr));
-      gap: 14px;
-      width: 100%;
-    }
-    .compare-item {
-      background: #fff;
-      border: 2px solid #FBCFE8;
-      border-radius: 16px;
-      padding: 10px;
-    }
-    .compare-item .compare-label {
-      font-weight: 700;
-      color: #9D174D;
-      margin-bottom: 8px;
-      font-size: 0.95rem;
-    }
-    .compare-item img {
-      width: 100%;
-      max-height: 45vh;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-    .close-modal-btn {
-      background: linear-gradient(45deg, #FF758C, #FF416C);
-      color: #fff;
-      border: none;
-      padding: 8px 20px;
-      border-radius: 50px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(255, 65, 108, 0.3);
-      transition: transform 0.15s ease;
-    }
-    .close-modal-btn:hover { transform: scale(1.05); }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      background: rgba(255,255,255,0.85);
-      padding: 28px;
-      border-radius: 20px;
-      color: #9D174D;
-      font-weight: 600;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(255, 182, 213, 0.35); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #FFF5FA; border: 2.5px solid #FF99C8; border-radius: 26px; padding: 18px; max-width: 94vw; max-height: 90vh; text-align: center; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+    .modal-card img { max-width: 82vw; max-height: 62vh; object-fit: contain; border-radius: 16px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 14px; }
+    .close-modal-btn { background: #FF416C; color: #fff; border: none; padding: 8px 20px; border-radius: 50px; font-weight: 600; cursor: pointer; align-self: center; }
+    .empty-state { grid-column: 1 / -1; text-align: center; background: rgba(255,255,255,0.85); padding: 28px; border-radius: 20px; color: #9D174D; font-weight: 600; }
   </style>
 </head>
 <body>
+  <div id="maintenanceOverlay" class="maintenance-overlay" aria-live="polite">
+    <div class="maintenance-card">
+      <div class="maintenance-icon">🛠️</div>
+      <h2 class="maintenance-title">ปิดปรับปรุงชั่วคราว</h2>
+      <p class="maintenance-desc">แอดมินกำลังปรับอยู่ใจเย็นพังอยู่เดียวใจนึงรอให้เหมือนรอคนเก่า!!!!! รอกลับมาเข้าใหม่นะ</p>
+    </div>
+  </div>
+  <button id="cornerAdminBtn" class="corner-admin-btn" onclick="toggleAdmin()">🔑 แอดมิน</button>
 
-  <!-- ไฟคริสต์มาสระย้าบนจอ -->
   <div class="xmas-lights" id="xmasLights"></div>
-
-  <!-- เลเยอร์หิมะตกสำหรับธีมวันคริสต์มาส -->
   <div id="themeFxLayer"></div>
 
-  <!-- ฉากเปิดจักรวาล x1,000,000,000 (ไม่มีกรอบ ไม่มีปุ่ม มีแค่กำลังโหลด) -->
   <div id="cosmicIntro" class="cosmic-intro">
-    <div class="nebula-1"></div>
-    <div class="nebula-2"></div>
     <canvas id="galaxyCanvas"></canvas>
-    <div class="warp-flash"></div>
     <div class="cosmic-loader-only">
       <div class="loading-cosmic-text">กำลังโหลด...</div>
       <div id="cosmicPct" class="loading-cosmic-pct">0%</div>
     </div>
   </div>
 
-  <!-- โหมดสปอตไลต์ -->
   <div id="spotlightOverlay" class="spotlight-overlay" onclick="closeSpotlightFromBackdrop(event)">
     <div class="spotlight-stage" onclick="event.stopPropagation()">
       <div id="spotlightBadge" class="spotlight-badge">🔦 สปอตไลต์</div>
@@ -1307,48 +239,34 @@
     </div>
   </div>
 
-  <!-- โหมดสุ่มรูปคำใบ้ขอขวัญเพื่อน (ขึ้นจอทุกคน) -->
   <div id="eventOverlay" class="event-overlay">
     <div class="event-box">
       <h2 class="event-title">🎁 สุ่มรูปคำใบ้ขอขวัญเพื่อน</h2>
-
-      <div class="prize-preview-box" id="prizePreviewBox">
-        <div class="prize-placeholder">ยังไม่ได้ใส่รูปรางวัล</div>
-      </div>
-
+      <div class="prize-preview-box" id="prizePreviewBox">ยังไม่ได้ใส่รูปรางวัล</div>
       <div id="eventAdminSetup" style="display:none; margin-bottom:10px;">
         <input type="file" id="prizePhotoInput" accept="image/*" style="display:none;" onchange="handlePrizePhotoSelected(event)">
-        <button class="event-btn-secondary" onclick="document.getElementById('prizePhotoInput').click()">🖼️ ใส่รูปรางวัลก่อนเริ่มเกม</button>
-        <button class="event-btn-primary" id="startDrawBtn" onclick="startFiveSecDraw()">🎲 สุ่มรูปคำใบ้ (ลุ้น 5 วิ)</button>
+        <button class="event-btn-secondary" onclick="document.getElementById('prizePhotoInput').click()">🖼️ ใส่รูปรางวัล</button>
+        <button class="event-btn-primary" id="startDrawBtn" onclick="startFiveSecDraw()">🎲 สุ่ม 5 วิ</button>
       </div>
-
-      <div id="eventStatusText" class="event-status-text">เตรียมตัวลุ้นรูปคำใบ้ขอขวัญเพื่อน...</div>
-
-      <div id="hintRouletteStage" class="hint-roulette-stage">
-        <div class="hint-roulette-empty">รอสุ่มรูปคำใบ้ที่เพื่อนส่งมา...</div>
-      </div>
-
-      <div id="winnerBanner" class="winner-banner">
-        <div>🎁 ขอขวัญเพื่อนจากรูปของ</div>
-        <div id="winnerSlotBig" class="winner-slot-big">-</div>
-      </div>
-
+      <div id="eventStatusText" class="event-status-text">เตรียมตัวลุ้น...</div>
+      <div id="hintRouletteStage" class="hint-roulette-stage">รอสุ่มรูปคำใบ้...</div>
+      <div id="winnerBanner" class="winner-banner"><div>🎁 ขอขวัญเพื่อนจากรูปของ</div><div id="winnerSlotBig" class="winner-slot-big">-</div></div>
       <div class="event-actions">
         <button id="leaveEventBtn" class="event-btn-leave" onclick="dismissEventForSelf()">🚪 ออกจากหน้าต่างนี้</button>
-        <button id="closeEventBtn" class="event-btn-secondary" onclick="closeEventRemote()" style="display:none;">❌ ปิดหน้าต่างอีเวนต์ทั้งห้อง</button>
+        <button id="closeEventBtn" class="event-btn-secondary" onclick="closeEventRemote()" style="display:none;">❌ ปิดอีเวนต์ทั้งห้อง</button>
       </div>
     </div>
   </div>
 
   <div id="loading">กำลังอัปโหลดรูปคำใบ้... ✨</div>
-  <div id="toast" class="toast">🎉 ส่งรูปคำใบ้เรียบร้อยแล้ว!</div>
+  <div id="toast" class="toast">🎉 เรียบร้อย!</div>
 
   <input type="file" id="extraPhotoInput" accept="image/*" style="display:none;" onchange="handleExtraPhotoSelected(event)">
   <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonSelected(event)">
 
   <div id="previewModal" class="modal-backdrop" onclick="closePreview(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <div id="previewTitle" class="modal-title">คำใบ้</div>
+      <div id="previewTitle" style="font-weight:700;color:#D81B60;">คำใบ้</div>
       <div id="previewContent"></div>
       <button class="close-modal-btn" onclick="closePreview()">ปิดหน้าต่าง</button>
     </div>
@@ -1356,30 +274,22 @@
 
   <div class="header">
     <h1>🕵️‍♂️ บอร์ดคำใบ้ บัดดี้-บัดเดอร์ ✨</h1>
-    <p>ใส่รูปในช่องของเลขที่ตัวเองได้เลยนะ🦄 ปล.ขอไม่ใส่ข้อความกวนๆๆนะ!</p>
-    <div class="hidden-banner">🙈 แอดมินซ่อนรูปคำใบ้ชั่วคราวอยู่นะ ตอนนี้ยังไม่เปิดให้ดูรูป</div>
+    <p>ใส่รูปในช่องของเลขที่ตัวเองได้เลยนะ🦄</p>
+    <div class="hidden-banner">🙈 แอดมินซ่อนรูปคำใบ้ชั่วคราวอยู่นะ</div>
     <div class="top-bar">
       <div id="submittedCount" class="status-pill">📸 ส่งแล้ว: 0 / 42 ช่อง</div>
-      <div id="countdownDisplay" class="countdown-box">⏳ ยังไม่ได้ตั้งเวลานับถอยหลัง</div>
-      <div id="extraCountdownDisplay" class="countdown-box extra-timer">✨ คำใบ้เสริม: ไม่จำกัดเวลา</div>
+      <div id="countdownDisplay" class="countdown-box">⏳ รูปหลัก: ไม่จำกัดเวลา</div>
+      <div id="extraCountdownDisplay" class="countdown-box">✨ คำใบ้เสริม: ไม่จำกัดเวลา</div>
       <button class="replay-intro-btn" onclick="replayCosmicIntro()">🌌 ดูฉากเปิด</button>
       <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 โหมดแอดมิน</button>
     </div>
-
     <div class="progress-wrap">
-      <div class="progress-label">
-        <span>🌈 ความคืบหน้าการส่งคำใบ้</span>
-        <span id="percentText">0%</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
+      <div class="progress-label"><span>🌈 ความคืบหน้า</span><span id="percentText">0%</span></div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
     </div>
   </div>
 
-  <div id="matchBar" class="match-bar">
-    🎯 โหมดจับคู่ทายบัดดี้: จิ้มเลือกช่องที่ส่งแล้ว 2 ช่องเพื่อเด้งเทียบขึ้นจอทุกคน (เลือกแล้ว <span id="matchPickedCount">0</span>/2 ช่อง)
-  </div>
+  <div id="matchBar" class="match-bar">🎯 จิ้มเลือก 2 ช่อง (<span id="matchPickedCount">0</span>/2)</div>
 
   <div class="filter-bar">
     <button class="filter-btn active" id="filter-all" onclick="setFilter('all')">✨ ทั้งหมด</button>
@@ -1389,26 +299,25 @@
   </div>
 
   <div class="admin-timer-box">
-    <h3>⏰ ตั้งเวลานับถอยหลัง & จัดการบอร์ด</h3>
+    <h3>⏰ จัดการบอร์ด</h3>
     <div class="timer-controls">
       <input type="datetime-local" id="deadlineInput">
-      <button class="save-btn" onclick="saveDeadline()">💾 บันทึกเวลารูปหลัก</button>
-      <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้างเวลารูปหลัก</button>
-    </div>
-    <div class="timer-controls">
+      <button class="save-btn" onclick="saveDeadline()">💾 เวลารูปหลัก</button>
+      <button class="clear-btn" onclick="clearDeadline()">🗑️ ล้าง</button>
       <input type="datetime-local" id="extraDeadlineInput">
-      <button class="save-btn" onclick="saveExtraDeadline()">✨ บันทึกเวลาคำใบ้เสริม</button>
-      <button class="clear-btn" onclick="clearExtraDeadline()">🗑️ ล้างเวลาคำใบ้เสริม</button>
+      <button class="save-btn" onclick="saveExtraDeadline()">✨ เวลาคำใบ้เสริม</button>
+      <button class="clear-btn" onclick="clearExtraDeadline()">🗑️ ล้าง</button>
     </div>
     <div class="timer-controls">
+      <button class="maint-btn" id="maintToggleBtn" onclick="toggleMaintenanceMode()">🛠️ ปิดปรับปรุงบอร์ด</button>
       <button class="event-open-btn" onclick="openEventLobbyRemote()">🎁 สุ่มรูปขอขวัญเพื่อน</button>
-      <button class="spot-btn" id="spotToggleBtn" onclick="toggleSpotlightPickMode()">🔦 โหมดสปอตไลต์</button>
-      <button class="candy-btn" id="candyToggleBtn" onclick="toggleCandyMode()">🍬 โหมดแคนดี</button>
-      <button class="theme-btn" id="themeBtn" onclick="handleThemeAdminClick()">🎨 ธีม: ชมพูฟ้า (ล็อกห้อง)</button>
-      <button class="backup-btn" onclick="exportBackupJson()">📦 สำรองข้อมูล</button>
-      <button class="backup-btn" onclick="document.getElementById('restoreJsonInput').click()">📥 กู้คืนข้อมูล</button>
+      <button class="spot-btn" id="spotToggleBtn" onclick="toggleSpotlightPickMode()">🔦 สปอตไลต์</button>
+      <button class="candy-btn" id="candyToggleBtn" onclick="toggleCandyMode()">🍬 แคนดี</button>
+      <button class="theme-btn" id="themeBtn" onclick="handleThemeAdminClick()">🎨 ธีม: ชมพูฟ้า</button>
+      <button class="backup-btn" onclick="exportBackupJson()">📦 สำรอง</button>
+      <button class="backup-btn" onclick="document.getElementById('restoreJsonInput').click()">📥 กู้คืน</button>
       <button class="toggle-accept-btn" id="toggleAcceptBtn" onclick="toggleExtraHintAccept()">คำใบ้เพิ่ม: เปิด</button>
-      <button class="toggle-hints-btn" id="toggleHintsBtn" onclick="toggleHintsHidden()">🙈 ซ่อนรูปคำใบ้</button>
+      <button class="toggle-hints-btn" id="toggleHintsBtn" onclick="toggleHintsHidden()">🙈 ซ่อนรูป</button>
       <button class="match-btn" id="matchToggle" onclick="toggleMatchMode()">🎯 จับคู่เทียบ</button>
     </div>
   </div>
@@ -1418,273 +327,50 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
   <script>
-    /* ===== สร้างหลอดไฟคริสต์มาส + หิมะตก ===== */
-    (function initXmasDecor() {
+    (function initDecor() {
       const lights = document.getElementById("xmasLights");
-      if (lights) {
-        for (let i = 0; i < 24; i++) {
-          const bulb = document.createElement("div");
-          bulb.className = "xmas-bulb";
-          lights.appendChild(bulb);
-        }
-      }
+      for (let i = 0; i < 24; i++) { const b = document.createElement("div"); b.className = "xmas-bulb"; lights.appendChild(b); }
       const layer = document.getElementById("themeFxLayer");
-      if (layer) {
-        const chars = ["❄️", "❅", "✦", "❄", "🎄"];
-        for (let i = 0; i < 32; i++) {
-          const flake = document.createElement("div");
-          flake.className = "snow-flake";
-          flake.textContent = chars[i % chars.length];
-          flake.style.left = `${Math.random() * 100}%`;
-          flake.style.fontSize = `${12 + Math.random() * 14}px`;
-          flake.style.animationDuration = `${6 + Math.random() * 8}s`;
-          flake.style.animationDelay = `${-Math.random() * 10}s`;
-          layer.appendChild(flake);
-        }
+      const chars = ["❄️", "❅", "✦", "🎄"];
+      for (let i = 0; i < 28; i++) {
+        const f = document.createElement("div"); f.className = "snow-flake"; f.textContent = chars[i % chars.length];
+        f.style.left = `${Math.random() * 100}%`; f.style.fontSize = `${12 + Math.random() * 12}px`;
+        f.style.animationDuration = `${6 + Math.random() * 7}s`; f.style.animationDelay = `${-Math.random() * 10}s`;
+        layer.appendChild(f);
       }
     })();
 
-    /* ===== 3D SUPERNOVA GALAXY & HYPERSPACE ENGINE x1,000,000,000 ===== */
-    const galaxyCanvas = document.getElementById("galaxyCanvas");
-    const gCtx = galaxyCanvas.getContext("2d");
-    let stars3D = [];
-    let spiralArms = [];
-    let shockwaves = [];
-    let meteors = [];
-    let warpSpeed = 10;
-    let spiralAngle = 0;
-    let galaxyAnimId = null;
-    let isIntroRunning = true;
-    let loadProgress = 0;
-    let loadTimer = null;
-
-    const starPalette = ["#FFFFFF", "#9BF6FF", "#FF85B3", "#FFD166", "#D8B4FE", "#78FFD6", "#38BDF8"];
-
-    function resizeGalaxy() {
-      if (!galaxyCanvas) return;
-      galaxyCanvas.width = window.innerWidth;
-      galaxyCanvas.height = window.innerHeight;
+    const galaxyCanvas = document.getElementById("galaxyCanvas"), gCtx = galaxyCanvas.getContext("2d");
+    let stars = [], introRunning = true, animId = null, loadPct = 0, loadTimer = null;
+    function resizeGalaxy() { galaxyCanvas.width = innerWidth; galaxyCanvas.height = innerHeight; }
+    addEventListener("resize", resizeGalaxy);
+    function initStars() { resizeGalaxy(); stars = Array.from({ length: 180 }, () => ({ x: Math.random() * galaxyCanvas.width, y: Math.random() * galaxyCanvas.height, r: Math.random() * 2 + 0.5, v: Math.random() * 2 + 0.8 })); }
+    function drawGalaxy() {
+      if (!introRunning) return;
+      gCtx.fillStyle = "rgba(7, 3, 24, 0.35)"; gCtx.fillRect(0, 0, galaxyCanvas.width, galaxyCanvas.height);
+      gCtx.fillStyle = "#fff";
+      stars.forEach((s) => { s.y += s.v; if (s.y > galaxyCanvas.height) { s.y = 0; s.x = Math.random() * galaxyCanvas.width; } gCtx.beginPath(); gCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); gCtx.fill(); });
+      animId = requestAnimationFrame(drawGalaxy);
     }
-    window.addEventListener("resize", resizeGalaxy);
-
-    function createMeteor() {
-      return {
-        x: Math.random() * galaxyCanvas.width * 1.4,
-        y: -Math.random() * 350,
-        len: 120 + Math.random() * 160,
-        speed: 14 + Math.random() * 12,
-        color: starPalette[Math.floor(Math.random() * starPalette.length)]
-      };
-    }
-
-    function initGalaxyObjects() {
-      resizeGalaxy();
-      const w = galaxyCanvas.width;
-      const h = galaxyCanvas.height;
-
-      stars3D = [];
-      for (let i = 0; i < 460; i++) {
-        const z = Math.random() * w;
-        stars3D.push({
-          x: (Math.random() - 0.5) * w * 2.4,
-          y: (Math.random() - 0.5) * h * 2.4,
-          z: z,
-          pz: z,
-          color: starPalette[i % starPalette.length]
-        });
-      }
-
-      spiralArms = [];
-      const armCount = 4;
-      for (let i = 0; i < 220; i++) {
-        const arm = i % armCount;
-        const dist = 25 + Math.random() * Math.min(w, h) * 0.48;
-        const baseAngle = (arm * (Math.PI * 2 / armCount)) + dist * 0.014 + (Math.random() - 0.5) * 0.45;
-        spiralArms.push({
-          dist,
-          angle: baseAngle,
-          size: 1.2 + Math.random() * 2.6,
-          color: starPalette[i % starPalette.length]
-        });
-      }
-
-      shockwaves = [
-        { radius: 20, alpha: 0.9, color: "#9BF6FF" },
-        { radius: 140, alpha: 0.6, color: "#FF85B3" },
-        { radius: 260, alpha: 0.35, color: "#D8B4FE" }
-      ];
-
-      meteors = [];
-      for (let m = 0; m < 10; m++) {
-        meteors.push(createMeteor());
-      }
-    }
-
-    function renderGalaxyFrame() {
-      if (!isIntroRunning) return;
-      const w = galaxyCanvas.width;
-      const h = galaxyCanvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      gCtx.fillStyle = "rgba(4, 1, 16, 0.26)";
-      gCtx.fillRect(0, 0, w, h);
-
-      for (let i = 0; i < stars3D.length; i++) {
-        const s = stars3D[i];
-        s.pz = s.z;
-        s.z -= warpSpeed;
-
-        if (s.z <= 1) {
-          s.x = (Math.random() - 0.5) * w * 2.4;
-          s.y = (Math.random() - 0.5) * h * 2.4;
-          s.z = w;
-          s.pz = w;
-        }
-
-        const sx = cx + (s.x / s.z) * cx;
-        const sy = cy + (s.y / s.z) * cy;
-        const px = cx + (s.x / s.pz) * cx;
-        const py = cy + (s.y / s.pz) * cy;
-
-        const size = Math.max(0.7, (1 - s.z / w) * 4.2);
-        gCtx.strokeStyle = s.color;
-        gCtx.lineWidth = size;
-        gCtx.beginPath();
-        gCtx.moveTo(px, py);
-        gCtx.lineTo(sx, sy);
-        gCtx.stroke();
-      }
-
-      spiralAngle += 0.025 + (warpSpeed * 0.0008);
-      for (let i = 0; i < spiralArms.length; i++) {
-        const p = spiralArms[i];
-        const a = p.angle + spiralAngle;
-        const gx = cx + Math.cos(a) * p.dist;
-        const gy = cy + Math.sin(a) * (p.dist * 0.62);
-
-        gCtx.fillStyle = p.color;
-        gCtx.beginPath();
-        gCtx.arc(gx, gy, p.size, 0, Math.PI * 2);
-        gCtx.fill();
-      }
-
-      const maxWave = Math.max(w, h) * 0.72;
-      for (let k = 0; k < shockwaves.length; k++) {
-        const sw = shockwaves[k];
-        sw.radius += 4.2 + (warpSpeed * 0.12);
-        sw.alpha = Math.max(0, 1 - sw.radius / maxWave);
-
-        gCtx.strokeStyle = sw.color;
-        gCtx.globalAlpha = sw.alpha * 0.55;
-        gCtx.lineWidth = 2.5;
-        gCtx.beginPath();
-        gCtx.arc(cx, cy, sw.radius, 0, Math.PI * 2);
-        gCtx.stroke();
-
-        if (sw.radius >= maxWave) {
-          sw.radius = 12;
-          sw.alpha = 0.95;
-        }
-      }
-      gCtx.globalAlpha = 1;
-
-      const coreGrad = gCtx.createRadialGradient(cx, cy, 4, cx, cy, 175);
-      coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.55)");
-      coreGrad.addColorStop(0.25, "rgba(155, 246, 255, 0.28)");
-      coreGrad.addColorStop(0.55, "rgba(168, 85, 247, 0.16)");
-      coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      gCtx.fillStyle = coreGrad;
-      gCtx.beginPath();
-      gCtx.arc(cx, cy, 175, 0, Math.PI * 2);
-      gCtx.fill();
-
-      for (let m = 0; m < meteors.length; m++) {
-        const mt = meteors[m];
-        mt.x -= mt.speed;
-        mt.y += mt.speed * 0.65;
-
-        const grad = gCtx.createLinearGradient(mt.x, mt.y, mt.x + mt.len, mt.y - mt.len * 0.65);
-        grad.addColorStop(0, mt.color);
-        grad.addColorStop(1, "rgba(255,255,255,0)");
-
-        gCtx.strokeStyle = grad;
-        gCtx.lineWidth = 2.8;
-        gCtx.beginPath();
-        gCtx.moveTo(mt.x, mt.y);
-        gCtx.lineTo(mt.x + mt.len, mt.y - mt.len * 0.65);
-        gCtx.stroke();
-
-        if (mt.x < -250 || mt.y > h + 250) {
-          meteors[m] = createMeteor();
-        }
-      }
-
-      galaxyAnimId = requestAnimationFrame(renderGalaxyFrame);
-    }
-
     function startCosmicLoadSequence() {
-      const intro = document.getElementById("cosmicIntro");
-      const pctEl = document.getElementById("cosmicPct");
-      if (!intro) return;
-
-      if (loadTimer) clearInterval(loadTimer);
-      loadProgress = 0;
-      warpSpeed = 10;
-      intro.classList.remove("warping", "warp-out");
-
-      if (!isIntroRunning) {
-        isIntroRunning = true;
-        initGalaxyObjects();
-        renderGalaxyFrame();
-      }
-
+      const intro = document.getElementById("cosmicIntro"), pct = document.getElementById("cosmicPct");
+      clearInterval(loadTimer); loadPct = 0; intro.classList.remove("warp-out");
+      if (!introRunning) { introRunning = true; initStars(); drawGalaxy(); }
       loadTimer = setInterval(() => {
-        loadProgress += Math.floor(Math.random() * 6) + 3;
-        if (loadProgress >= 100) {
-          loadProgress = 100;
-          if (pctEl) pctEl.textContent = "100%";
-          clearInterval(loadTimer);
-          loadTimer = null;
-          triggerWarpToBoard();
-          return;
+        loadPct = Math.min(100, loadPct + Math.floor(Math.random() * 10) + 5);
+        pct.textContent = `${loadPct}%`;
+        if (loadPct >= 100) {
+          clearInterval(loadTimer); intro.classList.add("warp-out");
+          setTimeout(() => { introRunning = false; cancelAnimationFrame(animId); }, 850);
         }
-        if (pctEl) pctEl.textContent = `${loadProgress}%`;
-        warpSpeed = 10 + (loadProgress * 0.45);
       }, 65);
     }
-
-    function triggerWarpToBoard() {
-      const intro = document.getElementById("cosmicIntro");
-      if (!intro || intro.classList.contains("warp-out")) return;
-
-      warpSpeed = 68;
-      intro.classList.add("warping");
-
-      setTimeout(() => {
-        intro.classList.add("warp-out");
-        setTimeout(() => {
-          isIntroRunning = false;
-          if (galaxyAnimId) cancelAnimationFrame(galaxyAnimId);
-          intro.classList.remove("warping");
-          warpSpeed = 10;
-        }, 850);
-      }, 280);
-    }
-
-    function replayCosmicIntro() {
-      startCosmicLoadSequence();
-    }
-
-    initGalaxyObjects();
-    renderGalaxyFrame();
-    startCosmicLoadSequence();
+    function replayCosmicIntro() { startCosmicLoadSequence(); }
+    initStars(); drawGalaxy(); startCosmicLoadSequence();
 
     const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
     const ADMIN_PASS = "4321";
-
     firebase.initializeApp({ databaseURL: FIREBASE_URL });
     const rootDb = firebase.database();
     const db = rootDb.ref("buddy_hints");
@@ -1698,1133 +384,350 @@
     const candyModeRef = rootDb.ref("buddy_candy_mode");
     const spotlightRef = rootDb.ref("buddy_spotlight_card");
     const eventStateRef = rootDb.ref("buddy_lucky_event");
+    const maintenanceRef = rootDb.ref("buddy_maintenance_mode");
 
     const board = document.getElementById("board");
     const teachers = ["คุณครูเดือน👸ส่งได้เเล้ว", "คุณครูอัพ🤴ส่งได้เเล้ว"];
-
     const themes = [
-      { cls: "", name: "ชมพูฟ้า" },
-      { cls: "theme-mint", name: "มิ้นต์พีช" },
-      { cls: "theme-berry", name: "ม่วงลูกกวาด" },
-      { cls: "theme-peach", name: "พีชซันเซ็ต" },
-      { cls: "theme-sky", name: "ฟ้าสายรุ้ง" },
-      { cls: "theme-xmas", name: "คริสต์มาส 🎄" },
+      { cls: "", name: "ชมพูฟ้า" }, { cls: "theme-mint", name: "มิ้นต์พีช" },
+      { cls: "theme-berry", name: "ม่วงลูกกวาด" }, { cls: "theme-peach", name: "พีชซันเซ็ต" },
+      { cls: "theme-sky", name: "ฟ้าสายรุ้ง" }, { cls: "theme-xmas", name: "คริสต์มาส 🎄" },
       { cls: "theme-nano", name: "แนนนโนะ 🩸" }
     ];
-    let themeIdx = 0;
+    let themeIdx = 0, isAdmin = false, isMaintenanceMode = false;
+    let currentData = {}, currentExtraPhotos = {}, isExtraHintOpen = true, pendingExtraTarget = null;
+    let deadlineTs = null, extraDeadlineTs = null, isExpired = false, isExtraExpired = false, isHintsHidden = false;
+    let currentFilter = "all", searchQuery = "", isMatchMode = false, pickedPairs = [], isSyncCompareOpen = false;
+    let isCandyMode = false, isSpotlightPickMode = false, currentSpotlightData = null;
+    let currentPrizeBase64 = "", drawIntervalId = null, lastAnimatedDrawSeed = null, dismissedSessionKey = null;
+    const uploadingSlots = new Set();
 
-    let isAdmin = false;
-    let currentData = {};
-    let currentExtraPhotos = {};
-    let isExtraHintOpen = true;
-    let pendingExtraTarget = null;
-    let deadlineTs = null;
-    let extraDeadlineTs = null;
-    let isExpired = false;
-    let isExtraExpired = false;
-    let isHintsHidden = false;
-    let currentFilter = "all";
-    let searchQuery = "";
-    let recentlyUploadedId = null;
-
-    let isMatchMode = false;
-    let pickedPairs = [];
-    let isSyncCompareOpen = false;
-
-    let isCandyMode = false;
-    let isSpotlightPickMode = false;
-    let currentSpotlightData = null;
-
-    let currentPrizeBase64 = "";
-    let drawIntervalId = null;
-    let lastAnimatedDrawSeed = null;
-    let dismissedSessionKey = null;
-
-    /* ===== ตัวเช็กเวลาสด (กันกรณีตัวแปร isExpired/isExtraExpired ยังไม่อัปเดต) ===== */
-    function isMainDeadlineExpiredNow() {
-      if (!deadlineTs) return false;
-      return Date.now() >= Number(deadlineTs);
+    function compressImageDataUrl(dataUrl, maxWidth = 500, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
     }
 
-    function isExtraDeadlineExpiredNow() {
-      if (!extraDeadlineTs) return false;
-      return Date.now() >= Number(extraDeadlineTs);
+    function applyMaintenanceMode(active) {
+      isMaintenanceMode = Boolean(active);
+      document.body.classList.toggle("maintenance-active", isMaintenanceMode);
+      const btn = document.getElementById("maintToggleBtn");
+      if (btn) { btn.classList.toggle("active", isMaintenanceMode); btn.textContent = isMaintenanceMode ? "🟢 เปิดใช้งานบอร์ด" : "🛠️ ปิดปรับปรุงบอร์ด"; }
     }
-
-    function canUserUploadMainHint() {
-      if (isAdmin) return true;
-      return !isExpired && !isMainDeadlineExpiredNow();
+    function toggleMaintenanceMode() {
+      if (!isAdmin) return;
+      const next = !isMaintenanceMode;
+      maintenanceRef.set(next).then(() => showToast(next ? "🛠️ ปิดปรับปรุงบอร์ดทั้งห้องแล้ว" : "🟢 เปิดใช้งานบอร์ดแล้ว")).catch((e) => alert(e.message));
     }
+    maintenanceRef.on("value", (s) => applyMaintenanceMode(s.exists() ? Boolean(s.val()) : false));
 
-    function canUserUploadExtraHint() {
-      if (isAdmin) return true;
-      if (isExpired || isMainDeadlineExpiredNow()) return false;
-      return isExtraHintOpen && !isExtraExpired && !isExtraDeadlineExpiredNow();
-    }
+    function isMainDeadlineExpiredNow() { return deadlineTs ? Date.now() >= Number(deadlineTs) : false; }
+    function isExtraDeadlineExpiredNow() { return extraDeadlineTs ? Date.now() >= Number(extraDeadlineTs) : false; }
+    function canUserUploadMainHint() { return isAdmin ? true : (!isMaintenanceMode && !isExpired && !isMainDeadlineExpiredNow()); }
+    function canUserUploadExtraHint() { return isAdmin ? true : (!isMaintenanceMode && !isExpired && !isMainDeadlineExpiredNow() && isExtraHintOpen && !isExtraExpired && !isExtraDeadlineExpiredNow()); }
 
-    /* ===== ธีม & ล็อกธีมทั้งห้อง ===== */
     function applyTheme(idx) {
       themeIdx = ((idx % themes.length) + themes.length) % themes.length;
       document.body.classList.remove("theme-mint", "theme-berry", "theme-peach", "theme-sky", "theme-xmas", "theme-nano");
-      if (themes[themeIdx].cls) {
-        document.body.classList.add(themes[themeIdx].cls);
-      }
-      const btn = document.getElementById("themeBtn");
-      if (btn) btn.textContent = `🎨 ธีม: ${themes[themeIdx].name} (ล็อกห้อง)`;
-      try { localStorage.setItem("buddy_theme_idx", String(themeIdx)); } catch (e) {}
+      if (themes[themeIdx].cls) document.body.classList.add(themes[themeIdx].cls);
+      document.getElementById("themeBtn").textContent = `🎨 ธีม: ${themes[themeIdx].name}`;
+      try { localStorage.setItem("buddy_theme_idx", String(themeIdx)); } catch (_) {}
     }
+    function handleThemeAdminClick() { if (!isAdmin) return; const next = (themeIdx + 1) % themes.length; applyTheme(next); lockedThemeRef.set(next); }
+    lockedThemeRef.on("value", (s) => { if (s.exists() && !Number.isNaN(Number(s.val()))) applyTheme(Number(s.val())); });
+    try { const saved = Number(localStorage.getItem("buddy_theme_idx")); if (!Number.isNaN(saved)) applyTheme(saved); } catch (_) {}
 
-    function handleThemeAdminClick() {
-      if (!isAdmin) return;
-      const nextIdx = (themeIdx + 1) % themes.length;
-      applyTheme(nextIdx);
-      lockedThemeRef.set(nextIdx).then(() => {
-        showToast(`🎨 ล็อกธีม "${themes[nextIdx].name}" ให้ทั้งห้องแล้ว!`);
-      });
-    }
+    function applyCandyMode(active) { isCandyMode = Boolean(active); document.body.classList.toggle("candy-mode", isCandyMode); document.getElementById("candyToggleBtn")?.classList.toggle("active", isCandyMode); }
+    function toggleCandyMode() { if (!isAdmin) return; candyModeRef.set(!isCandyMode); }
+    candyModeRef.on("value", (s) => applyCandyMode(s.exists() ? Boolean(s.val()) : false));
 
-    lockedThemeRef.on("value", (snapshot) => {
-      if (snapshot.exists()) {
-        const idx = Number(snapshot.val());
-        if (!Number.isNaN(idx)) applyTheme(idx);
-      }
-    });
-
-    (function initSavedTheme() {
-      try {
-        const saved = Number(localStorage.getItem("buddy_theme_idx"));
-        if (!Number.isNaN(saved)) applyTheme(saved);
-      } catch (e) {}
-    })();
-
-    /* ===== โหมดแคนดี ===== */
-    function applyCandyMode(active) {
-      isCandyMode = Boolean(active);
-      document.body.classList.toggle("candy-mode", isCandyMode);
-      const btn = document.getElementById("candyToggleBtn");
-      if (btn) btn.classList.toggle("active", isCandyMode);
-    }
-
-    function toggleCandyMode() {
-      if (!isAdmin) return;
-      const next = !isCandyMode;
-      applyCandyMode(next);
-      candyModeRef.set(next);
-    }
-
-    candyModeRef.on("value", (snapshot) => {
-      applyCandyMode(snapshot.exists() ? Boolean(snapshot.val()) : false);
-    });
-
-    /* ===== โหมดสปอตไลต์ ===== */
     function toggleSpotlightPickMode() {
       if (!isAdmin) return;
-      if (isMatchMode) resetMatchMode();
+      resetMatchMode();
       isSpotlightPickMode = !isSpotlightPickMode;
       document.body.classList.toggle("spotlight-pick-mode", isSpotlightPickMode);
       document.getElementById("spotToggleBtn").classList.toggle("active", isSpotlightPickMode);
-      if (isSpotlightPickMode) {
-        showToast("🔦 จิ้มเลือกการ์ดใบไหน จะส่องไฟสปอตไลต์ขึ้นจอทุกคน!");
-      } else {
-        spotlightRef.set({ active: false });
-      }
+      if (!isSpotlightPickMode) spotlightRef.set({ active: false });
     }
-
     function renderSpotlight(data) {
       currentSpotlightData = data;
       const overlay = document.getElementById("spotlightOverlay");
-      const badge = document.getElementById("spotlightBadge");
-      const bodyEl = document.getElementById("spotlightBody");
-      const closeBtn = document.getElementById("spotlightCloseBtn");
-
-      if (!data || !data.active) {
-        overlay.classList.remove("open");
-        return;
-      }
-
-      badge.textContent = `🔦 สปอตไลต์: ${data.label}`;
-      if (isHintsHidden) {
-        bodyEl.innerHTML = `<div style="padding:36px 12px;font-weight:700;color:#6B21A8;">🙈 ซ่อนรูปคำใบ้อยู่</div>`;
-      } else if (data.src) {
-        bodyEl.innerHTML = `<img class="spotlight-img" src="${encodeURI(data.src)}" alt="สปอตไลต์ ${data.label}">`;
-      } else {
-        bodyEl.innerHTML = `<div style="padding:36px 12px;font-weight:700;color:#9D174D;">🫧 ช่องนี้ยังไม่ได้ส่งรูปคำใบ้</div>`;
-      }
-
-      closeBtn.style.display = isAdmin ? "inline-block" : "none";
+      if (!data || !data.active || (isMaintenanceMode && !isAdmin)) { overlay.classList.remove("open"); return; }
+      document.getElementById("spotlightBadge").textContent = `🔦 สปอตไลต์: ${data.label}`;
+      document.getElementById("spotlightBody").innerHTML = isHintsHidden ? "🙈 ซ่อนรูปคำใบ้อยู่" : (data.src ? `<img class="spotlight-img" src="${encodeURI(data.src)}">` : "🫧 ยังไม่ส่งรูป");
+      document.getElementById("spotlightCloseBtn").style.display = isAdmin ? "inline-block" : "none";
       overlay.classList.add("open");
     }
+    function closeSpotlightFromBackdrop(e) { if (e.target.id === "spotlightOverlay" && isAdmin) closeSpotlightRemote(); }
+    function closeSpotlightRemote() { if (!isAdmin) return; isSpotlightPickMode = false; document.body.classList.remove("spotlight-pick-mode"); document.getElementById("spotToggleBtn").classList.remove("active"); spotlightRef.set({ active: false }); }
+    spotlightRef.on("value", (s) => renderSpotlight(s.val()));
 
-    function closeSpotlightFromBackdrop(e) {
-      if (e.target.id === "spotlightOverlay" && isAdmin) {
-        closeSpotlightRemote();
-      }
-    }
-
-    function closeSpotlightRemote() {
-      if (!isAdmin) return;
-      isSpotlightPickMode = false;
-      document.body.classList.remove("spotlight-pick-mode");
-      document.getElementById("spotToggleBtn").classList.remove("active");
-      spotlightRef.set({ active: false });
-    }
-
-    spotlightRef.on("value", (snapshot) => {
-      renderSpotlight(snapshot.val());
-    });
-
-    /* ===== สำรองข้อมูล / กู้คืนข้อมูล (JSON) ===== */
     function exportBackupJson() {
       if (!isAdmin) return;
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        buddy_hints: currentData,
-        buddy_extra_hint_photos: currentExtraPhotos,
-        buddy_deadline: deadlineTs,
-        buddy_extra_deadline: extraDeadlineTs,
-        buddy_extra_hint_open: isExtraHintOpen,
-        buddy_hide_hints: isHintsHidden,
-        buddy_locked_theme: themeIdx,
-        buddy_candy_mode: isCandyMode
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `buddy-board-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("📦 ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อย!");
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), buddy_hints: currentData, buddy_extra_hint_photos: currentExtraPhotos, buddy_deadline: deadlineTs, buddy_extra_deadline: extraDeadlineTs, buddy_extra_hint_open: isExtraHintOpen, buddy_hide_hints: isHintsHidden, buddy_locked_theme: themeIdx, buddy_candy_mode: isCandyMode, buddy_maintenance_mode: isMaintenanceMode }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `buddy-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
     }
-
-    function handleRestoreJsonSelected(event) {
-      const file = event.target.files[0];
-      event.target.value = "";
-      if (!file || !isAdmin) return;
-
-      if (!confirm("ยืนยันที่จะกู้คืนข้อมูลจากไฟล์สำรองนี้ทับข้อมูลปัจจุบันบนบอร์ดใช่ไหม?")) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
+    function handleRestoreJsonSelected(e) {
+      const file = e.target.files[0]; e.target.value = "";
+      if (!file || !isAdmin || !confirm("กู้คืนข้อมูลทับของเดิมใช่ไหม?")) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          const promises = [];
-          if (parsed.buddy_hints !== undefined) promises.push(db.set(parsed.buddy_hints));
-          if (parsed.buddy_extra_hint_photos !== undefined) promises.push(extraPhotosDb.set(parsed.buddy_extra_hint_photos));
-          if (parsed.buddy_deadline !== undefined) promises.push(deadlineRef.set(parsed.buddy_deadline));
-          if (parsed.buddy_extra_deadline !== undefined) promises.push(extraDeadlineRef.set(parsed.buddy_extra_deadline));
-          if (parsed.buddy_extra_hint_open !== undefined) promises.push(extraHintOpenRef.set(Boolean(parsed.buddy_extra_hint_open)));
-          if (parsed.buddy_hide_hints !== undefined) promises.push(hideHintsRef.set(Boolean(parsed.buddy_hide_hints)));
-          if (parsed.buddy_locked_theme !== undefined) promises.push(lockedThemeRef.set(Number(parsed.buddy_locked_theme) || 0));
-          if (parsed.buddy_candy_mode !== undefined) promises.push(candyModeRef.set(Boolean(parsed.buddy_candy_mode)));
-
-          Promise.all(promises).then(() => {
-            showToast("📥 กู้คืนข้อมูลจากไฟล์สำรองสำเร็จแล้ว!");
-          });
-        } catch (err) {
-          alert("ไฟล์สำรองไม่ถูกต้อง: " + err.message);
-        }
+          const p = JSON.parse(ev.target.result), jobs = [];
+          if (p.buddy_hints !== undefined) jobs.push(db.set(p.buddy_hints));
+          if (p.buddy_extra_hint_photos !== undefined) jobs.push(extraPhotosDb.set(p.buddy_extra_hint_photos));
+          if (p.buddy_maintenance_mode !== undefined) jobs.push(maintenanceRef.set(Boolean(p.buddy_maintenance_mode)));
+          Promise.all(jobs).then(() => showToast("📥 กู้คืนเรียบร้อย"));
+        } catch (err) { alert(err.message); }
       };
-      reader.readAsText(file);
+      r.readAsText(file);
     }
 
-    /* ===== สุ่มรูปคำใบ้ที่เพื่อนส่งมาจริง ===== */
     function getSubmittedHintPool() {
       const pool = [];
-      for (let i = 1; i <= 40; i++) {
-        if (currentData[i]) {
-          pool.push({ id: String(i), label: "เลขที่ " + i, src: currentData[i] });
-        }
-      }
-      teachers.forEach((t) => {
-        if (currentData[t]) {
-          pool.push({ id: t, label: t, src: currentData[t] });
-        }
-      });
+      for (let i = 1; i <= 40; i++) if (currentData[i]) pool.push({ id: String(i), label: "เลขที่ " + i, src: currentData[i] });
+      teachers.forEach((t) => { if (currentData[t]) pool.push({ id: t, label: t, src: currentData[t] }); });
       return pool;
     }
-
-    function renderRouletteCard(item, isFinalWinner = false) {
-      const stage = document.getElementById("hintRouletteStage");
-      stage.classList.remove("pop-spin", "locked-win");
-      void stage.offsetWidth;
-
-      if (!item || !item.src) {
-        stage.innerHTML = `<div class="hint-roulette-empty">ยังไม่มีรูปคำใบ้ที่เพื่อนส่งมาเลย</div>`;
-        return;
-      }
-
-      stage.classList.add(isFinalWinner ? "locked-win" : "pop-spin");
-      stage.innerHTML = `
-        <img src="${encodeURI(item.src)}" alt="${item.label}">
-        <div class="hint-roulette-tag">${isFinalWinner ? "🎁 " + item.label : "✨ กำลังสุ่มรูป..."}</div>
-      `;
-    }
-
-    function renderPrizePreview(src) {
-      const box = document.getElementById("prizePreviewBox");
-      if (src) {
-        box.innerHTML = `<img src="${encodeURI(src)}" alt="รูปรางวัล">`;
-      } else {
-        box.innerHTML = `<div class="prize-placeholder">ยังไม่ได้ใส่รูปรางวัล</div>`;
-      }
-    }
-
-    function openEventLobbyRemote() {
-      if (!isAdmin) return;
-      dismissedSessionKey = null;
-      eventStateRef.set({
-        active: true,
-        sessionId: Date.now(),
-        phase: "setup",
-        prizeImage: currentPrizeBase64 || "",
-        winner: null,
-        drawSeed: null
-      });
-    }
-
-    function dismissEventForSelf() {
-      dismissedSessionKey = String(lastAnimatedDrawSeed || "lobby");
-      document.getElementById("eventOverlay").classList.remove("open");
-      if (drawIntervalId) {
-        clearInterval(drawIntervalId);
-        drawIntervalId = null;
-      }
-      showToast("🚪 ออกจากหน้าต่างอีเวนต์บนจอคุณแล้ว");
-    }
-
-    function closeEventRemote() {
-      if (!isAdmin) return;
-      if (drawIntervalId) {
-        clearInterval(drawIntervalId);
-        drawIntervalId = null;
-      }
-      eventStateRef.set({ active: false });
-    }
-
-    function handlePrizePhotoSelected(event) {
-      const file = event.target.files[0];
-      event.target.value = "";
+    function openEventLobbyRemote() { if (isAdmin) { dismissedSessionKey = null; eventStateRef.set({ active: true, sessionId: Date.now(), phase: "setup", prizeImage: currentPrizeBase64 || "", winner: null, drawSeed: null }); } }
+    function dismissEventForSelf() { dismissedSessionKey = String(lastAnimatedDrawSeed || "lobby"); document.getElementById("eventOverlay").classList.remove("open"); clearInterval(drawIntervalId); }
+    function closeEventRemote() { if (isAdmin) { clearInterval(drawIntervalId); eventStateRef.set({ active: false }); } }
+    function handlePrizePhotoSelected(e) {
+      const file = e.target.files[0]; e.target.value = "";
       if (!file || !isAdmin) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 450;
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressed = canvas.toDataURL("image/jpeg", 0.78);
-          currentPrizeBase64 = compressed;
-          renderPrizePreview(compressed);
-          eventStateRef.child("prizeImage").set(compressed);
-          showToast("🎁 อัปเดตรูปรางวัลเรียบร้อย!");
-        };
-        img.src = e.target.result;
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        const compressed = await compressImageDataUrl(ev.target.result, 450, 0.78);
+        currentPrizeBase64 = compressed;
+        document.getElementById("prizePreviewBox").innerHTML = `<img src="${encodeURI(compressed)}">`;
+        eventStateRef.child("prizeImage").set(compressed);
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     }
-
     function startFiveSecDraw() {
       if (!isAdmin) return;
       const pool = getSubmittedHintPool();
-      if (pool.length === 0) {
-        showToast("🫧 ยังไม่มีรูปคำใบ้ที่เพื่อนส่งมาให้สุ่มเลยนะ!");
-        return;
-      }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const seed = Date.now();
-      eventStateRef.update({
-        phase: "drawing",
-        prizeImage: currentPrizeBase64 || "",
-        winner: chosen,
-        drawSeed: seed
-      });
+      if (!pool.length) return showToast("🫧 ยังไม่มีรูปคำใบ้ให้สุ่ม");
+      eventStateRef.update({ phase: "drawing", prizeImage: currentPrizeBase64 || "", winner: pool[Math.floor(Math.random() * pool.length)], drawSeed: Date.now() });
     }
-
-    function runSyncedHintRoulette(winnerItem) {
-      if (drawIntervalId) {
-        clearInterval(drawIntervalId);
-        drawIntervalId = null;
-      }
-
-      const pool = getSubmittedHintPool();
-      const candidates = pool.length > 0 ? pool : (winnerItem ? [winnerItem] : []);
-      const statusEl = document.getElementById("eventStatusText");
-      const winnerBanner = document.getElementById("winnerBanner");
-      const winnerBig = document.getElementById("winnerSlotBig");
-      const startBtn = document.getElementById("startDrawBtn");
-
-      winnerBanner.classList.remove("show");
-      if (startBtn) startBtn.disabled = true;
-
-      const totalDuration = 5000;
-      const startedAt = Date.now();
-      let lastIdx = -1;
-
+    function runSyncedHintRoulette(winner) {
+      clearInterval(drawIntervalId);
+      const pool = getSubmittedHintPool(), candidates = pool.length ? pool : [winner];
+      const start = Date.now(), stage = document.getElementById("hintRouletteStage"), status = document.getElementById("eventStatusText"), banner = document.getElementById("winnerBanner");
+      banner.classList.remove("show"); stage.classList.remove("locked-win");
       drawIntervalId = setInterval(() => {
-        const elapsed = Date.now() - startedAt;
-        const remainSec = Math.max(0, Math.ceil((totalDuration - elapsed) / 1000));
-        statusEl.textContent = `🎲 กำลังสุ่มรูปคำใบ้ที่เพื่อนส่งมา... เหลืออีก ${remainSec} วินาที!`;
-
-        if (candidates.length > 0) {
-          let randIdx = Math.floor(Math.random() * candidates.length);
-          if (candidates.length > 1 && randIdx === lastIdx) {
-            randIdx = (randIdx + 1) % candidates.length;
-          }
-          lastIdx = randIdx;
-          renderRouletteCard(candidates[randIdx], false);
-        }
-
-        if (elapsed >= totalDuration) {
+        const elapsed = Date.now() - start;
+        status.textContent = `🎲 กำลังสุ่ม... เหลือ ${Math.max(0, Math.ceil((5000 - elapsed) / 1000))} วิ`;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        stage.innerHTML = `<img src="${encodeURI(pick.src)}"><div class="hint-roulette-tag">✨ กำลังสุ่ม...</div>`;
+        if (elapsed >= 5000) {
           clearInterval(drawIntervalId);
-          drawIntervalId = null;
-
-          renderRouletteCard(winnerItem, true);
-          statusEl.textContent = "🎊 เฉลยรูปคำใบ้ที่สุ่มได้แล้ว!";
-          winnerBig.textContent = winnerItem ? winnerItem.label : "-";
-          winnerBanner.classList.add("show");
-          launchConfetti();
-          if (startBtn) startBtn.disabled = false;
+          stage.classList.add("locked-win");
+          stage.innerHTML = `<img src="${encodeURI(winner.src)}"><div class="hint-roulette-tag">🎁 ${winner.label}</div>`;
+          status.textContent = "🎊 เฉลยแล้ว!";
+          document.getElementById("winnerSlotBig").textContent = winner.label;
+          banner.classList.add("show");
+          if (typeof confetti === "function") confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 } });
         }
       }, 150);
     }
-
-    eventStateRef.on("value", (snapshot) => {
-      const val = snapshot.val();
-      const overlay = document.getElementById("eventOverlay");
-      const adminSetup = document.getElementById("eventAdminSetup");
-      const closeBtn = document.getElementById("closeEventBtn");
-      const leaveBtn = document.getElementById("leaveEventBtn");
-      const statusEl = document.getElementById("eventStatusText");
-      const winnerBanner = document.getElementById("winnerBanner");
-      const winnerBig = document.getElementById("winnerSlotBig");
-      const stage = document.getElementById("hintRouletteStage");
-
-      if (!val || !val.active) {
-        dismissedSessionKey = null;
-        overlay.classList.remove("open");
-        if (drawIntervalId) {
-          clearInterval(drawIntervalId);
-          drawIntervalId = null;
-        }
-        return;
-      }
-
-      const currentKey = String(val.drawSeed || val.sessionId || "lobby");
-      if (!isAdmin && dismissedSessionKey === currentKey) {
-        overlay.classList.remove("open");
-        return;
-      }
-
+    eventStateRef.on("value", (s) => {
+      const val = s.val(), overlay = document.getElementById("eventOverlay");
+      if (!val || !val.active || (isMaintenanceMode && !isAdmin)) { dismissedSessionKey = null; overlay.classList.remove("open"); clearInterval(drawIntervalId); return; }
+      const key = String(val.drawSeed || val.sessionId || "lobby");
+      if (!isAdmin && dismissedSessionKey === key) return overlay.classList.remove("open");
       overlay.classList.add("open");
-      adminSetup.style.display = isAdmin ? "block" : "none";
-      closeBtn.style.display = isAdmin ? "inline-block" : "none";
-      leaveBtn.style.display = isAdmin ? "none" : "inline-block";
-
-      if (val.prizeImage !== undefined) {
-        currentPrizeBase64 = val.prizeImage || "";
-        renderPrizePreview(currentPrizeBase64);
-      }
-
-      if (val.phase === "drawing" && val.winner && val.drawSeed && val.drawSeed !== lastAnimatedDrawSeed) {
-        lastAnimatedDrawSeed = val.drawSeed;
-        runSyncedHintRoulette(val.winner);
-      } else if (val.phase === "setup") {
-        winnerBanner.classList.remove("show");
-        stage.classList.remove("pop-spin", "locked-win");
-        stage.innerHTML = `<div class="hint-roulette-empty">รอสุ่มรูปคำใบ้ที่เพื่อนส่งมา...</div>`;
-        statusEl.textContent = isAdmin
-          ? "ใส่รูปรางวัลแล้วกด 'สุ่มรูปคำใบ้ (ลุ้น 5 วิ)' ได้เลย!"
-          : "รอแอดมินเริ่มสุ่มรูปคำใบ้ขอขวัญเพื่อน...";
-      } else if (val.winner && (!val.drawSeed || Date.now() - val.drawSeed >= 5000)) {
-        renderRouletteCard(val.winner, true);
-        statusEl.textContent = "🎊 เฉลยรูปคำใบ้ที่สุ่มได้แล้ว!";
-        winnerBig.textContent = val.winner.label;
-        winnerBanner.classList.add("show");
+      document.getElementById("eventAdminSetup").style.display = isAdmin ? "block" : "none";
+      document.getElementById("closeEventBtn").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("leaveEventBtn").style.display = isAdmin ? "none" : "inline-block";
+      if (val.prizeImage) { currentPrizeBase64 = val.prizeImage; document.getElementById("prizePreviewBox").innerHTML = `<img src="${encodeURI(val.prizeImage)}">`; }
+      if (val.phase === "drawing" && val.winner && val.drawSeed && val.drawSeed !== lastAnimatedDrawSeed) { lastAnimatedDrawSeed = val.drawSeed; runSyncedHintRoulette(val.winner); }
+      else if (val.winner) {
+        document.getElementById("hintRouletteStage").innerHTML = `<img src="${encodeURI(val.winner.src)}"><div class="hint-roulette-tag">🎁 ${val.winner.label}</div>`;
+        document.getElementById("winnerSlotBig").textContent = val.winner.label;
+        document.getElementById("winnerBanner").classList.add("show");
       }
     });
 
     function applyExtraHintOpenState() {
-      const closedForUser = !isExtraHintOpen || isExtraExpired || isExpired;
-      document.body.classList.toggle("extra-hint-closed", closedForUser);
+      document.body.classList.toggle("extra-hint-closed", !isExtraHintOpen || isExtraExpired || isExpired);
       const btn = document.getElementById("toggleAcceptBtn");
-      if (btn) {
-        btn.classList.toggle("closed", !isExtraHintOpen);
-        btn.textContent = isExtraHintOpen ? "คำใบ้เพิ่ม: เปิด" : "คำใบ้เพิ่ม: ปิด";
-      }
+      if (btn) { btn.classList.toggle("closed", !isExtraHintOpen); btn.textContent = isExtraHintOpen ? "คำใบ้เพิ่ม: เปิด" : "คำใบ้เพิ่ม: ปิด"; }
     }
-
-    function toggleExtraHintAccept() {
-      if (!isAdmin) return;
-      const nextState = !isExtraHintOpen;
-      isExtraHintOpen = nextState;
-      applyExtraHintOpenState();
-      extraHintOpenRef.set(nextState);
-    }
-
+    function toggleExtraHintAccept() { if (isAdmin) extraHintOpenRef.set(!isExtraHintOpen); }
     function triggerExtraPhotoUpload(id, label) {
-      if (isExpired || isMainDeadlineExpiredNow()) {
-        if (!isAdmin) {
-          alert("หมดเวลานับถอยหลังส่งคำใบ้แล้วจ้า ส่งรูปคำใบ้เสริมไม่ได้แล้วนะ!");
-          return;
-        }
-      }
-      if (!canUserUploadExtraHint()) {
-        if (isExtraExpired || isExtraDeadlineExpiredNow()) {
-          alert("หมดเวลานับถอยหลังคำใบ้เสริมแล้วจ้า!");
-        } else {
-          alert("ตอนนี้แอดมินปิดรับคำใบ้เพิ่มชั่วคราวจ้า!");
-        }
-        return;
-      }
+      if (!canUserUploadExtraHint()) return alert("หมดเวลาหรือปิดรับคำใบ้เพิ่มแล้วจ้า!");
       pendingExtraTarget = { id, label };
-      const inp = document.getElementById("extraPhotoInput");
-      inp.value = "";
-      inp.click();
+      const inp = document.getElementById("extraPhotoInput"); inp.value = ""; inp.click();
     }
-
-    function handleExtraPhotoSelected(event) {
-      const file = event.target.files[0];
-      const target = pendingExtraTarget;
-      pendingExtraTarget = null;
-      if (!file || !target) return;
-
-      if (!canUserUploadExtraHint()) {
-        alert("หมดเวลานับถอยหลังหรือปิดรับคำใบ้เสริมแล้วจ้า ส่งรูปคำใบ้เสริมไม่ได้แล้วนะ!");
-        event.target.value = "";
-        return;
-      }
-
-      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้เพิ่มให้ "${target.label}" ใช่ไหม?`)) {
-        event.target.value = "";
-        return;
-      }
-
+    function handleExtraPhotoSelected(e) {
+      const file = e.target.files[0], target = pendingExtraTarget; pendingExtraTarget = null; e.target.value = "";
+      if (!file || !target || !canUserUploadExtraHint() || uploadingSlots.has("extra_" + target.id)) return;
+      if (!confirm(`ส่งรูปคำใบ้เพิ่มให้ "${target.label}" ใช่ไหม?`)) return;
+      uploadingSlots.add("extra_" + target.id);
       document.getElementById("loading").style.display = "flex";
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          if (!canUserUploadExtraHint()) {
-            document.getElementById("loading").style.display = "none";
-            alert("หมดเวลานับถอยหลังคำใบ้เสริมพอดีเลยจ้า!");
-            return;
-          }
-
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 500;
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
-          extraPhotosDb.child(target.id).set(compressedBase64)
-            .then(() => {
-              document.getElementById("loading").style.display = "none";
-              showToast(`📸 เพิ่มรูปคำใบ้ให้ "${target.label}" แล้ว!`);
-            })
-            .catch((err) => {
-              alert("เกิดข้อผิดพลาด: " + err.message);
-              document.getElementById("loading").style.display = "none";
-            });
-        };
-        img.src = e.target.result;
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        try {
+          if (!canUserUploadExtraHint()) throw new Error("หมดเวลาระหว่างอัปโหลด");
+          const compressed = await compressImageDataUrl(ev.target.result, 500, 0.75);
+          await extraPhotosDb.child(target.id).set(compressed);
+          showToast(`📸 เพิ่มคำใบ้ให้ "${target.label}" แล้ว`);
+        } catch (err) { alert(err.message); }
+        finally { uploadingSlots.delete("extra_" + target.id); document.getElementById("loading").style.display = "none"; }
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     }
+    function deleteExtraHintPhoto(id, label) { if (isAdmin && confirm(`ลบรูปเพิ่มของ "${label}"?`)) extraPhotosDb.child(id).remove(); }
 
-    function deleteExtraHintPhoto(id, label) {
-      if (!isAdmin) return;
-      if (confirm(`ต้องการลบรูปคำใบ้เพิ่มของ "${label}" ใช่ไหม?`)) {
-        extraPhotosDb.child(id).remove().then(() => {
-          showToast(`🗑️ ลบรูปคำใบ้เพิ่มของ "${label}" แล้ว`);
-        });
-      }
-    }
-
-    function resetMatchMode() {
-      isMatchMode = false;
-      pickedPairs = [];
-      document.body.classList.remove("match-mode");
-      document.getElementById("matchToggle").classList.remove("active");
-      document.getElementById("matchPickedCount").textContent = "0";
-    }
-
+    function resetMatchMode() { isMatchMode = false; pickedPairs = []; document.body.classList.remove("match-mode"); document.getElementById("matchToggle").classList.remove("active"); document.getElementById("matchPickedCount").textContent = "0"; }
     function toggleMatchMode() {
-      if (!isAdmin) return;
-      if (isHintsHidden) {
-        showToast("🙈 ตอนนี้ซ่อนรูปอยู่ ยังจับคู่เทียบไม่ได้นะ");
-        return;
-      }
-      if (isSpotlightPickMode) {
-        isSpotlightPickMode = false;
-        document.body.classList.remove("spotlight-pick-mode");
-        document.getElementById("spotToggleBtn").classList.remove("active");
-      }
-      isMatchMode = !isMatchMode;
-      pickedPairs = [];
-      document.body.classList.toggle("match-mode", isMatchMode);
-      document.getElementById("matchToggle").classList.toggle("active", isMatchMode);
-      document.getElementById("matchPickedCount").textContent = "0";
-      renderBoard();
-      if (isMatchMode) {
-        showToast("🎯 จิ้มเลือก 2 ช่องที่ส่งแล้ว จะเด้งขึ้นจอเพื่อนทุกคน!");
-      }
+      if (!isAdmin || isHintsHidden) return;
+      isSpotlightPickMode = false; document.body.classList.remove("spotlight-pick-mode"); document.getElementById("spotToggleBtn").classList.remove("active");
+      isMatchMode = !isMatchMode; pickedPairs = []; document.body.classList.toggle("match-mode", isMatchMode); document.getElementById("matchToggle").classList.toggle("active", isMatchMode); renderBoard();
     }
-
     function handleCardImageClick(id, label, src) {
-      if (isAdmin && isSpotlightPickMode) {
-        spotlightRef.set({
-          active: true,
-          id: id,
-          label: label,
-          src: src || "",
-          updatedAt: Date.now()
-        });
-        return;
-      }
-
+      if (isMaintenanceMode && !isAdmin) return;
+      if (isAdmin && isSpotlightPickMode) return spotlightRef.set({ active: true, id, label, src: src || "", updatedAt: Date.now() });
       if (isHintsHidden) return;
-
       if (isAdmin && isMatchMode) {
-        const existsIdx = pickedPairs.findIndex((p) => String(p.id) === String(id));
-        if (existsIdx > -1) {
-          pickedPairs.splice(existsIdx, 1);
-        } else {
-          if (pickedPairs.length >= 2) pickedPairs.shift();
-          pickedPairs.push({ id, label, src });
-        }
-        document.getElementById("matchPickedCount").textContent = String(pickedPairs.length);
-        renderBoard();
-
-        if (pickedPairs.length === 2) {
-          const pairToSend = [pickedPairs[0], pickedPairs[1]];
-          pickedPairs = [];
-          document.getElementById("matchPickedCount").textContent = "0";
-          renderBoard();
-
-          compareViewRef.set({
-            active: true,
-            a: pairToSend[0],
-            b: pairToSend[1],
-            updatedAt: Date.now()
-          });
-        }
+        const i = pickedPairs.findIndex((p) => String(p.id) === String(id));
+        if (i > -1) pickedPairs.splice(i, 1); else { if (pickedPairs.length >= 2) pickedPairs.shift(); pickedPairs.push({ id, label, src }); }
+        document.getElementById("matchPickedCount").textContent = String(pickedPairs.length); renderBoard();
+        if (pickedPairs.length === 2) { const pair = [...pickedPairs]; pickedPairs = []; document.getElementById("matchPickedCount").textContent = "0"; renderBoard(); compareViewRef.set({ active: true, a: pair[0], b: pair[1], updatedAt: Date.now() }); }
         return;
       }
-
       openPreview(label, src);
     }
-
     function renderCompareView(a, b) {
-      if (!a || !b || !a.src || !b.src) return;
       isSyncCompareOpen = true;
-      document.getElementById("previewTitle").textContent = `🎯 เทียบคำใบ้: ${a.label} vs ${b.label}`;
-      document.getElementById("previewContent").innerHTML = `
-        <div class="compare-grid">
-          <div class="compare-item">
-            <div class="compare-label">${a.label}</div>
-            <img src="${encodeURI(a.src)}" alt="เทียบ ${a.label}">
-          </div>
-          <div class="compare-item">
-            <div class="compare-label">${b.label}</div>
-            <img src="${encodeURI(b.src)}" alt="เทียบ ${b.label}">
-          </div>
-        </div>
-      `;
-      const modal = document.getElementById("previewModal");
-      modal.style.display = "flex";
-      requestAnimationFrame(() => modal.classList.add("open"));
+      document.getElementById("previewTitle").textContent = `🎯 เทียบ: ${a.label} vs ${b.label}`;
+      document.getElementById("previewContent").innerHTML = `<div class="compare-grid"><div><div>${a.label}</div><img src="${encodeURI(a.src)}"></div><div><div>${b.label}</div><img src="${encodeURI(b.src)}"></div></div>`;
+      document.getElementById("previewModal").classList.add("open");
     }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2800);
-    }
-
-    function launchConfetti() {
-      if (typeof confetti === "function") {
-        confetti({
-          particleCount: 55,
-          spread: 65,
-          origin: { y: 0.7 },
-          colors: ["#FF758C", "#FFD166", "#9BF6FF", "#BDB2FF", "#FF85B3"]
-        });
-      }
-    }
-
-    function applyLockClass() {
-      const locked = (isExpired || isMainDeadlineExpiredNow()) && !isAdmin;
-      document.body.classList.toggle("board-locked", locked);
-    }
-
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+    function applyLockClass() { document.body.classList.toggle("board-locked", (isExpired || isMainDeadlineExpiredNow()) && !isAdmin); }
     function applyHintsHiddenClass() {
       document.body.classList.toggle("hints-hidden", isHintsHidden);
-      if (isHintsHidden) {
-        if (isMatchMode) resetMatchMode();
-        if (isSyncCompareOpen) {
-          closePreview(null, true);
-        }
-      }
-      if (currentSpotlightData && currentSpotlightData.active) {
-        renderSpotlight(currentSpotlightData);
-      }
+      if (isHintsHidden) { resetMatchMode(); if (isSyncCompareOpen) closePreview(null, true); }
+      if (currentSpotlightData?.active) renderSpotlight(currentSpotlightData);
       const btn = document.getElementById("toggleHintsBtn");
-      if (btn) {
-        btn.classList.toggle("hidden-mode", isHintsHidden);
-        btn.innerText = isHintsHidden ? "👁️ แสดงรูปคำใบ้" : "🙈 ซ่อนรูปคำใบ้";
-      }
+      if (btn) { btn.classList.toggle("hidden-mode", isHintsHidden); btn.textContent = isHintsHidden ? "👁️ แสดงรูป" : "🙈 ซ่อนรูป"; }
     }
-
-    function toggleHintsHidden() {
-      const nextState = !isHintsHidden;
-      isHintsHidden = nextState;
-      applyHintsHiddenClass();
-      hideHintsRef.set(nextState);
-    }
-
-    function setFilter(mode) {
-      currentFilter = mode;
-      ["all", "sent", "unsent"].forEach((m) => {
-        const el = document.getElementById(`filter-${m}`);
-        if (el) el.classList.toggle("active", m === mode);
-      });
-      renderBoard();
-    }
-
-    function handleSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      renderBoard();
-    }
-
+    function toggleHintsHidden() { hideHintsRef.set(!isHintsHidden); }
+    function setFilter(m) { currentFilter = m; ["all", "sent", "unsent"].forEach((x) => document.getElementById(`filter-${x}`)?.classList.toggle("active", x === m)); renderBoard(); }
+    function handleSearch(v) { searchQuery = v.trim().toLowerCase(); renderBoard(); }
     function updateProgress() {
-      const totalSlots = 40 + teachers.length;
-      let count = 0;
-      for (let i = 1; i <= 40; i++) {
-        if (currentData[i]) count++;
-      }
-      teachers.forEach((t) => {
-        if (currentData[t]) count++;
-      });
-
-      const pct = Math.round((count / totalSlots) * 100);
-      document.getElementById("submittedCount").textContent = `📸 ส่งแล้ว: ${count} / ${totalSlots} ช่อง`;
+      const total = 40 + teachers.length; let c = 0;
+      for (let i = 1; i <= 40; i++) if (currentData[i]) c++;
+      teachers.forEach((t) => { if (currentData[t]) c++; });
+      const pct = Math.round((c / total) * 100);
+      document.getElementById("submittedCount").textContent = `📸 ส่งแล้ว: ${c} / ${total} ช่อง`;
       document.getElementById("percentText").textContent = `${pct}%`;
       document.getElementById("progressFill").style.width = `${pct}%`;
     }
-
-    function openPreview(label, src) {
-      if (isHintsHidden) return;
-      isSyncCompareOpen = false;
-      document.getElementById("previewTitle").textContent = `คำใบ้ — ${label}`;
-      document.getElementById("previewContent").innerHTML = `<img src="${encodeURI(src)}" alt="รูปขยาย">`;
-      const modal = document.getElementById("previewModal");
-      modal.style.display = "flex";
-      requestAnimationFrame(() => {
-        modal.classList.add("open");
-      });
-    }
-
-    function closePreview(event, fromRemote = false) {
-      if (!event || event.target.id === "previewModal" || fromRemote) {
-        if (isSyncCompareOpen && !fromRemote && isAdmin) {
-          compareViewRef.set({ active: false });
-        }
-        isSyncCompareOpen = false;
-        const modal = document.getElementById("previewModal");
-        modal.classList.remove("open");
-        setTimeout(() => {
-          if (!modal.classList.contains("open")) {
-            modal.style.display = "none";
-          }
-        }, 250);
-      }
-    }
-
-    function shouldShowSlot(label, hasImg) {
-      if (currentFilter === "sent" && !hasImg) return false;
-      if (currentFilter === "unsent" && hasImg) return false;
-      if (searchQuery && !label.toLowerCase().includes(searchQuery)) return false;
-      return true;
-    }
+    function openPreview(label, src) { if (isHintsHidden || (isMaintenanceMode && !isAdmin)) return; isSyncCompareOpen = false; document.getElementById("previewTitle").textContent = `คำใบ้ — ${label}`; document.getElementById("previewContent").innerHTML = `<img src="${encodeURI(src)}">`; document.getElementById("previewModal").classList.add("open"); }
+    function closePreview(e, fromRemote = false) { if (!e || e.target.id === "previewModal" || fromRemote) { if (isSyncCompareOpen && !fromRemote && isAdmin) compareViewRef.set({ active: false }); isSyncCompareOpen = false; document.getElementById("previewModal").classList.remove("open"); } }
+    function shouldShowSlot(label, hasImg) { if (currentFilter === "sent" && !hasImg) return false; if (currentFilter === "unsent" && hasImg) return false; if (searchQuery && !label.toLowerCase().includes(searchQuery)) return false; return true; }
 
     function renderBoard() {
-      board.innerHTML = "";
-      let visibleCount = 0;
-
-      for (let i = 1; i <= 40; i++) {
-        const imgData = currentData[i];
-        const label = "เลขที่ " + i;
-        if (shouldShowSlot(label, imgData)) {
-          createCard(i, imgData, currentExtraPhotos[i], false);
-          visibleCount++;
-        }
-      }
-
-      teachers.forEach((teacherName) => {
-        const imgData = currentData[teacherName];
-        if (shouldShowSlot(teacherName, imgData)) {
-          createCard(teacherName, imgData, currentExtraPhotos[teacherName], true);
-          visibleCount++;
-        }
-      });
-
-      if (visibleCount === 0) {
-        board.innerHTML = `<div class="empty-state">🔍 ไม่พบช่องที่ค้นหา ลองพิมพ์เลขที่อื่นดูนะ!</div>`;
-      }
-
-      updateProgress();
-      applyLockClass();
-      applyExtraHintOpenState();
-      applyHintsHiddenClass();
+      board.innerHTML = ""; let n = 0;
+      for (let i = 1; i <= 40; i++) if (shouldShowSlot("เลขที่ " + i, currentData[i])) { createCard(i, currentData[i], currentExtraPhotos[i], false); n++; }
+      teachers.forEach((t) => { if (shouldShowSlot(t, currentData[t])) { createCard(t, currentData[t], currentExtraPhotos[t], true); n++; } });
+      if (!n) board.innerHTML = `<div class="empty-state">🔍 ไม่พบช่องที่ค้นหา</div>`;
+      updateProgress(); applyLockClass(); applyExtraHintOpenState(); applyHintsHiddenClass();
     }
-
     function createCard(id, imgData, extraImg, isTeacher) {
-      const card = document.createElement("div");
-      const hasExtra = Boolean(extraImg);
+      const card = document.createElement("div"), label = isTeacher ? id : "เลขที่ " + id, locked = (isExpired || isMainDeadlineExpiredNow()) && !isAdmin;
       const isPicked = isAdmin && pickedPairs.some((p) => String(p.id) === String(id));
-      card.className = "card"
-        + (imgData ? " has-image" : "")
-        + (hasExtra ? " has-extra-hint" : "")
-        + (isTeacher ? " teacher" : "")
-        + (isPicked ? " picked-match" : "");
-
-      const label = isTeacher ? id : 'เลขที่ ' + id;
-      const lockedForUser = (isExpired || isMainDeadlineExpiredNow()) && !isAdmin;
-
-      let photoHtml = "";
-      if (imgData) {
-        const safeSrc = encodeURI(imgData);
-        photoHtml = `
-          <div class="photo-box" onclick='handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, ${JSON.stringify(imgData)})'>
-            <img src="${safeSrc}" alt="คำใบ้ ${label}">
-            <div class="secret-mask">
-              <span>🙈</span>
-              <div>ซ่อนคำใบ้อยู่</div>
-            </div>
-          </div>
-        `;
-      } else {
-        const lockText = lockedForUser ? "หมดเวลาส่งรูปแล้วจ้า" : "แตะเพื่อใส่รูปคำใบ้";
-        const lockIcon = lockedForUser ? "🔒" : "📸";
-        photoHtml = `
-          <div class="photo-box" onclick='if(isAdmin && isSpotlightPickMode) handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, "")'>
-            <label class="upload-label" onclick="return handleSlotClick(event)">
-              <span>${lockIcon}</span>
-              <div>${lockText}</div>
-              <input type="file" accept="image/*" ${lockedForUser ? "disabled" : ""} onchange="uploadPhoto(event, '${id}')">
-            </label>
-          </div>
-        `;
-      }
-
-      const safeId = String(id).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      const safeLabel = String(label).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-
-      let extraHtml = "";
-      if (hasExtra) {
-        const safeExtraSrc = encodeURI(extraImg);
-        extraHtml = `
-          <div class="extra-photo-box">
-            <img src="${safeExtraSrc}" alt="คำใบ้เพิ่ม ${label}" onclick='if(!isHintsHidden) openPreview(${JSON.stringify(label + " (คำใบ้เพิ่ม)")}, ${JSON.stringify(extraImg)})'>
-            <div class="extra-secret-mask">🙈 ซ่อนคำใบ้อยู่</div>
-            ${isAdmin ? `<button class="del-extra-btn" onclick="deleteExtraHintPhoto('${safeId}', '${safeLabel}')">ลบคำใบ้เพิ่ม</button>` : ""}
-          </div>
-        `;
-      }
-
-      card.innerHTML = `
-        <div>
-          <div class="number-badge">${label}</div>
-          ${photoHtml}
-          ${extraHtml}
-        </div>
-        ${imgData ? `<button class="delete-btn" onclick="deletePhoto('${safeId}')">🗑️ ลบรูปนี้</button>` : ""}
-        <button class="corner-hint-btn" onclick="triggerExtraPhotoUpload('${safeId}', '${safeLabel}')">+ คำใบ้</button>
-      `;
-
+      card.className = "card" + (imgData ? " has-image" : "") + (extraImg ? " has-extra-hint" : "") + (isTeacher ? " teacher" : "") + (isPicked ? " picked-match" : "");
+      const safeId = String(id).replace(/\\/g, "\\\\").replace(/'/g, "\\'"), safeLabel = String(label).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const photoHtml = imgData
+        ? `<div class="photo-box" onclick='handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, ${JSON.stringify(imgData)})'><img src="${encodeURI(imgData)}"><div class="secret-mask">🙈 ซ่อนอยู่</div></div>`
+        : `<div class="photo-box"><label class="upload-label"><span>${locked ? "🔒" : "📸"}</span><div>${locked ? "หมดเวลาแล้ว" : "แตะเพื่อใส่รูป"}</div><input type="file" accept="image/*" ${locked ? "disabled" : ""} onchange="uploadPhoto(event, '${safeId}')"></label></div>`;
+      const extraHtml = extraImg ? `<div class="extra-photo-box"><img src="${encodeURI(extraImg)}" onclick='if(!isHintsHidden) openPreview(${JSON.stringify(label + " (เพิ่ม)")}, ${JSON.stringify(extraImg)})'><div class="extra-secret-mask">🙈 ซ่อนอยู่</div>${isAdmin ? `<button class="del-extra-btn" onclick="deleteExtraHintPhoto('${safeId}', '${safeLabel}')">ลบเพิ่ม</button>` : ""}</div>` : "";
+      card.innerHTML = `<div><div class="number-badge">${label}</div>${photoHtml}${extraHtml}</div>${imgData ? `<button class="delete-btn" onclick="deletePhoto('${safeId}')">🗑️ ลบ</button>` : ""}<button class="corner-hint-btn" onclick="triggerExtraPhotoUpload('${safeId}', '${safeLabel}')">+ คำใบ้</button>`;
       board.appendChild(card);
-
-      if (isAdmin) {
-        document.body.classList.add("admin-mode");
-      }
     }
 
-    function handleSlotClick(event) {
-      if (isAdmin && isSpotlightPickMode) {
-        event.preventDefault();
-        return false;
-      }
-      if (!canUserUploadMainHint()) {
-        event.preventDefault();
-        alert("หมดเวลานับถอยหลังแล้วจ้า ตอนนี้ล็อกไม่ให้ส่งรูปเพิ่มแล้วนะ!");
-        return false;
-      }
-      return true;
-    }
+    db.on("value", (s) => { currentData = s.val() || {}; renderBoard(); });
+    extraPhotosDb.on("value", (s) => { currentExtraPhotos = s.val() || {}; renderBoard(); });
+    extraHintOpenRef.on("value", (s) => { isExtraHintOpen = s.exists() ? Boolean(s.val()) : true; applyExtraHintOpenState(); });
+    deadlineRef.on("value", (s) => { deadlineTs = s.exists() ? Number(s.val()) : null; updateCountdown(); });
+    extraDeadlineRef.on("value", (s) => { extraDeadlineTs = s.exists() ? Number(s.val()) : null; updateExtraCountdown(); });
+    hideHintsRef.on("value", (s) => { isHintsHidden = s.exists() ? Boolean(s.val()) : false; applyHintsHiddenClass(); });
+    compareViewRef.on("value", (s) => { const v = s.val(); if (isHintsHidden || (isMaintenanceMode && !isAdmin)) return; if (v?.active && v.a && v.b) renderCompareView(v.a, v.b); else if (isSyncCompareOpen) closePreview(null, true); });
 
-    db.on("value", (snapshot) => {
-      currentData = snapshot.val() || {};
-      renderBoard();
-    });
-
-    extraPhotosDb.on("value", (snapshot) => {
-      currentExtraPhotos = snapshot.val() || {};
-      renderBoard();
-    });
-
-    extraHintOpenRef.on("value", (snapshot) => {
-      isExtraHintOpen = snapshot.exists() ? Boolean(snapshot.val()) : true;
-      applyExtraHintOpenState();
-    });
-
-    deadlineRef.on("value", (snapshot) => {
-      deadlineTs = snapshot.exists() ? Number(snapshot.val()) : null;
-      updateCountdown();
-    });
-
-    extraDeadlineRef.on("value", (snapshot) => {
-      extraDeadlineTs = snapshot.exists() ? Number(snapshot.val()) : null;
-      updateExtraCountdown();
-    });
-
-    hideHintsRef.on("value", (snapshot) => {
-      isHintsHidden = snapshot.exists() ? Boolean(snapshot.val()) : false;
-      applyHintsHiddenClass();
-    });
-
-    compareViewRef.on("value", (snapshot) => {
-      const val = snapshot.val();
-      if (isHintsHidden) return;
-      if (val && val.active && val.a && val.b) {
-        renderCompareView(val.a, val.b);
-      } else if (isSyncCompareOpen) {
-        closePreview(null, true);
-      }
-    });
-
-    function saveDeadline() {
-      const val = document.getElementById("deadlineInput").value;
-      if (!val) {
-        alert("เลือกวันและเวลาก่อนนะ!");
-        return;
-      }
-      const ts = new Date(val).getTime();
-      if (isNaN(ts)) return;
-      deadlineRef.set(ts).then(() => {
-        showToast("💾 บันทึกเวลานับถอยหลังรูปหลักแล้ว!");
-      });
-    }
-
-    function clearDeadline() {
-      if (!confirm("ต้องการล้างเวลานับถอยหลังรูปหลักใช่ไหม?")) return;
-      deadlineRef.remove().then(() => {
-        document.getElementById("deadlineInput").value = "";
-        showToast("🗑️ ล้างเวลานับถอยหลังรูปหลักแล้ว");
-      });
-    }
-
-    function saveExtraDeadline() {
-      const val = document.getElementById("extraDeadlineInput").value;
-      if (!val) {
-        alert("เลือกวันและเวลาคำใบ้เสริมก่อนนะ!");
-        return;
-      }
-      const ts = new Date(val).getTime();
-      if (isNaN(ts)) return;
-      extraDeadlineRef.set(ts).then(() => {
-        showToast("✨ บันทึกเวลานับถอยหลังคำใบ้เสริมแล้ว!");
-      });
-    }
-
-    function clearExtraDeadline() {
-      if (!confirm("ต้องการล้างเวลานับถอยหลังคำใบ้เสริมใช่ไหม?")) return;
-      extraDeadlineRef.remove().then(() => {
-        document.getElementById("extraDeadlineInput").value = "";
-        showToast("🗑️ ล้างเวลานับถอยหลังคำใบ้เสริมแล้ว");
-      });
-    }
-
-    function formatDurationText(diff) {
-      const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
-      const hours = Math.floor((totalSec % 86400) / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      const pad = 👎 => String(n).padStart(2, "0");
-      const dayText = days > 0 ? `${days} วัน ` : "";
-      return `${dayText}${pad(hours)}:${pad(mins)}:${pad(secs)}`;
-    }
-
+    function saveDeadline() { const v = document.getElementById("deadlineInput").value; if (v) deadlineRef.set(new Date(v).getTime()); }
+    function clearDeadline() { deadlineRef.remove(); }
+    function saveExtraDeadline() { const v = document.getElementById("extraDeadlineInput").value; if (v) extraDeadlineRef.set(new Date(v).getTime()); }
+    function clearExtraDeadline() { extraDeadlineRef.remove(); }
+    function fmtDiff(d) { const s = Math.floor(d / 1000), h = String(Math.floor(s / 3600)).padStart(2, "0"), m = String(Math.floor((s % 3600) / 60)).padStart(2, "0"), sec = String(s % 60).padStart(2, "0"); return `${h}:${m}:${sec}`; }
     function updateCountdown() {
-      const box = document.getElementById("countdownDisplay");
-      const prevExpired = isExpired;
-
-      if (!deadlineTs) {
-        isExpired = false;
-        box.classList.remove("expired");
-        box.textContent = "⏳ รูปหลัก: ไม่จำกัดเวลา";
-        applyLockClass();
-        applyExtraHintOpenState();
-        if (prevExpired !== isExpired) renderBoard();
-        return;
-      }
-
-      const diff = deadlineTs - Date.now();
-      if (diff <= 0) {
-        isExpired = true;
-        box.classList.add("expired");
-        box.textContent = "⛔ รูปหลัก: หมดเวลาแล้ว";
-        applyLockClass();
-        applyExtraHintOpenState();
-        if (prevExpired !== isExpired) renderBoard();
-        return;
-      }
-
-      isExpired = false;
-      box.classList.remove("expired");
-      box.textContent = `⏳ รูปหลักเหลือ: ${formatDurationText(diff)}`;
-      applyLockClass();
-      applyExtraHintOpenState();
-      if (prevExpired !== isExpired) renderBoard();
+      const b = document.getElementById("countdownDisplay"), prev = isExpired;
+      if (!deadlineTs) { isExpired = false; b.classList.remove("expired"); b.textContent = "⏳ รูปหลัก: ไม่จำกัดเวลา"; }
+      else if (deadlineTs - Date.now() <= 0) { isExpired = true; b.classList.add("expired"); b.textContent = "⛔ รูปหลัก: หมดเวลาแล้ว"; }
+      else { isExpired = false; b.classList.remove("expired"); b.textContent = `⏳ รูปหลักเหลือ: ${fmtDiff(deadlineTs - Date.now())}`; }
+      applyLockClass(); applyExtraHintOpenState(); if (prev !== isExpired) renderBoard();
     }
-
     function updateExtraCountdown() {
-      const box = document.getElementById("extraCountdownDisplay");
-      const prevExtraExpired = isExtraExpired;
-
-      if (!extraDeadlineTs) {
-        isExtraExpired = false;
-        box.classList.remove("expired");
-        box.textContent = "✨ คำใบ้เสริม: ไม่จำกัดเวลา";
-        applyExtraHintOpenState();
-        if (prevExtraExpired !== isExtraExpired) renderBoard();
-        return;
-      }
-
-      const diff = extraDeadlineTs - Date.now();
-      if (diff <= 0) {
-        isExtraExpired = true;
-        box.classList.add("expired");
-        box.textContent = "⛔ คำใบ้เสริม: หมดเวลาแล้ว";
-        applyExtraHintOpenState();
-        if (prevExtraExpired !== isExtraExpired) renderBoard();
-        return;
-      }
-
-      isExtraExpired = false;
-      box.classList.remove("expired");
-      box.textContent = `✨ คำใบ้เสริมเหลือ: ${formatDurationText(diff)}`;
-      applyExtraHintOpenState();
-      if (prevExtraExpired !== isExtraExpired) renderBoard();
+      const b = document.getElementById("extraCountdownDisplay"), prev = isExtraExpired;
+      if (!extraDeadlineTs) { isExtraExpired = false; b.classList.remove("expired"); b.textContent = "✨ คำใบ้เสริม: ไม่จำกัดเวลา"; }
+      else if (extraDeadlineTs - Date.now() <= 0) { isExtraExpired = true; b.classList.add("expired"); b.textContent = "⛔ คำใบ้เสริม: หมดเวลาแล้ว"; }
+      else { isExtraExpired = false; b.classList.remove("expired"); b.textContent = `✨ คำใบ้เสริมเหลือ: ${fmtDiff(extraDeadlineTs - Date.now())}`; }
+      applyExtraHintOpenState(); if (prev !== isExtraExpired) renderBoard();
     }
 
-    function uploadPhoto(event, id) {
-      if (!canUserUploadMainHint()) {
-        alert("หมดเวลานับถอยหลังแล้วจ้า ไม่สามารถส่งรูปได้แล้ว!");
-        event.target.value = "";
-        return;
-      }
-
-      const file = event.target.files[0];
-      if (!file) return;
-
-      if (!confirm(`ยืนยันที่จะส่งรูปคำใบ้ให้ "${id}" ใช่ไหม? (ส่งแล้วแก้ไขไม่ได้)`)) {
-        event.target.value = "";
-        return;
-      }
-
+    function uploadPhoto(e, id) {
+      const file = e.target.files[0]; e.target.value = "";
+      if (!file || !canUserUploadMainHint() || uploadingSlots.has("main_" + id)) return alert("หมดเวลาหรือกำลังส่งอยู่จ้า!");
+      if (!confirm(`ยืนยันส่งรูปให้ "${id}"?`)) return;
+      uploadingSlots.add("main_" + id);
       document.getElementById("loading").style.display = "flex";
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          if (!canUserUploadMainHint()) {
-            document.getElementById("loading").style.display = "none";
-            alert("หมดเวลานับถอยหลังพอดีเลยจ้า ส่งรูปไม่ทันแล้วนะ");
-            return;
-          }
-
-          const canvas = document.createElement("canvas");
-          const MAX_WIDTH = 500;
-          const scale = Math.min(1, MAX_WIDTH / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const compressedBase64 = canvas.toDataURL("image/jpeg", 0.75);
-
-          recentlyUploadedId = id;
-          db.child(id).set(compressedBase64)
-            .then(() => {
-              document.getElementById("loading").style.display = "none";
-              launchConfetti();
-              showToast(`🎉 ส่งคำใบ้ช่อง "${id}" เรียบร้อย!`);
-              setTimeout(() => { recentlyUploadedId = null; }, 1200);
-            })
-            .catch((err) => {
-              recentlyUploadedId = null;
-              alert("เกิดข้อผิดพลาด: " + err.message);
-              document.getElementById("loading").style.display = "none";
-            });
-        };
-        img.src = e.target.result;
+      const r = new FileReader();
+      r.onload = async (ev) => {
+        try {
+          if (!canUserUploadMainHint()) throw new Error("หมดเวลาระหว่างอัปโหลด");
+          const compressed = await compressImageDataUrl(ev.target.result, 500, 0.75);
+          await db.child(id).set(compressed);
+          showToast(`🎉 ส่ง "${id}" แล้ว`);
+        } catch (err) { alert(err.message); }
+        finally { uploadingSlots.delete("main_" + id); document.getElementById("loading").style.display = "none"; }
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     }
 
     function toggleAdmin() {
       if (isAdmin) {
-        isAdmin = false;
-        isSpotlightPickMode = false;
-        document.body.classList.remove("spotlight-pick-mode");
-        document.getElementById("spotToggleBtn").classList.remove("active");
-        resetMatchMode();
-        document.body.classList.remove("admin-mode");
+        isAdmin = false; isSpotlightPickMode = false; resetMatchMode();
+        document.body.classList.remove("admin-mode", "spotlight-pick-mode");
         document.getElementById("adminToggle").classList.remove("active");
-        document.getElementById("adminToggle").innerText = "🔑 โหมดแอดมิน";
+        document.getElementById("adminToggle").textContent = "🔑 โหมดแอดมิน";
         renderBoard();
       } else {
         const pass = prompt("ใส่รหัสผ่านแอดมิน:");
         if (pass === ADMIN_PASS) {
-          isAdmin = true;
-          document.body.classList.add("admin-mode");
+          isAdmin = true; document.body.classList.add("admin-mode");
           document.getElementById("adminToggle").classList.add("active");
-          document.getElementById("adminToggle").innerText = "🔓 ออกโหมดแอดมิน";
+          document.getElementById("adminToggle").textContent = "🔓 ออกโหมดแอดมิน";
           renderBoard();
-        } else if (pass !== null) {
-          alert("รหัสไม่ถูกต้อง!");
-        }
+        } else if (pass !== null) alert("รหัสไม่ถูกต้อง!");
       }
     }
+    function deletePhoto(id) { if (isAdmin && confirm(`ลบรูปของ "${id}"?`)) db.child(id).remove(); }
 
-    function deletePhoto(id) {
-      if (confirm(`ต้องการลบรูปของ "${id}" ใช่ไหม?`)) {
-        db.child(id).remove();
-      }
-    }
-
-    updateCountdown();
-    updateExtraCountdown();
-    setInterval(() => {
-      updateCountdown();
-      updateExtraCountdown();
-    }, 1000);
+    updateCountdown(); updateExtraCountdown();
+    setInterval(() => { updateCountdown(); updateExtraCountdown(); }, 1000);
   </script>
 </body>
+</html>
