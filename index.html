@@ -263,7 +263,6 @@
       <div id="submittedCount" class="pill">📸 0 / 42</div>
       <div id="countdownDisplay" class="pill">⏳ หลัก: ไม่จำกัด</div>
       <div id="extraCountdownDisplay" class="pill">✨ เสริม: ไม่จำกัด</div>
-      <button class="btn-ghost" id="guestAudioBtn" onclick="guestUnlockAudio()">🔊 เปิดเสียง</button>
       <button class="btn-ghost" id="layoutToggleBtn" onclick="toggleGridLayout()">🌲 ทรงต้นไม้</button>
       <button class="replay-intro-btn" onclick="replayCosmicIntro()">🌌 ฉากเปิด</button>
       <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 แอดมิน</button>
@@ -320,7 +319,7 @@
     <main class="grid" id="board"></main>
   </div>
 
-  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
+  <audio id="bgmAudio" autoplay loop preload="auto" playsinline></audio>
 
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -389,18 +388,13 @@
 
     function syncBgmButton() {
       const btn = document.getElementById("bgmToggleBtn");
-      const guestBtn = document.getElementById("guestAudioBtn");
       const playing = !bgmAudio.paused && Boolean(bgmAudio.src);
       if (btn) { btn.textContent = playing ? "⏸️ ปิด MP3" : "🎶 เปิด MP3"; btn.classList.toggle("playing", playing); }
-      if (guestBtn) { guestBtn.textContent = playing ? "🔊 วนอยู่ตลอด" : "🔊 เปิดเสียง"; guestBtn.classList.toggle("playing", playing); }
     }
     bgmAudio.addEventListener("play", syncBgmButton);
     bgmAudio.addEventListener("pause", syncBgmButton);
     bgmAudio.addEventListener("ended", () => {
-      if (!userPausedBgm && bgmAudio.src) {
-        bgmAudio.currentTime = 0;
-        bgmAudio.play().catch(() => {});
-      }
+      if (!userPausedBgm && bgmAudio.src) { bgmAudio.currentTime = 0; bgmAudio.play().catch(() => {}); }
     });
     bgmAudio.addEventListener("error", () => {
       if (bgmAudio.src) showToast("⚠️ โหลด MP3 ไม่ได้ เช็กลิงก์อีกที");
@@ -412,15 +406,6 @@
       bgmAudio.loop = true;
       bgmAudio.volume = 0.85;
       bgmAudio.play().catch(() => {});
-    }
-
-    function guestUnlockAudio() {
-      userPausedBgm = false;
-      if (!bgmAudio.src) return showToast("🔇 ยังไม่ได้ตั้งลิงก์ MP3 ในห้อง");
-      bgmAudio.loop = true;
-      bgmAudio.load();
-      bgmAudio.volume = 0.85;
-      bgmAudio.play().then(() => showToast("🔊 เปิดเสียงแล้ว (วนตลอด)")).catch(() => showToast("⚠️ เครื่องนี้เล่นไฟล์นี้ไม่ได้"));
     }
 
     function toggleBgm() {
@@ -438,10 +423,7 @@
       userPausedBgm = false;
       bgmMp3Ref.set(url).then(() => {
         document.getElementById("bgmUrlInput").value = "";
-        bgmAudio.src = url;
-        bgmAudio.loop = true;
-        bgmAudio.load();
-        tryPlayMp3();
+        bgmAudio.src = url; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3();
         showToast("🎶 เปลี่ยนเพลงแล้ว (วนตลอด)");
       });
     }
@@ -451,10 +433,7 @@
       localBlobUrl = null;
       userPausedBgm = false;
       bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => {
-        bgmAudio.src = SAMPLE_MP3_URL;
-        bgmAudio.loop = true;
-        bgmAudio.load();
-        tryPlayMp3();
+        bgmAudio.src = SAMPLE_MP3_URL; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3();
         showToast("🎄 ตั้งเพลงตัวอย่างแล้ว (วนตลอด)");
       });
     }
@@ -465,21 +444,15 @@
       if (localBlobUrl) URL.revokeObjectURL(localBlobUrl);
       localBlobUrl = URL.createObjectURL(file);
       userPausedBgm = false;
-      bgmAudio.src = localBlobUrl;
-      bgmAudio.loop = true;
-      tryPlayMp3();
+      bgmAudio.src = localBlobUrl; bgmAudio.loop = true; tryPlayMp3();
       showToast("🎶 เล่นในเครื่องมึง (วนตลอด)");
     }
 
     function clearBgm() {
       if (!isAdmin) return;
-      localBlobUrl = null;
-      userPausedBgm = true;
-      bgmAudio.pause();
-      bgmAudio.removeAttribute("src");
-      bgmMp3Ref.set("");
-      syncBgmButton();
-      showToast("🔇 ปิดเพลงแล้ว");
+      localBlobUrl = null; userPausedBgm = true;
+      bgmAudio.pause(); bgmAudio.removeAttribute("src"); bgmMp3Ref.set("");
+      syncBgmButton(); showToast("🔇 ปิดเพลงแล้ว");
     }
 
     bgmMp3Ref.on("value", (s) => {
@@ -488,17 +461,14 @@
       if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; }
       userPausedBgm = false;
       bgmAudio.loop = true;
-      if (bgmAudio.src !== url) {
-        bgmAudio.src = url;
-        bgmAudio.load();
-      }
+      if (bgmAudio.src !== url) { bgmAudio.src = url; bgmAudio.load(); }
       tryPlayMp3();
     });
 
-    document.addEventListener("pointerdown", () => { tryPlayMp3(); }, { once: true });
-    setInterval(() => {
-      if (!userPausedBgm && bgmAudio.src && bgmAudio.paused) tryPlayMp3();
-    }, 3000);
+    ["pointerdown", "touchstart", "keydown"].forEach((ev) => {
+      document.addEventListener(ev, () => { tryPlayMp3(); }, { passive: true });
+    });
+    setInterval(() => { if (!userPausedBgm && bgmAudio.src && bgmAudio.paused) tryPlayMp3(); }, 2500);
 
     const board = document.getElementById("board");
     const teachers = ["คุณครูเดือน👸ส่งได้เเล้ว", "คุณครูอัพ🤴ส่งได้เเล้ว"];
