@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -73,7 +72,7 @@
     }
     body.theme-xmas .pill, body.theme-xmas .btn-ghost, body.theme-xmas .replay-intro-btn { background: rgba(255,255,255,0.1); border-color: rgba(251,191,36,0.5); color: #FDE68A; }
     .pill.expired { background: #FFE4E6; border-color: #EF4444; color: #B91C1C; }
-    .admin-btn.active, .btn-ghost.playing { background: var(--accent); border-color: transparent; color: #fff; }
+    .admin-btn.active { background: var(--accent); border-color: transparent; color: #fff; }
 
     .meter-strip { margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
     .meter-track { flex: 1; height: 11px; border-radius: 999px; background: rgba(255,255,255,0.75); border: 1.5px solid #FBCFE8; overflow: hidden; }
@@ -96,7 +95,7 @@
     body.theme-xmas.admin-mode .admin-timer-box { background: rgba(15,36,28,0.95); color: #F8FAFC; border-color: #FBBF24; }
     body.admin-mode.match-mode .match-bar { display: block; background: #ECFEFF; border: 2px solid #06B6D4; color: #0E7490; border-radius: 16px; padding: 10px; text-align: center; font-weight: 700; }
     .timer-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; align-items: center; }
-    .timer-controls input, .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn, .save-btn, .clear-btn, .toggle-hints-btn, .maint-btn {
+    .timer-controls input, .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn, .save-btn, .clear-btn, .toggle-hints-btn, .maint-btn, .bgm-btn {
       padding: 7px 13px; border-radius: 11px; font-weight: 700; font-size: 0.84rem; cursor: pointer; border: 1.5px solid #F9A8D4; background: #FFFDF9; color: #1E293B;
     }
     .bgm-url-input { min-width: 240px; cursor: text !important; }
@@ -245,6 +244,7 @@
 
   <input type="file" id="extraPhotoInput" accept="image/*" style="display:none;" onchange="handleExtraPhotoSelected(event)">
   <input type="file" id="restoreJsonInput" accept=".json,application/json" style="display:none;" onchange="handleRestoreJsonSelected(event)">
+  <input type="file" id="bgmLocalFileInput" accept="audio/mpeg,audio/mp3,audio/*" style="display:none;" onchange="handleLocalMp3Selected(event)">
 
   <div id="previewModal" class="modal-backdrop" onclick="closePreview(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -294,10 +294,11 @@
       <button class="clear-btn" onclick="clearExtraDeadline()">🗑️ ล้าง</button>
     </div>
     <div class="timer-controls">
-      <button class="bgm-btn" id="bgmToggleBtn" onclick="toggleBgm()">🎶 เปิด/ปิดเพลง</button>
-      <input type="text" id="bgmUrlInput" class="bgm-url-input" placeholder="วางลิงก์ YouTube เพลงใหม่...">
-      <button class="save-btn" onclick="saveBgmUrlFromAdmin()">💾 เปลี่ยนเพลง</button>
-      <button class="clear-btn" onclick="resetDefaultBgm()">↩️ เพลงเดิม</button>
+      <button class="bgm-btn" id="bgmToggleBtn" onclick="toggleBgm()">🎶 เปิด/ปิด MP3</button>
+      <input type="url" id="bgmUrlInput" class="bgm-url-input" placeholder="วางลิงก์ไฟล์ .mp3 / .ogg...">
+      <button class="save-btn" onclick="saveBgmUrlFromAdmin()">💾 เปลี่ยน MP3</button>
+      <button class="btn-ghost" onclick="document.getElementById('bgmLocalFileInput').click()">📁 เลือกไฟล์ MP3</button>
+      <button class="clear-btn" onclick="clearBgm()">🔇 ปิดเสียงถาวร</button>
     </div>
     <div class="timer-controls">
       <button class="maint-btn" id="maintToggleBtn" onclick="toggleMaintenanceMode()">🛠️ ปิดปรับปรุงบอร์ด</button>
@@ -317,7 +318,7 @@
     <main class="grid" id="board"></main>
   </div>
 
-  <div id="ytBgmHost" style="position:fixed;width:2px;height:2px;opacity:0.01;pointer-events:none;bottom:0;left:0;"></div>
+  <audio id="bgmAudio" loop preload="auto" playsinline></audio>
 
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
@@ -358,7 +359,7 @@
         if (loadPct >= 100) { clearInterval(loadTimer); intro.classList.add("warp-out"); setTimeout(() => { introRunning = false; cancelAnimationFrame(animId); }, 800); }
       }, 60);
     }
-    function replayCosmicIntro() { startCosmicLoadSequence(); forceStartBgm(); }
+    function replayCosmicIntro() { startCosmicLoadSequence(); tryPlayMp3(); }
     initStars(); drawGalaxy(); startCosmicLoadSequence();
 
     const FIREBASE_URL = "https://buddy-board-72341-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -377,109 +378,69 @@
     const spotlightRef = rootDb.ref("buddy_spotlight_card");
     const eventStateRef = rootDb.ref("buddy_lucky_event");
     const maintenanceRef = rootDb.ref("buddy_maintenance_mode");
-    const bgmVideoRef = rootDb.ref("buddy_bgm_video");
+    const bgmMp3Ref = rootDb.ref("buddy_bgm_mp3");
 
-    const DEFAULT_BGM_ID = "oa6LrtfsCSQ";
-    let currentBgmId = DEFAULT_BGM_ID, ytPlayer = null, ytReady = false, isBgmPlaying = false, userPausedBgm = false;
+    const bgmAudio = document.getElementById("bgmAudio");
+    let userPausedBgm = false, localBlobUrl = null;
 
-    function extractYoutubeId(input) {
-      const s = String(input || "").trim();
-      if (!s) return "";
-      const m = s.match(/(?:v=|\/shorts\/|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-      if (m) return m[1];
-      return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : "";
+    function syncBgmButton() {
+      const btn = document.getElementById("bgmToggleBtn");
+      const playing = !bgmAudio.paused && Boolean(bgmAudio.src);
+      if (btn) { btn.textContent = playing ? "⏸️ ปิด MP3" : "🎶 เปิด MP3"; btn.classList.toggle("playing", playing); }
     }
+    bgmAudio.addEventListener("play", syncBgmButton);
+    bgmAudio.addEventListener("pause", syncBgmButton);
 
-    (function loadYtApi() {
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(tag);
-    })();
-
-    function createOrLoadBgmPlayer(videoId) {
-      currentBgmId = videoId || DEFAULT_BGM_ID;
-      if (!window.YT || !YT.Player) return;
-      if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
-        ytPlayer.setVolume(100);
-        ytPlayer.unMute();
-        if (!userPausedBgm) ytPlayer.loadVideoById({ videoId: currentBgmId, suggest: "large" });
-        return;
-      }
-      ytPlayer = new YT.Player("ytBgmHost", {
-        videoId: currentBgmId,
-        playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: currentBgmId, controls: 0 },
-        events: {
-          onReady: (e) => {
-            ytReady = true;
-            e.target.setVolume(100);
-            if (!userPausedBgm) {
-              e.target.playVideo();
-              setTimeout(() => { try { e.target.unMute(); e.target.setVolume(100); e.target.playVideo(); } catch (_) {} }, 350);
-            }
-          },
-          onStateChange: (e) => {
-            isBgmPlaying = e.data === YT.PlayerState.PLAYING;
-            const btn = document.getElementById("bgmToggleBtn");
-            if (btn) {
-              btn.textContent = isBgmPlaying ? "⏸️ ปิดเพลง" : "🎶 เปิดเพลง";
-              btn.classList.toggle("playing", isBgmPlaying);
-            }
-          }
-        }
-      });
-    }
-
-    window.onYouTubeIframeAPIReady = function () { createOrLoadBgmPlayer(currentBgmId); };
-
-    function forceStartBgm() {
-      userPausedBgm = false;
-      if (ytReady && ytPlayer) {
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        ytPlayer.playVideo();
-      } else {
-        createOrLoadBgmPlayer(currentBgmId);
-      }
+    function tryPlayMp3() {
+      if (userPausedBgm || !bgmAudio.src) return;
+      bgmAudio.volume = 0.8;
+      bgmAudio.play().catch(() => {});
     }
 
     function toggleBgm() {
       if (!isAdmin) return;
-      if (isBgmPlaying) {
-        userPausedBgm = true;
-        ytPlayer?.pauseVideo();
-      } else {
-        forceStartBgm();
-      }
+      if (!bgmAudio.src) return showToast("📁 เลือกไฟล์หรือวางลิงก์ MP3 ก่อน");
+      if (bgmAudio.paused) { userPausedBgm = false; tryPlayMp3(); }
+      else { userPausedBgm = true; bgmAudio.pause(); }
     }
 
     function saveBgmUrlFromAdmin() {
       if (!isAdmin) return;
-      const raw = document.getElementById("bgmUrlInput").value;
-      const id = extractYoutubeId(raw);
-      if (!id) return alert("ลิงก์ YouTube ไม่ถูกต้อง");
+      const url = document.getElementById("bgmUrlInput").value.trim();
+      if (!url) return alert("วางลิงก์ไฟล์ MP3 ก่อน");
       userPausedBgm = false;
-      bgmVideoRef.set(id).then(() => {
-        document.getElementById("bgmUrlInput").value = "";
-        showToast("🎶 เปลี่ยนเพลงทั้งห้องแล้ว");
-      });
+      bgmMp3Ref.set(url).then(() => { document.getElementById("bgmUrlInput").value = ""; showToast("🎶 อัปเดตลิงก์ MP3 แล้ว"); });
     }
 
-    function resetDefaultBgm() {
+    function handleLocalMp3Selected(e) {
+      const file = e.target.files[0]; e.target.value = "";
+      if (!file) return;
+      if (localBlobUrl) URL.revokeObjectURL(localBlobUrl);
+      localBlobUrl = URL.createObjectURL(file);
+      userPausedBgm = false;
+      bgmAudio.src = localBlobUrl;
+      tryPlayMp3();
+      showToast("🎶 เล่น MP3 จากเครื่องแล้ว");
+    }
+
+    function clearBgm() {
       if (!isAdmin) return;
-      userPausedBgm = false;
-      bgmVideoRef.set(DEFAULT_BGM_ID).then(() => showToast("↩️ กลับเป็นเพลงเดิมแล้ว"));
+      userPausedBgm = true;
+      bgmAudio.pause();
+      bgmAudio.removeAttribute("src");
+      bgmMp3Ref.set("");
+      syncBgmButton();
+      showToast("🔇 ปิดเพลงแล้ว");
     }
 
-    bgmVideoRef.on("value", (s) => {
-      const id = extractYoutubeId(s.val()) || DEFAULT_BGM_ID;
-      createOrLoadBgmPlayer(id);
+    bgmMp3Ref.on("value", (s) => {
+      const url = String(s.val() || "").trim();
+      if (localBlobUrl) return;
+      if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; }
+      if (bgmAudio.src !== url) { bgmAudio.src = url; tryPlayMp3(); }
     });
 
-    document.addEventListener("pointerdown", () => {
-      if (!userPausedBgm && ytReady && ytPlayer) {
-        try { ytPlayer.unMute(); ytPlayer.setVolume(100); if (!isBgmPlaying) ytPlayer.playVideo(); } catch (_) {}
-      }
-    }, { once: true });
+    document.addEventListener("pointerdown", () => { tryPlayMp3(); }, { once: true });
 
     const board = document.getElementById("board");
     const teachers = ["คุณครูเดือน👸ส่งได้เเล้ว", "คุณครูอัพ🤴ส่งได้เเล้ว"];
@@ -696,5 +657,3 @@
   </script>
 </body>
 </html>
-
-```
