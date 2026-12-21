@@ -72,7 +72,7 @@
     }
     body.theme-xmas .pill, body.theme-xmas .btn-ghost, body.theme-xmas .replay-intro-btn { background: rgba(255,255,255,0.1); border-color: rgba(251,191,36,0.5); color: #FDE68A; }
     .pill.expired { background: #FFE4E6; border-color: #EF4444; color: #B91C1C; }
-    .admin-btn.active { background: var(--accent); border-color: transparent; color: #fff; }
+    .admin-btn.active, .btn-ghost.playing { background: var(--accent); border-color: transparent; color: #fff; }
 
     .meter-strip { margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
     .meter-track { flex: 1; height: 11px; border-radius: 999px; background: rgba(255,255,255,0.75); border: 1.5px solid #FBCFE8; overflow: hidden; }
@@ -263,6 +263,7 @@
       <div id="submittedCount" class="pill">📸 0 / 42</div>
       <div id="countdownDisplay" class="pill">⏳ หลัก: ไม่จำกัด</div>
       <div id="extraCountdownDisplay" class="pill">✨ เสริม: ไม่จำกัด</div>
+      <button class="btn-ghost" id="guestAudioBtn" onclick="guestUnlockAudio()">🔊 เปิดเสียง</button>
       <button class="btn-ghost" id="layoutToggleBtn" onclick="toggleGridLayout()">🌲 ทรงต้นไม้</button>
       <button class="replay-intro-btn" onclick="replayCosmicIntro()">🌌 ฉากเปิด</button>
       <button class="admin-btn" id="adminToggle" onclick="toggleAdmin()">🔑 แอดมิน</button>
@@ -297,6 +298,7 @@
       <button class="bgm-btn" id="bgmToggleBtn" onclick="toggleBgm()">🎶 เปิด/ปิด MP3</button>
       <input type="url" id="bgmUrlInput" class="bgm-url-input" placeholder="วางลิงก์ไฟล์ .mp3 / .ogg...">
       <button class="save-btn" onclick="saveBgmUrlFromAdmin()">💾 เปลี่ยน MP3</button>
+      <button class="btn-ghost" onclick="useFreeSampleMp3()">🎄 เพลงตัวอย่าง</button>
       <button class="btn-ghost" onclick="document.getElementById('bgmLocalFileInput').click()">📁 เลือกไฟล์ MP3</button>
       <button class="clear-btn" onclick="clearBgm()">🔇 ปิดเสียงถาวร</button>
     </div>
@@ -380,21 +382,36 @@
     const maintenanceRef = rootDb.ref("buddy_maintenance_mode");
     const bgmMp3Ref = rootDb.ref("buddy_bgm_mp3");
 
+    const SAMPLE_MP3_URL = "https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=jingle-bells-126681.mp3";
     const bgmAudio = document.getElementById("bgmAudio");
     let userPausedBgm = false, localBlobUrl = null;
 
     function syncBgmButton() {
       const btn = document.getElementById("bgmToggleBtn");
+      const guestBtn = document.getElementById("guestAudioBtn");
       const playing = !bgmAudio.paused && Boolean(bgmAudio.src);
       if (btn) { btn.textContent = playing ? "⏸️ ปิด MP3" : "🎶 เปิด MP3"; btn.classList.toggle("playing", playing); }
+      if (guestBtn) { guestBtn.textContent = playing ? "🔊 เสียงเปิดอยู่" : "🔊 เปิดเสียง"; guestBtn.classList.toggle("playing", playing); }
     }
     bgmAudio.addEventListener("play", syncBgmButton);
     bgmAudio.addEventListener("pause", syncBgmButton);
+    bgmAudio.addEventListener("error", () => {
+      if (bgmAudio.src) showToast("⚠️ โหลด MP3 ไม่ได้ เช็กลิงก์อีกที");
+      syncBgmButton();
+    });
 
     function tryPlayMp3() {
       if (userPausedBgm || !bgmAudio.src) return;
-      bgmAudio.volume = 0.8;
+      bgmAudio.volume = 0.85;
       bgmAudio.play().catch(() => {});
+    }
+
+    function guestUnlockAudio() {
+      userPausedBgm = false;
+      if (!bgmAudio.src) return showToast("🔇 ยังไม่ได้ตั้งลิงก์ MP3 ในห้อง");
+      bgmAudio.load();
+      bgmAudio.volume = 0.85;
+      bgmAudio.play().then(() => showToast("🔊 เปิดเสียงแล้ว")).catch(() => showToast("⚠️ เครื่องนี้เล่นไฟล์นี้ไม่ได้"));
     }
 
     function toggleBgm() {
@@ -408,8 +425,16 @@
       if (!isAdmin) return;
       const url = document.getElementById("bgmUrlInput").value.trim();
       if (!url) return alert("วางลิงก์ไฟล์ MP3 ก่อน");
+      localBlobUrl = null;
       userPausedBgm = false;
-      bgmMp3Ref.set(url).then(() => { document.getElementById("bgmUrlInput").value = ""; showToast("🎶 อัปเดตลิงก์ MP3 แล้ว"); });
+      bgmMp3Ref.set(url).then(() => { document.getElementById("bgmUrlInput").value = ""; showToast("🎶 อัปเดตลิงก์ MP3 ทั้งห้องแล้ว"); });
+    }
+
+    function useFreeSampleMp3() {
+      if (!isAdmin) return;
+      localBlobUrl = null;
+      userPausedBgm = false;
+      bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => showToast("🎄 ตั้งเพลงตัวอย่างทั้งห้องแล้ว"));
     }
 
     function handleLocalMp3Selected(e) {
@@ -420,11 +445,12 @@
       userPausedBgm = false;
       bgmAudio.src = localBlobUrl;
       tryPlayMp3();
-      showToast("🎶 เล่น MP3 จากเครื่องแล้ว");
+      showToast("🎶 เล่นในเครื่องมึง (คนอื่นไม่ติด)");
     }
 
     function clearBgm() {
       if (!isAdmin) return;
+      localBlobUrl = null;
       userPausedBgm = true;
       bgmAudio.pause();
       bgmAudio.removeAttribute("src");
@@ -437,7 +463,7 @@
       const url = String(s.val() || "").trim();
       if (localBlobUrl) return;
       if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; }
-      if (bgmAudio.src !== url) { bgmAudio.src = url; tryPlayMp3(); }
+      if (bgmAudio.src !== url) { bgmAudio.src = url; bgmAudio.load(); tryPlayMp3(); }
     });
 
     document.addEventListener("pointerdown", () => { tryPlayMp3(); }, { once: true });
