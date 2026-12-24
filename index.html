@@ -95,13 +95,13 @@
     body.theme-xmas.admin-mode .admin-timer-box { background: rgba(15,36,28,0.95); color: #F8FAFC; border-color: #FBBF24; }
     body.admin-mode.match-mode .match-bar { display: block; background: #ECFEFF; border: 2px solid #06B6D4; color: #0E7490; border-radius: 16px; padding: 10px; text-align: center; font-weight: 700; }
     .timer-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; align-items: center; }
-    .timer-controls input, .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn, .save-btn, .clear-btn, .toggle-hints-btn, .maint-btn, .bgm-btn {
+    .timer-controls input, .theme-btn, .match-btn, .toggle-accept-btn, .spot-btn, .candy-btn, .backup-btn, .event-open-btn, .save-btn, .clear-btn, .toggle-hints-btn, .maint-btn, .bgm-btn, .summary-btn {
       padding: 7px 13px; border-radius: 11px; font-weight: 700; font-size: 0.84rem; cursor: pointer; border: 1.5px solid #F9A8D4; background: #FFFDF9; color: #1E293B;
     }
     .bgm-url-input { min-width: 240px; cursor: text !important; }
     .event-open-btn { background: linear-gradient(90deg, #F59E0B, #FF416C); color: #fff; border: none; }
     .save-btn { background: #FF416C; color: #fff; border: none; }
-    .maint-btn.active, .match-btn.active, .spot-btn.active, .candy-btn.active, .toggle-hints-btn.hidden-mode, .bgm-btn.playing { background: #EF4444; border-color: transparent; color: #fff; }
+    .maint-btn.active, .match-btn.active, .spot-btn.active, .candy-btn.active, .toggle-hints-btn.hidden-mode, .bgm-btn.playing, .summary-btn.active { background: #EF4444; border-color: transparent; color: #fff; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
     .center-tree-hub { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; border-radius: 34px; background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(15, 36, 28, 0.85) 72%); border: 2.5px solid rgba(251, 191, 36, 0.75); box-shadow: 0 0 42px rgba(251, 191, 36, 0.28), inset 0 0 26px rgba(220, 38, 38, 0.22); }
@@ -159,8 +159,20 @@
     .corner-admin-btn { position: fixed; right: 16px; bottom: 16px; z-index: 3100; background: #0F172A; color: #FDE68A; border: 1.5px solid var(--gold); padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
     body:not(.maintenance-active) .corner-admin-btn, body.admin-mode .corner-admin-btn { display: none; }
 
-    .spotlight-overlay, .event-overlay { position: fixed; inset: 0; z-index: 1800; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); }
-    .spotlight-overlay.open, .event-overlay.open { display: flex; }
+    .spotlight-overlay, .event-overlay, .summary-overlay { position: fixed; inset: 0; z-index: 1800; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px); }
+    .spotlight-overlay.open, .event-overlay.open, .summary-overlay.open { display: flex; }
+    .summary-overlay { z-index: 1900; padding: 16px; }
+    .summary-box { background: rgba(255, 255, 255, 0.98); color: #1E293B; border: 2.5px solid #F9A8D4; border-radius: 28px; padding: 20px; max-width: 1120px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+    .summary-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .summary-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .summary-grid { overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; padding-right: 4px; }
+    .summary-item { background: #FFF7FA; border: 1.5px solid #FBCFE8; border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .summary-item.done { border-color: #FF416C; background: #FFFDF9; }
+    .summary-item img { width: 100%; height: 132px; object-fit: cover; border-radius: 12px; cursor: zoom-in; }
+    .summary-empty { height: 132px; border-radius: 12px; border: 1.5px dashed #CBD5E1; display: flex; align-items: center; justify-content: center; color: #94A3B8; font-weight: 700; font-size: 0.85rem; }
+    .summary-label { font-weight: 800; font-size: 0.86rem; color: #BE185D; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .summary-extra-btn { width: 100%; border: 1.5px solid #F59E0B; border-radius: 10px; padding: 5px 8px; background: #FEF3C7; color: #92400E; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+
     .spotlight-stage, .event-box { background: rgba(255, 255, 255, 0.96); color: #1E293B; border: 2.5px solid #F9A8D4; border-radius: 28px; padding: 22px; max-width: 540px; width: 100%; text-align: center; }
     .spotlight-img { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 16px; }
     .prize-preview-box { width: 130px; height: 130px; margin: 10px auto; border-radius: 18px; border: 2px dashed #F472B6; background: #FFF0F6; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -182,7 +194,7 @@
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: #FF416C; color: #fff; padding: 10px 22px; border-radius: 999px; font-weight: 700; opacity: 0; transition: 0.3s; z-index: 2200; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(255, 182, 213, 0.35); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(255, 182, 213, 0.35); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 2100; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: rgba(255, 255, 255, 0.96); color: #1E293B; border: 2.5px solid #FBCFE8; border-radius: 26px; padding: 18px; max-width: 94vw; max-height: 90vh; text-align: center; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
     .modal-card img { max-width: 82vw; max-height: 62vh; object-fit: contain; border-radius: 16px; }
@@ -209,6 +221,23 @@
     <div class="cosmic-loader-only">
       <div class="loading-cosmic-text">กำลังโหลด...</div>
       <div id="cosmicPct" class="loading-cosmic-pct">0%</div>
+    </div>
+  </div>
+
+  <div id="summaryOverlay" class="summary-overlay" onclick="closeSummaryFromBackdrop(event)">
+    <div class="summary-box" onclick="event.stopPropagation()">
+      <div class="summary-head">
+        <div>
+          <h2 style="margin:0;color:#BE185D;">📋 สรุปคำใบ้ทั้งห้อง</h2>
+          <p style="margin:2px 0 0;font-size:0.86rem;color:#64748B;">แอดมินเปิดให้เพื่อนทุกคนดูพร้อมกัน</p>
+        </div>
+        <div class="summary-stats" id="summaryStats"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="closeSummaryLocalBtn" class="btn-ghost" onclick="closeSummaryLocal()">ซ่อนหน้าต่างนี้</button>
+          <button id="closeSummaryAdminBtn" class="close-modal-btn" style="display:none;" onclick="setSummaryModeRemote(false)">ปิดโหมดสรุปทั้งห้อง</button>
+        </div>
+      </div>
+      <div class="summary-grid" id="summaryGrid"></div>
     </div>
   </div>
 
@@ -302,6 +331,8 @@
       <button class="clear-btn" onclick="clearBgm()">🔇 ปิดเสียงถาวร</button>
     </div>
     <div class="timer-controls">
+      <button class="summary-btn" id="summaryToggleBtn" onclick="toggleSummaryModeRemote()">📋 สรุปทั้งห้อง: ปิด</button>
+      <button class="btn-ghost" onclick="openSummaryLocal()">👁️ ดูตัวอย่างสรุป</button>
       <button class="maint-btn" id="maintToggleBtn" onclick="toggleMaintenanceMode()">🛠️ ปิดปรับปรุงบอร์ด</button>
       <button class="event-open-btn" onclick="openEventLobbyRemote()">🎁 สุ่ม 5 วิ</button>
       <button class="spot-btn" id="spotToggleBtn" onclick="toggleSpotlightPickMode()">🔦 สปอตไลต์</button>
@@ -379,6 +410,7 @@
     const spotlightRef = rootDb.ref("buddy_spotlight_card");
     const eventStateRef = rootDb.ref("buddy_lucky_event");
     const maintenanceRef = rootDb.ref("buddy_maintenance_mode");
+    const summaryModeRef = rootDb.ref("buddy_summary_mode");
     const bgmMp3Ref = rootDb.ref("buddy_bgm_mp3");
 
     const SAMPLE_MP3_URL = "https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=jingle-bells-126681.mp3";
@@ -393,81 +425,17 @@
     }
     bgmAudio.addEventListener("play", syncBgmButton);
     bgmAudio.addEventListener("pause", syncBgmButton);
-    bgmAudio.addEventListener("ended", () => {
-      if (!userPausedBgm && bgmAudio.src) { bgmAudio.currentTime = 0; bgmAudio.play().catch(() => {}); }
-    });
-    bgmAudio.addEventListener("error", () => {
-      if (bgmAudio.src) showToast("⚠️ โหลด MP3 ไม่ได้ เช็กลิงก์อีกที");
-      syncBgmButton();
-    });
+    bgmAudio.addEventListener("ended", () => { if (!userPausedBgm && bgmAudio.src) { bgmAudio.currentTime = 0; bgmAudio.play().catch(() => {}); } });
+    bgmAudio.addEventListener("error", () => { if (bgmAudio.src) showToast("⚠️ โหลด MP3 ไม่ได้ เช็กลิงก์อีกที"); syncBgmButton(); });
 
-    function tryPlayMp3() {
-      if (userPausedBgm || !bgmAudio.src) return;
-      bgmAudio.loop = true;
-      bgmAudio.volume = 0.85;
-      bgmAudio.play().catch(() => {});
-    }
-
-    function toggleBgm() {
-      if (!isAdmin) return;
-      if (!bgmAudio.src) return showToast("📁 เลือกไฟล์หรือวางลิงก์ MP3 ก่อน");
-      if (bgmAudio.paused) { userPausedBgm = false; tryPlayMp3(); }
-      else { userPausedBgm = true; bgmAudio.pause(); }
-    }
-
-    function saveBgmUrlFromAdmin() {
-      if (!isAdmin) return;
-      const url = document.getElementById("bgmUrlInput").value.trim();
-      if (!url) return alert("วางลิงก์ไฟล์ MP3 ก่อน");
-      localBlobUrl = null;
-      userPausedBgm = false;
-      bgmMp3Ref.set(url).then(() => {
-        document.getElementById("bgmUrlInput").value = "";
-        bgmAudio.src = url; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3();
-        showToast("🎶 เปลี่ยนเพลงแล้ว (วนตลอด)");
-      });
-    }
-
-    function useFreeSampleMp3() {
-      if (!isAdmin) return;
-      localBlobUrl = null;
-      userPausedBgm = false;
-      bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => {
-        bgmAudio.src = SAMPLE_MP3_URL; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3();
-        showToast("🎄 ตั้งเพลงตัวอย่างแล้ว (วนตลอด)");
-      });
-    }
-
-    function handleLocalMp3Selected(e) {
-      const file = e.target.files[0]; e.target.value = "";
-      if (!file) return;
-      if (localBlobUrl) URL.revokeObjectURL(localBlobUrl);
-      localBlobUrl = URL.createObjectURL(file);
-      userPausedBgm = false;
-      bgmAudio.src = localBlobUrl; bgmAudio.loop = true; tryPlayMp3();
-      showToast("🎶 เล่นในเครื่องมึง (วนตลอด)");
-    }
-
-    function clearBgm() {
-      if (!isAdmin) return;
-      localBlobUrl = null; userPausedBgm = true;
-      bgmAudio.pause(); bgmAudio.removeAttribute("src"); bgmMp3Ref.set("");
-      syncBgmButton(); showToast("🔇 ปิดเพลงแล้ว");
-    }
-
-    bgmMp3Ref.on("value", (s) => {
-      const url = String(s.val() || "").trim();
-      if (localBlobUrl) return;
-      if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; }
-      userPausedBgm = false;
-      bgmAudio.loop = true;
-      if (bgmAudio.src !== url) { bgmAudio.src = url; bgmAudio.load(); }
-      tryPlayMp3();
-    });
-
-    ["pointerdown", "touchstart", "keydown"].forEach((ev) => {
-      document.addEventListener(ev, () => { tryPlayMp3(); }, { passive: true });
-    });
+    function tryPlayMp3() { if (userPausedBgm || !bgmAudio.src) return; bgmAudio.loop = true; bgmAudio.volume = 0.85; bgmAudio.play().catch(() => {}); }
+    function toggleBgm() { if (!isAdmin) return; if (!bgmAudio.src) return showToast("📁 เลือกไฟล์หรือวางลิงก์ MP3 ก่อน"); if (bgmAudio.paused) { userPausedBgm = false; tryPlayMp3(); } else { userPausedBgm = true; bgmAudio.pause(); } }
+    function saveBgmUrlFromAdmin() { if (!isAdmin) return; const url = document.getElementById("bgmUrlInput").value.trim(); if (!url) return alert("วางลิงก์ไฟล์ MP3 ก่อน"); localBlobUrl = null; userPausedBgm = false; bgmMp3Ref.set(url).then(() => { document.getElementById("bgmUrlInput").value = ""; bgmAudio.src = url; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3(); showToast("🎶 เปลี่ยนเพลงแล้ว (วนตลอด)"); }); }
+    function useFreeSampleMp3() { if (!isAdmin) return; localBlobUrl = null; userPausedBgm = false; bgmMp3Ref.set(SAMPLE_MP3_URL).then(() => { bgmAudio.src = SAMPLE_MP3_URL; bgmAudio.loop = true; bgmAudio.load(); tryPlayMp3(); showToast("🎄 ตั้งเพลงตัวอย่างแล้ว (วนตลอด)"); }); }
+    function handleLocalMp3Selected(e) { const file = e.target.files[0]; e.target.value = ""; if (!file) return; if (localBlobUrl) URL.revokeObjectURL(localBlobUrl); localBlobUrl = URL.createObjectURL(file); userPausedBgm = false; bgmAudio.src = localBlobUrl; bgmAudio.loop = true; tryPlayMp3(); showToast("🎶 เล่นในเครื่องมึง (วนตลอด)"); }
+    function clearBgm() { if (!isAdmin) return; localBlobUrl = null; userPausedBgm = true; bgmAudio.pause(); bgmAudio.removeAttribute("src"); bgmMp3Ref.set(""); syncBgmButton(); showToast("🔇 ปิดเพลงแล้ว"); }
+    bgmMp3Ref.on("value", (s) => { const url = String(s.val() || "").trim(); if (localBlobUrl) return; if (!url) { bgmAudio.pause(); bgmAudio.removeAttribute("src"); syncBgmButton(); return; } userPausedBgm = false; bgmAudio.loop = true; if (bgmAudio.src !== url) { bgmAudio.src = url; bgmAudio.load(); } tryPlayMp3(); });
+    ["pointerdown", "touchstart", "keydown"].forEach((ev) => { document.addEventListener(ev, () => { tryPlayMp3(); }, { passive: true }); });
     setInterval(() => { if (!userPausedBgm && bgmAudio.src && bgmAudio.paused) tryPlayMp3(); }, 2500);
 
     const board = document.getElementById("board");
@@ -478,13 +446,92 @@
       { cls: "theme-sky", name: "น้ำเงิน" }, { cls: "theme-xmas", name: "คริสต์มาส" },
       { cls: "theme-nano", name: "แนนนโนะ" }
     ];
-    let themeIdx = 0, isAdmin = false, isMaintenanceMode = false;
+    let themeIdx = 0, isAdmin = false, isMaintenanceMode = false, isSummaryMode = false, localSummaryPreview = false;
     let currentData = {}, currentExtraPhotos = {}, isExtraHintOpen = true, pendingExtraTarget = null;
     let deadlineTs = null, extraDeadlineTs = null, isExpired = false, isExtraExpired = false, isHintsHidden = false;
     let currentFilter = "all", searchQuery = "", isMatchMode = false, pickedPairs = [], isSyncCompareOpen = false;
     let isCandyMode = false, isSpotlightPickMode = false, currentSpotlightData = null;
     let currentPrizeBase64 = "", drawIntervalId = null, lastAnimatedDrawSeed = null, dismissedSessionKey = null;
     const uploadingSlots = new Set();
+
+    function openExtraPreviewById(id, label) {
+      if (isHintsHidden) return showToast("🙈 แอดมินซ่อนรูปอยู่");
+      const src = currentExtraPhotos[String(id)] || currentExtraPhotos[id];
+      if (!src) return showToast("🫧 ยังไม่มีคำใบ้เสริม");
+      openPreview(`${label} (คำใบ้เสริม)`, src);
+    }
+
+    function setSummaryModeRemote(active) {
+      if (!isAdmin) return;
+      if (!active) localSummaryPreview = false;
+      summaryModeRef.set(Boolean(active)).then(() => showToast(active ? "📋 เปิดสรุปให้เพื่อนเห็นแล้ว" : "📋 ปิดโหมดสรุปทั้งห้องแล้ว"));
+    }
+    function toggleSummaryModeRemote() {
+      if (!isAdmin) return;
+      setSummaryModeRemote(!isSummaryMode);
+    }
+    function openSummaryLocal() {
+      localSummaryPreview = true;
+      renderSummaryModal();
+    }
+    function closeSummaryLocal() {
+      localSummaryPreview = false;
+      renderSummaryModal();
+    }
+    function closeSummaryFromBackdrop(e) {
+      if (e.target.id === "summaryOverlay") {
+        if (isAdmin) setSummaryModeRemote(false);
+        else closeSummaryLocal();
+      }
+    }
+    function renderSummaryModal() {
+      const overlay = document.getElementById("summaryOverlay");
+      const btn = document.getElementById("summaryToggleBtn");
+      const adminCloseBtn = document.getElementById("closeSummaryAdminBtn");
+      if (btn) {
+        btn.classList.toggle("active", isSummaryMode);
+        btn.textContent = isSummaryMode ? "📋 สรุปทั้งห้อง: เปิด" : "📋 สรุปทั้งห้อง: ปิด";
+      }
+      if (adminCloseBtn) adminCloseBtn.style.display = isAdmin ? "inline-block" : "none";
+
+      const shouldShow = (isSummaryMode && !isAdmin) || (localSummaryPreview && isAdmin);
+      if (!shouldShow || (isMaintenanceMode && !isAdmin)) {
+        overlay.classList.remove("open");
+        return;
+      }
+
+      const slots = [];
+      for (let i = 1; i <= 40; i++) slots.push({ id: String(i), label: "เลขที่ " + i });
+      teachers.forEach((t) => slots.push({ id: t, label: t }));
+
+      let sentCount = 0, extraCount = 0;
+      const grid = document.getElementById("summaryGrid");
+      grid.innerHTML = slots.map((s) => {
+        const img = currentData[s.id];
+        const extra = currentExtraPhotos[s.id];
+        if (img) sentCount++;
+        if (extra) extraCount++;
+        const mediaHtml = isHintsHidden
+          ? `<div class="summary-empty">🙈 ซ่อนรูปอยู่</div>`
+          : (img ? `<img src="${encodeURI(img)}" onclick='openPreview(${JSON.stringify(s.label)}, ${JSON.stringify(img)})'>` : `<div class="summary-empty">🫧 ยังไม่ส่ง</div>`);
+        const extraBtn = extra
+          ? `<button class="summary-extra-btn" onclick='openExtraPreviewById(${JSON.stringify(s.id)}, ${JSON.stringify(s.label)})'>📎 ดูคำใบ้เสริม</button>`
+          : "";
+        return `<div class="summary-item ${img ? "done" : ""}"><div class="summary-label"><span>${s.label}</span></div>${mediaHtml}${extraBtn}</div>`;
+      }).join("");
+
+      const unsentCount = slots.length - sentCount;
+      document.getElementById("summaryStats").innerHTML = `
+        <div class="pill">✅ ส่งแล้ว ${sentCount}/${slots.length}</div>
+        <div class="pill">🫧 ยังไม่ส่ง ${unsentCount}</div>
+        <div class="pill">📎 คำใบ้เสริม ${extraCount}</div>
+      `;
+      overlay.classList.add("open");
+    }
+    summaryModeRef.on("value", (s) => {
+      isSummaryMode = s.exists() ? Boolean(s.val()) : false;
+      renderSummaryModal();
+    });
 
     function toggleGridLayout() {
       const flat = document.body.classList.toggle("flat-grid-mode");
@@ -530,6 +577,7 @@
       document.body.classList.toggle("maintenance-active", isMaintenanceMode);
       const btn = document.getElementById("maintToggleBtn");
       if (btn) { btn.classList.toggle("active", isMaintenanceMode); btn.textContent = isMaintenanceMode ? "🟢 เปิดใช้งานบอร์ด" : "🛠️ ปิดปรับปรุงบอร์ด"; }
+      renderSummaryModal();
     }
     function toggleMaintenanceMode() { if (!isAdmin) return; const next = !isMaintenanceMode; maintenanceRef.set(next).then(() => showToast(next ? "🛠️ ปิดปรับปรุงแล้ว" : "🟢 เปิดใช้งานแล้ว")); }
     maintenanceRef.on("value", (s) => applyMaintenanceMode(s.exists() ? Boolean(s.val()) : false));
@@ -612,7 +660,7 @@
     function renderCompareView(a, b) { isSyncCompareOpen = true; document.getElementById("previewTitle").textContent = `🎯 ${a.label} vs ${b.label}`; document.getElementById("previewContent").innerHTML = `<div class="compare-grid"><div><div>${a.label}</div><img src="${encodeURI(a.src)}"></div><div><div>${b.label}</div><img src="${encodeURI(b.src)}"></div></div>`; document.getElementById("previewModal").classList.add("open"); }
     function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2500); }
     function applyLockClass() { document.body.classList.toggle("board-locked", (isExpired || isMainDeadlineExpiredNow()) && !isAdmin); }
-    function applyHintsHiddenClass() { document.body.classList.toggle("hints-hidden", isHintsHidden); if (isHintsHidden) { resetMatchMode(); if (isSyncCompareOpen) closePreview(null, true); } if (currentSpotlightData?.active) renderSpotlight(currentSpotlightData); const b = document.getElementById("toggleHintsBtn"); if (b) { b.classList.toggle("hidden-mode", isHintsHidden); b.textContent = isHintsHidden ? "👁️ แสดงรูป" : "🙈 ซ่อนรูป"; } }
+    function applyHintsHiddenClass() { document.body.classList.toggle("hints-hidden", isHintsHidden); if (isHintsHidden) { resetMatchMode(); if (isSyncCompareOpen) closePreview(null, true); } if (currentSpotlightData?.active) renderSpotlight(currentSpotlightData); renderSummaryModal(); const b = document.getElementById("toggleHintsBtn"); if (b) { b.classList.toggle("hidden-mode", isHintsHidden); b.textContent = isHintsHidden ? "👁️ แสดงรูป" : "🙈 ซ่อนรูป"; } }
     function toggleHintsHidden() { hideHintsRef.set(!isHintsHidden); }
     function setFilter(m) { currentFilter = m; ["all", "sent", "unsent"].forEach((x) => document.getElementById(`filter-${x}`)?.classList.toggle("active", x === m)); renderBoard(); }
     function handleSearch(v) { searchQuery = v.trim().toLowerCase(); renderBoard(); }
@@ -651,7 +699,7 @@
       card.className = "card" + (imgData ? " has-image" : "") + (isTeacher ? " teacher" : "") + (isPicked ? " picked-match" : "");
       const safeId = String(id).replace(/\\/g, "\\\\").replace(/'/g, "\\'"), safeLabel = String(label).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 
-      const extraBtn = extraImg ? `<button class="extra-view-btn" onclick='event.stopPropagation(); if(!isHintsHidden) openPreview(${JSON.stringify(label + " (คำใบ้เพิ่ม)")}, ${JSON.stringify(extraImg)}); else showToast("🙈 ซ่อนอยู่");'>📎 ดูคำใบ้เพิ่ม</button>` : "";
+      const extraBtn = extraImg ? `<button class="extra-view-btn" onclick='event.stopPropagation(); openExtraPreviewById(${JSON.stringify(id)}, ${JSON.stringify(label)});'>📎 ดูคำใบ้เพิ่ม</button>` : "";
       const photoHtml = imgData
         ? `<div class="photo-box" onclick='handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, ${JSON.stringify(imgData)})'><span class="float-tag">${label}</span><img src="${encodeURI(imgData)}"><div class="secret-mask">🙈 ซ่อนอยู่</div></div>`
         : `<div class="photo-box" onclick='if(isAdmin && isSpotlightPickMode) handleCardImageClick(${JSON.stringify(id)}, ${JSON.stringify(label)}, "")'><span class="float-tag">${label}</span><label class="upload-label"><span>${locked ? "🔒" : "＋"}</span><div>${locked ? "หมดเวลา" : "ใส่รูป"}</div><input type="file" accept="image/*" ${locked ? "disabled" : ""} onchange="uploadPhoto(event, '${safeId}')"></label></div>`;
@@ -660,8 +708,8 @@
       return card;
     }
 
-    db.on("value", (s) => { currentData = s.val() || {}; renderBoard(); });
-    extraPhotosDb.on("value", (s) => { currentExtraPhotos = s.val() || {}; renderBoard(); });
+    db.on("value", (s) => { currentData = s.val() || {}; renderBoard(); renderSummaryModal(); });
+    extraPhotosDb.on("value", (s) => { currentExtraPhotos = s.val() || {}; renderBoard(); renderSummaryModal(); });
     extraHintOpenRef.on("value", (s) => { isExtraHintOpen = s.exists() ? Boolean(s.val()) : true; applyExtraHintOpenState(); });
     deadlineRef.on("value", (s) => { deadlineTs = s.exists() ? Number(s.val()) : null; updateCountdown(); });
     extraDeadlineRef.on("value", (s) => { extraDeadlineTs = s.exists() ? Number(s.val()) : null; updateExtraCountdown(); });
@@ -677,7 +725,7 @@
     function updateExtraCountdown() { const b = document.getElementById("extraCountdownDisplay"), prev = isExtraExpired; if (!extraDeadlineTs) { isExtraExpired = false; b.classList.remove("expired"); b.textContent = "✨ เสริม: ไม่จำกัด"; } else if (extraDeadlineTs - Date.now() <= 0) { isExtraExpired = true; b.classList.add("expired"); b.textContent = "⛔ เสริม: หมดเวลา"; } else { isExtraExpired = false; b.classList.remove("expired"); b.textContent = `✨ ${fmtDiff(extraDeadlineTs - Date.now())}`; } applyExtraHintOpenState(); if (prev !== isExtraExpired) renderBoard(); }
 
     function uploadPhoto(e, id) { const file = e.target.files[0]; e.target.value = ""; if (!file || !canUserUploadMainHint() || uploadingSlots.has("main_" + id)) return alert("หมดเวลาหรือกำลังส่งอยู่"); if (!confirm(`ส่งรูปให้ "${id}"?`)) return; uploadingSlots.add("main_" + id); document.getElementById("loading").style.display = "flex"; const r = new FileReader(); r.onload = async (ev) => { try { const c = await compressImageDataUrl(ev.target.result, 500, 0.75); await db.child(id).set(c); showToast("🎉 ส่งแล้ว"); } finally { uploadingSlots.delete("main_" + id); document.getElementById("loading").style.display = "none"; } }; r.readAsDataURL(file); }
-    function toggleAdmin() { if (isAdmin) { isAdmin = false; isSpotlightPickMode = false; resetMatchMode(); document.body.classList.remove("admin-mode"); document.getElementById("adminToggle").classList.remove("active"); document.getElementById("adminToggle").textContent = "🔑 แอดมิน"; renderBoard(); } else { const pass = prompt("รหัสแอดมิน:"); if (pass === ADMIN_PASS) { isAdmin = true; document.body.classList.add("admin-mode"); document.getElementById("adminToggle").classList.add("active"); document.getElementById("adminToggle").textContent = "🔓 ออก"; renderBoard(); } else if (pass !== null) alert("รหัสผิด"); } }
+    function toggleAdmin() { if (isAdmin) { isAdmin = false; localSummaryPreview = false; isSpotlightPickMode = false; resetMatchMode(); document.body.classList.remove("admin-mode"); document.getElementById("adminToggle").classList.remove("active"); document.getElementById("adminToggle").textContent = "🔑 แอดมิน"; renderBoard(); renderSummaryModal(); } else { const pass = prompt("รหัสแอดมิน:"); if (pass === ADMIN_PASS) { isAdmin = true; localSummaryPreview = false; document.body.classList.add("admin-mode"); document.getElementById("adminToggle").classList.add("active"); document.getElementById("adminToggle").textContent = "🔓 ออก"; renderBoard(); renderSummaryModal(); } else if (pass !== null) alert("รหัสผิด"); } }
     function deletePhoto(id) { if (isAdmin && confirm(`ลบรูป "${id}"?`)) db.child(id).remove(); }
 
     updateCountdown(); updateExtraCountdown();
